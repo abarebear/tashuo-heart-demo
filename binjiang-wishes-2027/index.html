@@ -9,14 +9,14 @@
 *{box-sizing:border-box}html{color-scheme:light}body{margin:0;min-height:100vh;min-height:100dvh;display:grid;place-items:center;background:radial-gradient(ellipse at 50% 42%,#dee1e6,#b6bdcc 55%,#9da9bf);font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;color:#fff4df}button,textarea,select{font:inherit}button{border:0;cursor:pointer;color:inherit;background:none}button:focus-visible,select:focus-visible,summary:focus-visible,textarea:focus-visible{outline:2px solid #ffbc76;outline-offset:3px}button:disabled{opacity:.55;cursor:default}button{touch-action:manipulation;-webkit-tap-highlight-color:transparent}.app{--zenith:#aad4df;--light:#f3babc;--amber:#ffd391;position:relative;isolation:isolate;width:min(100%,430px);height:min(900px,100vh);height:min(900px,100dvh);min-height:390px;display:grid;grid-template-rows:minmax(0,1fr) auto;overflow:hidden;box-shadow:0 12px 80px #17121e66}.app[data-tone=gold]{--zenith:#c0d8db;--light:#f4c3a9;--scene-tint:#ffd69c14}.app[data-tone=rose]{--zenith:#c2cde7;--light:#efc0d5;--scene-tint:#f0a5dd14}
 .world{position:relative;isolation:isolate;overflow:hidden;container-type:size}.river-effects,.stream,.crowd,.fx{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}.atlas{position:absolute;width:0;height:0;overflow:hidden}.mast{position:absolute;left:6.5%;right:5%;top:max(22px,env(safe-area-inset-top));z-index:4;pointer-events:none}.kicker{display:flex;align-items:center;gap:8px;font-size:10px;font-weight:650;letter-spacing:.14em;color:#ffefcf}.mark{width:24px;height:18px}.mast h1{font-size:clamp(34px,10.8vw,48px);font-weight:550;letter-spacing:.055em;margin:19px 0 7px;line-height:1.13;color:#fff7e9;text-shadow:0 3px 22px #4f314f40}.mast p{margin:0;line-height:1.65;color:#fff3df;font-size:13px;letter-spacing:.04em}
 .stream{z-index:2;top:23%;height:28%;overflow:hidden}.float{position:absolute;pointer-events:auto;display:grid;justify-items:center;gap:3px;width:43%;padding:5px 0;animation:floatUp var(--time,16s) ease-in-out infinite;animation-delay:var(--delay,0s);color:#4b3637}.float.one{left:4%;bottom:3%}.float.two{right:4%;bottom:32%;--time:20s;--delay:-8s}.float .lamp{width:35px;height:47px;filter:drop-shadow(0 1px 5px #ffdfa7) drop-shadow(0 0 10px #ffc277);transform:rotate(-5deg);animation:sway 4.5s ease-in-out infinite}.float.two .lamp{width:27px;height:38px;animation-delay:-2s}.float .snippet{background:#ffefdcd9;border:1px solid #fff4e48a;padding:5px 10px;border-radius:13px;max-width:100%;font-size:12px;line-height:1.5;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;box-shadow:0 3px 14px #67425114}.pin{position:absolute;top:8%;color:#fff7e5;opacity:.85;width:15px;height:20px;filter:drop-shadow(0 0 6px #ffc875);animation:bob 5s infinite ease-in-out}
-.crowd{z-index:3}.buddy{--size:54px;position:absolute;pointer-events:auto;left:var(--x);bottom:var(--y);width:var(--size);height:calc(var(--size) * 1.2);padding:0;transform:translateX(-50%);transform-origin:center bottom;color:var(--c);display:grid;align-content:end}.buddy:before{content:"";position:absolute;bottom:-1%;left:15%;width:70%;height:10%;border-radius:50%;background:#2b203d6b;filter:blur(2px)}.buddy .skin{width:100%;height:auto;overflow:visible;filter:drop-shadow(0 -1px 7px color-mix(in srgb,var(--c) 32%,transparent));animation:breathe 3s var(--lag) ease-in-out infinite;transform-origin:center bottom}.buddy.reach .skin{animation:lean 1.2s ease-in-out}.buddy .tag{position:absolute;top:104%;left:50%;transform:translateX(-50%);font-size:10px;color:#fff2dc;background:#473547be;padding:2px 6px;border-radius:8px;white-space:nowrap}.buddy .tag:not(.self){visibility:hidden}.buddy:hover .tag,.buddy:focus-visible .tag,.buddy.reach .tag{visibility:visible}.wave{position:absolute;left:var(--x);top:var(--y);width:8px;height:8px;border-radius:50%;background:#ffe3a7;box-shadow:0 0 12px #fff0bc;animation:send 1.15s ease-in-out both}.lift{position:absolute;left:51%;bottom:16%;width:42%;pointer-events:auto;text-align:center;padding:0;transform:translateX(-50%);animation:release 5.2s ease-in-out both}.lift svg{height:45px;width:35px;filter:drop-shadow(0 0 10px #ffce7f)}.lift span{display:block;color:#553b40;background:#fff2def0;padding:5px 8px;border-radius:12px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;font-size:12px}.fx{z-index:5;overflow:hidden}.plaque{position:absolute;left:6%;bottom:2.4%;z-index:3;display:flex;align-items:center;gap:7px;text-transform:uppercase;letter-spacing:.17em;font-size:9px;color:#f5ded3ae}.plaque:before{content:"";width:21px;height:1px;background:currentColor}
+.crowd{z-index:3}.buddy{--size:54px;position:absolute;pointer-events:auto;left:var(--x);bottom:var(--y);width:var(--size);height:calc(var(--size) * 1.2);padding:0;transform:translateX(-50%);transform-origin:center bottom;color:var(--c);display:grid;align-content:end}.buddy:before{content:"";position:absolute;bottom:-1%;left:15%;width:70%;height:10%;border-radius:50%;background:#2b203d6b;filter:blur(2px)}.buddy .skin{width:100%;height:auto;overflow:visible;filter:drop-shadow(0 -1px 7px color-mix(in srgb,var(--c) 32%,transparent));animation:breathe 3s var(--lag) ease-in-out infinite;transform-origin:center bottom}.buddy.reach .skin{animation:lean 1.2s ease-in-out}.buddy .tag{position:absolute;top:104%;left:50%;transform:translateX(-50%);font-size:10px;color:#fff2dc;background:#473547be;padding:2px 6px;border-radius:8px;white-space:nowrap}.buddy .tag:not(.self){visibility:hidden}.buddy:hover .tag,.buddy:focus-visible .tag,.buddy.reach .tag{visibility:visible}.wave{position:absolute;left:var(--x);top:var(--y);width:8px;height:8px;border-radius:50%;background:#ffe3a7;box-shadow:0 0 12px #fff0bc;animation:send 1.15s ease-in-out both}.fx{z-index:5;overflow:hidden}.plaque{position:absolute;left:6%;bottom:2.4%;z-index:3;display:flex;align-items:center;gap:7px;text-transform:uppercase;letter-spacing:.17em;font-size:9px;color:#f5ded3ae}.plaque:before{content:"";width:21px;height:1px;background:currentColor}
 .dock{position:relative;z-index:6;padding:10px 6.5% max(14px,env(safe-area-inset-bottom));text-align:center}.primary{display:flex;justify-content:center;align-items:center;gap:10px;width:100%;min-height:52px;border-radius:999px;background:linear-gradient(110deg,#ffdc9b,#ffc494 65%,#f8ae95);color:#523538;font-weight:650;box-shadow:0 4px 18px #301c301f}.primary svg{height:20px;width:20px}.links{display:flex;justify-content:space-evenly;align-items:center;margin-top:3px}.links button{font-size:12px;padding:12px 10px 4px;line-height:22px;color:#f6e1d3}.links i{height:11px;width:1px;background:#a08b975c}.notice{position:absolute;left:50%;bottom:17%;transform:translateX(-50%);z-index:8;width:max-content;max-width:88%;padding:9px 14px;border:1px solid #ffebcf4d;border-radius:18px;background:#473b4bef;color:#fff2d6;font-size:12px;text-align:center;pointer-events:none}.notice:empty{display:none}
 .review{position:absolute;top:max(17px,env(safe-area-inset-top));right:16px;z-index:10;font-size:11px}.review summary{cursor:pointer;list-style:none;border:1px solid #fff2df4d;border-radius:99px;background:#46394f52;color:#ffecd9;padding:5px 10px;text-align:right;width:max-content;margin-left:auto}.review summary::-webkit-details-marker{display:none}.review div{margin-top:5px;background:#40364af7;border:1px solid #fff1de35;padding:12px;border-radius:12px;display:grid;gap:9px;min-width:170px}.review label{display:grid;gap:4px}.review select,.review button{border:0;background:#fff1df;color:#483843;padding:5px 8px;border-radius:6px;font-size:12px}.review small{color:#f5dbbe}
 .veil{position:absolute;inset:0;z-index:12;display:grid;align-items:end;background:#342c4059;backdrop-filter:blur(3px)}[hidden]{display:none!important}.sheet{position:relative;max-height:88%;overscroll-behavior:contain;overflow:auto;background:linear-gradient(155deg,#fff7e9,#ffeedd 70%,#ffe4d3);color:#533c42;border-radius:26px 26px 0 0;padding:25px 24px max(26px,env(safe-area-inset-bottom));box-shadow:0 -8px 55px #44304326;animation:arrive .22s ease-out}.sheet .eyebrow,.card .eyebrow{font-size:10px;font-weight:650;letter-spacing:.16em;color:#8f614f}.sheet h2{font-size:24px;font-weight:600;letter-spacing:.04em;margin:9px 36px 13px 0}.sheet p{font-size:14px;line-height:1.7}.sheet .muted{color:#846e6a;font-size:12px}.cross{position:absolute;right:15px;top:15px;width:36px;height:36px;font-size:24px;line-height:1;border-radius:50%;color:#735954;background:#54353c0c}.sheet textarea{display:block;margin:14px 0 6px;width:100%;min-height:122px;max-height:200px;resize:vertical;border:1px solid #cfae98;border-radius:14px;background:#fffcf6;color:#49383c;font-size:16px;line-height:1.6;padding:14px}.sheet textarea::placeholder{color:#a18a7e}.sheet .main{width:100%;margin-top:16px;background:#634353;color:#fff1d9;min-height:46px;border-radius:999px;font-weight:600}.sheet .sub{display:block;margin:6px auto 0;padding:10px;font-size:13px;color:#795d57}.rule{margin:14px 0;border:0;border-top:1px solid #d5b9a571}.guestHead{display:flex;align-items:center;gap:8px;font-size:12px;color:#856c68}.guestHead svg{width:35px;height:37px}.quote{font-size:20px!important;font-weight:500;line-height:1.65!important;white-space:pre-wrap;overflow-wrap:anywhere;margin:14px 0}.card{padding:24px 18px;border:1px solid #fff2d780;border-radius:17px;background:linear-gradient(162deg,#7f647a,#d6918c 56%,#ffd5a1);color:white}.card .eyebrow{color:#fff3cf}.card b{display:block;margin:16px 0 6px;font-size:22px}.card small{display:block;margin-top:34px;color:#543d48}.ledger{padding:12px 0;border-bottom:1px solid #ddc5b5}.ledger p{white-space:pre-wrap;overflow-wrap:anywhere;margin:0 0 6px}.ledger button{float:right;color:#775142;font-size:12px;padding:2px 4px}.ledger small{color:#856e66;font-size:12px}.error{color:#a24548;font-size:13px}
-@keyframes floatUp{0%{translate:0 20px;opacity:.05}12%{opacity:1}55%{translate:3px -3px}84%{opacity:1}100%{translate:-2px -29px;opacity:.04}}@keyframes bob{50%{transform:translateY(-5px)}}@keyframes sway{50%{transform:rotate(5deg) translateY(-2px)}}@keyframes breathe{50%{transform:scale(.99,1.04) translateY(-1px)}}@keyframes lean{35%{transform:rotate(-9deg) translateY(-5px)}70%{transform:rotate(6deg)}}@keyframes send{0%{translate:0 0;opacity:0}15%{opacity:1}50%{translate:calc(var(--dx) * .5) calc(var(--dy) * .5 - 16px)}100%{translate:var(--dx) var(--dy);opacity:.2}}@keyframes release{0%{transform:translate(-50%,0) scale(.5);opacity:.1}14%{opacity:1}58%{transform:translate(-44%,-30cqh) rotate(3deg)}84%{opacity:1}100%{transform:translate(-36%,-50cqh) scale(.77);opacity:0}}@keyframes arrive{from{transform:translateY(12px);opacity:.75}}
-.paused .world *,.reading .world *{animation-play-state:paused!important}.paused .float{animation:none;opacity:1}.paused .fx .lift{animation:none;bottom:40%}.paused .fx .wave{animation:none}.reading .float{pointer-events:none}
+@keyframes floatUp{0%{translate:0 20px;opacity:.05}12%{opacity:1}55%{translate:3px -3px}84%{opacity:1}100%{translate:-2px -29px;opacity:.04}}@keyframes bob{50%{transform:translateY(-5px)}}@keyframes sway{50%{transform:rotate(5deg) translateY(-2px)}}@keyframes breathe{50%{transform:scale(.99,1.04) translateY(-1px)}}@keyframes lean{35%{transform:rotate(-9deg) translateY(-5px)}70%{transform:rotate(6deg)}}@keyframes send{0%{translate:0 0;opacity:0}15%{opacity:1}50%{translate:calc(var(--dx) * .5) calc(var(--dy) * .5 - 16px)}100%{translate:var(--dx) var(--dy);opacity:.2}}@keyframes arrive{from{transform:translateY(12px);opacity:.75}}
+.paused .world *,.reading .world *{animation-play-state:paused!important}.paused .float{animation:none;opacity:1}.paused .fx .wave{animation:none}.reading .float{pointer-events:none}
 @media(max-height:650px){.mast{top:14px}.mast h1{font-size:31px;margin:9px 0 3px}.mast p{font-size:12px}.stream{top:22%;height:29%}.dock{padding-top:5px;padding-bottom:7px}.primary{min-height:43px}.buddy{width:calc(var(--size) * .85);height:calc(var(--size) * 1.02)}.plaque{font-size:8px}.sheet{padding-top:18px}.float .lamp{height:34px}.review{top:9px}}
-@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important}.skin,.float,.lamp,.pin,.wave,.sheet{animation:none!important}.lift{animation:none!important;bottom:42%}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important}.skin,.float,.lamp,.pin,.wave,.sheet{animation:none!important}}
 .float.one{--delay:-4s}.float .snippet{white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow-wrap:anywhere;font-size:13px;border-radius:12px;background:#ffefdae6}.pin .lamp{width:100%;height:100%}.plaque{letter-spacing:.08em;font-size:10px}.buddy{min-width:44px;min-height:44px}.sheet p,.ledger p{overflow-wrap:anywhere}
 #buddy-me{z-index:2;transition:left 1s ease-in-out,bottom 1s ease-in-out}.paused #buddy-me{transition:none}@media(prefers-reduced-motion:reduce){#buddy-me{transition:none}}
 /* Blue hour: the warm strip sits directly behind the opposite bank, never overhead. */
@@ -50,6 +50,38 @@
 @keyframes softFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-2.2px) scale(1.007,.996)}}
 @keyframes softGreet{0%,100%{transform:none}30%{transform:rotate(-4deg) translateY(-2px)}65%{transform:rotate(2deg) translateY(-1px)}}
 @media(prefers-reduced-motion:reduce){.buddy .skin,.buddy.reach .skin{animation:none!important}}
+.avatar{position:relative;display:block;pointer-events:none;transform-origin:center bottom}
+.avatar-back{position:absolute;inset:0;opacity:0}
+#buddy-me[data-release]{transition:none}
+#buddy-me[data-release] .skin{animation:none}
+#buddy-me[data-release]:not([data-release=turn]) .avatar-front{opacity:0}
+#buddy-me[data-release]:not([data-release=turn]) .avatar-back{opacity:1}
+#buddy-me[data-release=turn] .avatar{animation:turn-to-river .42s ease-in-out both}
+#buddy-me[data-release=turn] .avatar-front{animation:hide-front .42s steps(1,end) both}
+#buddy-me[data-release=turn] .avatar-back{animation:show-back .42s steps(1,end) both}
+#buddy-me[data-release=walk]{animation:walk-to-bank 1.22s ease-in-out both}
+#buddy-me[data-release=walk] .avatar{animation:shore-steps .305s ease-in-out 4}
+#buddy-me[data-release=raise] .avatar{animation:offer-lamp .78s ease-in-out both}
+.held-lamp,.lift{width:30px;height:42px}
+.held-lamp{position:absolute;left:67%;bottom:18%;translate:-50% 0;rotate:12deg;pointer-events:none}
+#buddy-me[data-release=raise] .held-lamp{animation:raise-lamp .78s ease-in-out both}
+.held-lamp .lamp,.lift .lamp{display:block;width:100%;height:100%;filter:drop-shadow(0 0 8px #ffcf87) drop-shadow(0 0 14px #ffbd6866)}
+.lift{position:absolute;padding:0;pointer-events:auto;animation:lantern-ascent 3.6s linear both}
+.lift span{position:absolute;top:100%;left:50%;translate:-50% 0;width:max-content;max-width:42cqw;padding:5px 8px;border-radius:12px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;font-size:12px}
+@keyframes turn-to-river{0%,100%{scale:1}46%,54%{scale:.06 1}}
+@keyframes hide-front{0%{opacity:1}50%,100%{opacity:0}}
+@keyframes show-back{0%{opacity:0}50%,100%{opacity:1}}
+@keyframes walk-to-bank{from{left:var(--walk-x);bottom:var(--walk-y)}to{left:var(--x);bottom:var(--y)}}
+@keyframes shore-steps{0%,100%{transform:none}25%{transform:translate(-2px,-4px) rotate(-4deg)}75%{transform:translate(2px,-4px) rotate(4deg)}}
+@keyframes offer-lamp{0%,100%{transform:none}55%{transform:scale(.96,1.04) translateY(-2px)}}
+@keyframes raise-lamp{0%{translate:-50% 0;rotate:12deg}45%{translate:calc(-50% - 5px) -17px;rotate:-6deg}100%{translate:calc(-50% - 11px) -35px;rotate:0deg}}
+@keyframes lantern-ascent{
+  0%{transform:translate(-50%,-50%) rotate(0deg);animation-timing-function:ease-in}
+  20%{transform:translate(calc(-50% + 2cqw),calc(-50% - 8cqh)) rotate(-6deg)}
+  58%{transform:translate(calc(-50% + 4cqw),calc(-50% - 31cqh)) rotate(4deg) scale(.83)}
+  81%{opacity:1}
+  100%{transform:translate(calc(-50% + 8cqw),calc(-50% - 55cqh)) rotate(8deg) scale(.55);opacity:0}
+}
 </style>
 </head>
 <body>
@@ -89,8 +121,9 @@ const me={id:'me',name:'我',shape:4,x:50,y:10.4,size:84};
 const samples=['明年想带妈妈坐一次她念叨了很久的夜班火车。','想找个人一起买菜，认真讨论晚上吃什么。','今年一个人搬了家。窗台上的薄荷，已经长出第二片叶子了。','希望忙了一整天回家，还有力气听完一张专辑。','新的一年，想把手机里收藏的那条徒步路线走完。','第一次在陌生城市过年。今天楼下的阿姨记住了我爱喝什么。','不想再把好消息攒到很大，才告诉朋友。','愿自己下次说「我挺好的」时，是真的挺好。'];
 // A lamp is a single record. Its floating excerpt, its owner and its sheet always agree.
 const records=guests.map(g=>({id:g.id,owner:g,text:g.text})).concat(samples.map((text,i)=>({id:'s'+i,owner:guests[i%4],text})));
-const st={personal:[],reacted:new Set(),empty:false,reject:false,draft:'',index:[0,2],serial:0,tab:null,prevFocus:null,paused:matchMedia('(prefers-reduced-motion: reduce)').matches};
-let toastTimer,fxTimer,avoid=-1;
+const motionPreference=matchMedia('(prefers-reduced-motion: reduce)');
+const st={personal:[],reacted:new Set(),empty:false,reject:false,draft:'',index:[0,2],serial:0,tab:null,prevFocus:null,paused:motionPreference.matches};
+let toastTimer,avoid=-1,release;
 function el(tag,cls,text){const n=document.createElement(tag);if(cls)n.className=cls;if(text!==undefined)n.textContent=text;return n}
 function btn(text,cls,act){const b=el('button',cls,text);b.onclick=act;return b}
 const lamp='<svg class="lamp" viewBox="0 0 40 56" aria-hidden="true"><use href="#lantern"/></svg>';
@@ -98,7 +131,12 @@ function skin(g){
  return `<img class="skin" src="${art.companions[g.shape]}" alt="" draggable="false" width="192" height="172">`;
 }
 function notice(text){$('notice').textContent=text;clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('notice').textContent='',2500)}
-function renderCrowd(){crowd.replaceChildren();for(const g of [...guests,me]){const b=btn('','buddy',()=>g===me?showMine():st.empty?emptyPick():read(st.index.map((_,i)=>cardAt(i)).find(r=>r.owner===g)||records.find(r=>r.id===g.id)));b.id='buddy-'+g.id;b.setAttribute('aria-label',g===me?'我：查看我的灯':'读一读'+g.name+'的心愿');b.style.cssText=`--x:${g.x}%;--y:${g.y}%;--size:${g.size}px;--lag:${-g.x/13}s`;b.innerHTML=skin(g);b.append(el('span','tag'+(g===me?' self':''),g===me?'我':g.name));crowd.append(b)}}
+function sceneSkin(g){
+ if(g!==me)return skin(g);
+ return '<span class="avatar">'+skin(g).replace('class="skin"','class="skin avatar-front"')+
+  '<img class="skin avatar-back" src="companion-back.webp" alt="" draggable="false" width="192" height="172"></span>';
+}
+function renderCrowd(){crowd.replaceChildren();for(const g of [...guests,me]){const b=btn('','buddy',()=>g===me?showMine():st.empty?emptyPick():read(st.index.map((_,i)=>cardAt(i)).find(r=>r.owner===g)||records.find(r=>r.id===g.id)));b.id='buddy-'+g.id;b.setAttribute('aria-label',g===me?'我：查看我的灯':'读一读'+g.name+'的心愿');b.style.cssText=`--x:${g.x}%;--y:${g.y}%;--size:${g.size}px;--lag:${-g.x/13}s`;b.innerHTML=sceneSkin(g);b.append(el('span','tag'+(g===me?' self':''),g===me?'我':g.name));crowd.append(b)}}
 function cardAt(lane){return st.index[lane]===-1?st.personal[0]:records[st.index[lane]]}
 function setFloat(b,i){const r=cardAt(i);b.querySelector('.snippet').textContent=r.text;b.setAttribute('aria-label','读这盏灯：'+r.text);b.dataset.record=r.id}
 function renderStream(){
@@ -115,26 +153,104 @@ $('close').onclick=close;veil.onclick=e=>{if(e.target===veil)close()};document.a
 function wiggle(id){const b=$('buddy-'+id);b.classList.remove('reach');void b.offsetWidth;b.classList.add('reach');setTimeout(()=>b.classList.remove('reach'),1300)}
 function point(g){const a=$('buddy-'+g.id).getBoundingClientRect(),w=world.getBoundingClientRect();return [a.left+a.width*.5-w.left,a.top+a.height*.55-w.top]}
 function stand(x,y){const self=$('buddy-me');self.style.setProperty('--x',x+'%');self.style.setProperty('--y',y+'%')}
-function echoTo(g){const a=point(me),b=point(g),spark=el('i','wave');spark.style.cssText=`--x:${a[0]}px;--y:${a[1]}px;--dx:${b[0]-a[0]}px;--dy:${b[1]-a[1]}px`;fx.append(spark);wiggle(me.id);stand(g.x+(g.x<50?12:-12),g.y-3);setTimeout(()=>{if(spark.isConnected)wiggle(g.id)},700);setTimeout(()=>spark.remove(),1350)}
+function echoTo(g){finishRelease();const a=point(me),b=point(g),spark=el('i','wave');spark.style.cssText=`--x:${a[0]}px;--y:${a[1]}px;--dx:${b[0]-a[0]}px;--dy:${b[1]-a[1]}px`;fx.append(spark);wiggle(me.id);stand(g.x+(g.x<50?12:-12),g.y-3);setTimeout(()=>{if(spark.isConnected)wiggle(g.id)},700);setTimeout(()=>spark.remove(),1350)}
 function read(r){
  open('read','一盏心愿灯');const head=el('div','guestHead');head.innerHTML=skin(r.owner);head.append(el('span','',r.owner.name+'放的灯'));body.append(head,el('p','quote',r.text));
  const reacted=st.reacted.has(r.id);const send=btn(reacted?'这盏灯已经收到你的回音':'我也有过这种感觉','main',()=>{if(st.reacted.has(r.id))return;st.reacted.add(r.id);close();echoTo(r.owner);notice('你的回音，送给了'+r.owner.name)});send.disabled=reacted;body.append(send,btn('让灯继续飘','sub',close));
 }
 function emptyPick(){open('empty','这里还有位置');body.append(el('p','','现在还没有可以捡的心愿灯。你可以先写一句，也可以沿着江边走走。'),btn('写下心愿','main',write),btn('回江边','sub',close))}
 function pick(){if(st.empty)return emptyPick();let n=Math.floor(Math.random()*records.length);if(n===avoid)n=(n+1)%records.length;avoid=n;read(records[n])}
-function launch(r){
+function publishReleasedWish(){
+ if(!st.empty){st.index[0]=-1;setFloat(stream.querySelector('.one'),0)}
+ notice('你的灯也在这里了');
+}
+
+function finishRelease(publish=true){
+ if(!release)return;
+ const {self,held,flight,controller}=release;
+ release=null;
+ controller.abort();
+ held.remove();
+ flight?.remove();
+ $('riverFx').replaceChildren();
+ delete self.dataset.release;
+ stand(me.x,me.y);
+ if(publish)publishReleasedWish();
+}
+
+function afterAnimation(element,name,callback,signal){
+ function done(event){
+  if(event.target!==element||event.animationName!==name)return;
+  element.removeEventListener('animationend',done);
+  callback();
+ }
+ element.addEventListener('animationend',done,{signal});
+}
+
+function reflectLamp(x,signal){
  const reflection=document.createElementNS('http://www.w3.org/2000/svg','path');
- const at=430*point(me)[0]/world.clientWidth;
+ const at=430*x/world.clientWidth;
  reflection.setAttribute('d',`M${at-3} 467h8m-11 3h7m1 4h6m-15 4h11m-4 5h8m-16 5h13`);
- reflection.setAttribute('class','lamp-echo');reflection.setAttribute('stroke','#ffdc9e');reflection.setAttribute('stroke-width','1.3');reflection.setAttribute('stroke-linecap','round');$('riverFx').replaceChildren(reflection);setTimeout(()=>reflection.remove(),2400);
- fx.querySelector('.lift')?.remove();clearTimeout(fxTimer);const b=btn('','lift',()=>showMine()),[x,y]=point(me);b.style.left=x+'px';b.style.bottom=(world.clientHeight-y)+'px';b.innerHTML=lamp;b.append(el('span','',r.text));b.setAttribute('aria-label','我的灯：'+r.text);fx.append(b);wiggle(me.id);fxTimer=setTimeout(()=>{b.remove();if(!st.empty){st.index[0]=-1;setFloat(stream.querySelector('.one'),0)}},5100);
+ reflection.setAttribute('class','lamp-echo');
+ reflection.setAttribute('stroke','#ffdc9e');
+ reflection.setAttribute('stroke-width','1.3');
+ reflection.setAttribute('stroke-linecap','round');
+ $('riverFx').replaceChildren(reflection);
+ afterAnimation(reflection,'waterEcho',()=>reflection.remove(),signal);
+}
+
+function flyLantern(r){
+ const {self,held,controller:{signal}}=release;
+ const scene=world.getBoundingClientRect(), hand=held.getBoundingClientRect();
+ const x=hand.left+hand.width/2-scene.left;
+ const y=hand.top+hand.height/2-scene.top;
+ const flight=btn('','lift',showMine);
+ flight.style.left=x+'px';
+ flight.style.top=y+'px';
+ flight.innerHTML=lamp;
+ flight.append(el('span','',r.text));
+ flight.setAttribute('aria-label','我的灯：'+r.text);
+ release.flight=flight;
+ held.remove();
+ self.dataset.release='air';
+ fx.append(flight);
+ reflectLamp(x,signal);
+ afterAnimation(flight,'lantern-ascent',()=>finishRelease(),signal);
+}
+
+function walkToBank(r){
+ const {self,held,controller:{signal}}=release;
+ const scene=world.getBoundingClientRect(), current=self.getBoundingClientRect();
+ self.style.setProperty('--walk-x',current.left+current.width/2-scene.left+'px');
+ self.style.setProperty('--walk-y',scene.bottom-current.bottom+'px');
+ // The background uses center 67%, so the bank stays near this line as the viewport changes.
+ const bankHeight=app.clientHeight*.67+18;
+ const bankBottom=Math.max(0,(scene.height-bankHeight)/scene.height*100);
+ stand(50,bankBottom);
+ self.append(held);
+ self.dataset.release='walk';
+ afterAnimation(self,'walk-to-bank',()=>{
+  self.dataset.release='raise';
+  afterAnimation(held,'raise-lamp',()=>flyLantern(r),signal);
+ },signal);
+}
+
+function launch(r){
+ finishRelease(false);
+ if(st.paused||motionPreference.matches){publishReleasedWish();return}
+ const self=$('buddy-me'), held=el('span','held-lamp'), controller=new AbortController();
+ held.innerHTML=lamp;
+ held.setAttribute('aria-hidden','true');
+ release={self,held,controller};
+ self.dataset.release='turn';
+ afterAnimation(self.querySelector('.avatar'),'turn-to-river',()=>walkToBank(r),controller.signal);
 }
 function write(){
  open('write','写下心愿');body.append(el('p','muted','这句话会匿名挂在江边的灯上。可以写明年的期待，也可以记下今年的一件小事。'));
  const t=el('textarea');t.id='wish';t.setAttribute('aria-label','我的新年心愿');t.placeholder='到了 2027，我想……';t.maxLength=180;t.value=st.draft;const err=el('div','error');err.setAttribute('role','status');
  const send=btn('把心愿放上天空','main',()=>{const text=t.value.trim();if(!text)return;
   if(st.reject){st.reject=false;err.textContent='演示：这句话还没有公开。可以换一种说法，再放飞。';t.focus();return}
-  const r={id:++st.serial,text,echo:0,owner:me};st.personal.unshift(r);st.draft='';$('preset').value=st.empty?'empty':'sent';close();launch(r);notice('你的灯也在这里了')
+  const r={id:++st.serial,text,echo:0,owner:me};st.personal.unshift(r);st.draft='';$('preset').value=st.empty?'empty':'sent';close();launch(r)
  });send.disabled=!t.value.trim();t.oninput=()=>{st.draft=t.value;send.disabled=!t.value.trim();err.textContent=''};body.append(t,err,send);t.focus({preventScroll:true});
 }
 function showMine(){
@@ -145,12 +261,13 @@ function showMine(){
 }
 function share(r){open('share','心愿明信片');const card=el('div','card');card.append(el('span','eyebrow','2027　／　新年第一缕曙光'),el('b','','一起迎晨光'),el('p','quote',r.text),el('small','','她说 · 滨江许愿路　｜　来放一盏你的灯'));body.append(card,el('p','muted','分享效果预览，不会发送给任何人。'),btn('回到我的灯','main',showMine))}
 function reset(mode){
- close();stand(me.x,me.y);fx.replaceChildren();$('riverFx').replaceChildren();clearTimeout(fxTimer);clearTimeout(toastTimer);$('notice').textContent='';st.draft='';st.personal=[];st.reacted.clear();st.index=[0,2];st.empty=mode==='empty';st.reject=mode==='reject';
+ close();finishRelease(false);stand(me.x,me.y);fx.replaceChildren();$('riverFx').replaceChildren();clearTimeout(toastTimer);$('notice').textContent='';st.draft='';st.personal=[];st.reacted.clear();st.index=[0,2];st.empty=mode==='empty';st.reject=mode==='reject';
  if(mode==='sent'||mode==='echo'){st.personal.push({id:++st.serial,text:'想有人陪我在城市醒来之前，吃一次热乎乎的早饭。',echo:mode==='echo'?2:0,owner:me});st.index[0]=-1}
  renderStream();$('review').open=false;if(mode==='echo'||mode==='sent')showMine();else if(mode==='empty')emptyPick();else if(mode==='reject')write()
 }
-function motion(){app.classList.toggle('paused',st.paused);$('pause').textContent=st.paused?'继续动效':'暂停动效';$('pause').setAttribute('aria-pressed',String(st.paused))}
+function motion(){if(st.paused)finishRelease();app.classList.toggle('paused',st.paused);$('pause').textContent=st.paused?'继续动效':'暂停动效';$('pause').setAttribute('aria-pressed',String(st.paused))}
 $('write').onclick=write;$('pick').onclick=pick;$('mine').onclick=showMine;$('tone').onchange=e=>app.dataset.tone=e.target.value;$('preset').onchange=e=>reset(e.target.value);$('pause').onclick=()=>{st.paused=!st.paused;motion()};renderCrowd();renderStream();motion();
+motionPreference.addEventListener('change',event=>{if(event.matches)finishRelease()});
 })();
 </script>
 </body>
