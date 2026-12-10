@@ -321,7 +321,37 @@
   padding: 0 1rem;
 }
 
+:where(.skin) { position: relative; display: block; }
+.skin > img { display: block; width: 100%; height: auto; }
 .skin[data-fur] { filter: var(--fur-treatment); }
+.guestHead .skin { height: auto; }
+
+@supports (mask-image: linear-gradient(#000, #000)) or (-webkit-mask-image: linear-gradient(#000, #000)) {
+  .skin {
+    --shine-x: 40%;
+    --shine-y: 39%;
+  }
+
+  .skin[data-species="cat"] { --shine-x: 62%; --shine-y: 42%; }
+  .skin[data-species="rabbit"] { --shine-x: 33%; --shine-y: 42%; }
+  .skin[data-species="bear"] { --shine-x: 43%; }
+  .skin[data-species="dog"] { --shine-y: 41%; }
+
+  .skin::after {
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 2.9% 2.3% at calc(var(--shine-x) + 12%) calc(var(--shine-y) + 3%), #fff 10%, #fffd 40%, #fff0 100%),
+      radial-gradient(ellipse 10.5% 3.5% at var(--shine-x) var(--shine-y), #fff 12%, #fffe 33%, #fff7 62%, #fff0 100%),
+      linear-gradient(transparent 60%, #fff0 64%, #fff5 79%, #fffb 99%);
+    -webkit-mask: var(--skin-mask) center / 100% 100% no-repeat;
+    mask: var(--skin-mask) center / 100% 100% no-repeat;
+    mask-mode: alpha;
+    content: "";
+    pointer-events: none;
+  }
+}
+
 [data-fur="pink"] { --fur-swatch: #f89db6; --fur-treatment: hue-rotate(-46deg) saturate(.9) brightness(1.02); }
 [data-fur="orange"] { --fur-swatch: #f3b27b; --fur-treatment: hue-rotate(7deg) saturate(.9); }
 [data-fur="matcha"] { --fur-swatch: #abc677; --fur-treatment: hue-rotate(57deg) saturate(.86) brightness(1.03); }
@@ -367,7 +397,7 @@
 }
 
 .appearance-species .appearance-option { flex-direction: column; gap: 0; padding-bottom: 7px; }
-.appearance-option img { display: block; width: 100%; max-width: 49px; height: auto; }
+.appearance-option .skin { width: min(100%, 49px); }
 .appearance-radio:checked + .appearance-option { border-color: #8667a7; background: #eae0f2; }
 .appearance-radio:focus-visible + .appearance-option { outline: 2px solid #8667a7; outline-offset: 2px; }
 .appearance-swatch { width: 16px; height: 16px; flex: none; border-radius: 50%; background: var(--fur-swatch); }

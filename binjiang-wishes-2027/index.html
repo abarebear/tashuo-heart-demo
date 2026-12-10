@@ -69,7 +69,7 @@
   100%{transform:translate(calc(-50% + 8cqw),calc(-50% - 55cqh)) rotate(8deg) scale(.55);opacity:0}
 }
 </style>
-<link rel="stylesheet" href="homepage.css?v=4">
+<link rel="stylesheet" href="homepage.css?v=5">
 </head>
 <body>
 <svg class="atlas" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs>
@@ -147,7 +147,8 @@ function companionImage(animal,back=false){
  return `companions/${animal}${back?'-back':''}.webp`;
 }
 function skin(g,className='skin',back=false){
- return `<img class="${className}" src="${companionImage(g.species,back)}" data-fur="${g.color}" alt="" draggable="false" width="192" height="172">`;
+ const source=companionImage(g.species,back);
+ return `<span class="${className}" data-species="${g.species}" data-fur="${g.color}" style="--skin-mask:url('${source}')"><img src="${source}" alt="" draggable="false" width="192" height="172"></span>`;
 }
 function notice(text){$('notice').textContent=text;clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('notice').textContent='',2500)}
 function sceneSkin(g){
@@ -315,9 +316,12 @@ function showAvatar(){
  });
  const save=btn('保存形象','main',()=>{
   Object.assign(me,draft);
-  $('buddy-me').querySelectorAll('.skin').forEach(image=>{
-   image.src=companionImage(me.species,image.classList.contains('avatar-back'));
-   image.dataset.fur=me.color;
+  $('buddy-me').querySelectorAll('.skin').forEach(sprite=>{
+   const source=companionImage(me.species,sprite.classList.contains('avatar-back'));
+   sprite.querySelector('img').src=source;
+   sprite.style.setProperty('--skin-mask',`url("${source}")`);
+   sprite.dataset.species=me.species;
+   sprite.dataset.fur=me.color;
   });
   try{localStorage.setItem(appearanceKey,JSON.stringify(draft))}catch{/* Keep the session selection. */}
   close();notice('形象已更新');
