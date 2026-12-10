@@ -1,6 +1,13 @@
+:root {
+  --scene-max-width: 430px;
+  --scene-visible-height: min(100dvh, calc(min(100vw, var(--scene-max-width)) * 812 / 375));
+}
+
 .app {
   --design-px: calc(100cqw / 750);
   --heading-font: "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
+  width: min(100%, var(--scene-max-width));
+  aspect-ratio: 375 / 812;
   container-type: size;
   grid-template-rows: minmax(0, 1fr) clamp(96px, 13.24%, 124px);
   background-color: #4c83d2;
@@ -305,12 +312,21 @@
 .profile-avatar { display: block; width: 112px; height: auto; margin: 0 auto; }
 .share-link { width: 100%; padding: .75rem; font: inherit; }
 
-@media (max-height: 650px) {
-  .app-chrome { scale: 1 .84; transform-origin: center top; }
-  .review { top: calc(116 * var(--design-px)); }
-  .mast { top: calc(196 * var(--design-px)); gap: calc(12 * var(--design-px)); }
-  .mast h1 { font-size: calc(66 * var(--design-px)); }
-  .share-site { top: calc(202 * var(--design-px)); }
-  .float .snippet { padding: calc(16 * var(--design-px)) calc(24 * var(--design-px)); }
-  .dock { gap: calc(24 * var(--design-px)); }
+.veil {
+  --zenith: #aad4df;
+  --light: #f3babc;
+  position: fixed;
+  inset: 0;
+  width: min(100%, var(--scene-max-width));
+  height: var(--scene-visible-height);
+  margin: auto;
+}
+
+.app[data-tone="gold"] ~ .veil { --zenith: #c0d8db; --light: #f4c3a9; }
+.app[data-tone="rose"] ~ .veil { --zenith: #c2cde7; --light: #efc0d5; }
+
+.notice {
+  position: fixed;
+  bottom: calc((100dvh - var(--scene-visible-height)) / 2 + var(--scene-visible-height) * .17);
+  max-width: min(88%, 378px);
 }
