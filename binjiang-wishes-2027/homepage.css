@@ -14,7 +14,7 @@
   background-color: #171637;
   background-image:
     linear-gradient(var(--scene-tint, transparent), var(--scene-tint, transparent)),
-    url("figma-assets/background.webp?v=2");
+    url("figma-assets/background.webp?v=3");
   background-position: center 67%;
   background-size: cover;
 }
