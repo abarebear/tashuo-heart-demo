@@ -466,7 +466,7 @@
   position: absolute;
   top: 43%;
   left: 50%;
-  width: calc(50.73 * var(--design-px));
+  width: calc(84 * var(--design-px));
   height: auto;
   translate: -50% -50%;
 }
