@@ -210,6 +210,7 @@
   position: absolute;
   top: 38.04%;
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   justify-items: center;
   align-content: start;
   width: 40.267%;
@@ -248,7 +249,9 @@
 .float.two .lamp-slot img, .pin:first-child img { scale: -1 1; rotate: 3.66deg; }
 .float .snippet {
   display: block;
-  width: 100%;
+  width: fit-content;
+  max-width: 100%;
+  min-width: 0;
   padding: calc(24 * var(--design-px)) calc(36 * var(--design-px));
   border: 0;
   border-radius: calc(50 * var(--design-px));
