@@ -96,8 +96,8 @@
   <p class="wish-count" aria-label="演示：162457 人已许下心愿">162457 人已许下心愿</p>
  </header>
  <button class="scene-action share-site" id="share-site" type="button"><span class="icon-slot"><img src="figma-assets/share.svg" alt=""></span>分享</button>
- <button class="scene-action show-avatar" id="show-avatar" type="button"><span class="icon-slot"><img src="figma-assets/avatar.svg" alt=""></span>我的形象</button>
- <button class="scene-action show-replies" id="mine" type="button"><span class="icon-slot"><img src="figma-assets/replies.svg" alt=""></span>灯与回应</button>
+ <button class="scene-action show-avatar" id="show-avatar" type="button"><span class="icon-slot"><img src="figma-assets/avatar.png" alt=""></span>我的形象</button>
+ <button class="scene-action show-replies" id="mine" type="button"><span class="icon-slot"><img src="figma-assets/replies.png" alt=""></span>灯与回应</button>
  <div class="stream" id="stream" aria-label="缓缓升起的心愿"></div>
  <div class="crowd" id="crowd" aria-label="江边散步的伙伴"></div>
  <div class="fx" id="fx"></div>
@@ -148,10 +148,10 @@ function renderStream(){
  for(let i=0;i<2;i++){
   const pin=el('div','pin');
   pin.setAttribute('aria-hidden','true');
-  pin.innerHTML='<img src="figma-assets/lantern-tiny.svg" alt="">';
+  pin.innerHTML='<img src="figma-assets/lantern-tiny.png" alt="">';
   stream.append(pin);
  }
- for(let i=0;i<2;i++){const b=btn('','float '+(i?'two':'one'),()=>cardAt(i).owner===me?showMine():read(cardAt(i)));b.innerHTML='<span class="lamp-slot"><img src="figma-assets/lantern-'+(i?'small':'large')+'.svg" alt=""></span><span class="snippet"><span class="excerpt"></span></span>';setFloat(b,i);
+ for(let i=0;i<2;i++){const b=btn('','float '+(i?'two':'one'),()=>cardAt(i).owner===me?showMine():read(cardAt(i)));b.innerHTML='<span class="lamp-slot"><img src="figma-assets/lantern-'+(i?'small':'large')+'.png" alt=""></span><span class="snippet"><span class="excerpt"></span></span>';setFloat(b,i);
   b.addEventListener('animationiteration',e=>{if(e.target!==b||st.tab||document.hidden||st.paused)return;st.index[i]=(st.index[i]+(i?5:3))%records.length;if(st.index[i]===st.index[1-i])st.index[i]=(st.index[i]+1)%records.length;setFloat(b,i);wiggle(cardAt(i).owner.id)});stream.append(b)}
 }
 function open(tab,title){
