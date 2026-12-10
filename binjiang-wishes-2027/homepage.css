@@ -214,7 +214,7 @@
   width: 40.267%;
   padding: 0;
   pointer-events: auto;
-  animation: drift var(--float-time, 16s) ease-in-out infinite;
+  animation: float-up var(--float-time, 16s) ease-in-out infinite;
   animation-delay: var(--float-delay, -4s);
 }
 
@@ -228,11 +228,12 @@
   height: calc(var(--lantern-box) * var(--design-px));
 }
 
+.float .lamp-slot { animation: sway 4.5s ease-in-out infinite; }
 .float.one .lamp-slot { --lantern-box: 90.257; --lantern-art: 149.43; margin-bottom: calc(-14 * var(--design-px)); }
-.float.two .lamp-slot { --lantern-box: 67.958; --lantern-art: 112.51; margin-bottom: calc(-10 * var(--design-px)); }
-.pin { --lantern-box: 42.474; --lantern-art: 70.32; position: absolute; opacity: .6; }
+.float.two .lamp-slot { --lantern-box: 67.958; --lantern-art: 112.51; --sway-angle: -8.66deg; margin-bottom: calc(-10 * var(--design-px)); animation-delay: -2s; }
+.pin { --lantern-box: 42.474; --lantern-art: 70.32; position: absolute; opacity: .6; animation: bob 5s ease-in-out infinite; }
 .pin:first-child { left: 10.4%; top: 27.61%; }
-.pin:nth-child(2) { left: 35.33%; top: 31.09%; }
+.pin:nth-child(2) { left: 35.33%; top: 31.09%; animation-delay: -1s; }
 .lamp-slot img, .pin img {
   position: absolute;
   inset: 50% auto auto 50%;
@@ -269,9 +270,20 @@
   overflow: hidden;
 }
 
-@keyframes drift {
-  0%, 100% { translate: 0 0; }
-  50% { translate: 2px -4px; }
+@keyframes float-up {
+  0% { transform: translateY(20px); opacity: .05; }
+  12% { opacity: 1; }
+  55% { transform: translate(3px, -3px); }
+  84% { opacity: 1; }
+  100% { transform: translate(-2px, -29px); opacity: .04; }
+}
+
+@keyframes sway {
+  50% { transform: translateY(-2px) rotate(var(--sway-angle, 8.66deg)); }
+}
+
+@keyframes bob {
+  50% { transform: translateY(-5px); }
 }
 
 .dock {
