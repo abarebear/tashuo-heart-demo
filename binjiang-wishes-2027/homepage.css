@@ -321,7 +321,58 @@
   padding: 0 1rem;
 }
 
-.profile-avatar { display: block; width: 112px; height: auto; margin: 0 auto; }
+.skin[data-fur] { filter: var(--fur-treatment); }
+[data-fur="pink"] { --fur-swatch: #f89db6; --fur-treatment: hue-rotate(-46deg) saturate(.9) brightness(1.02); }
+[data-fur="orange"] { --fur-swatch: #f3b27b; --fur-treatment: hue-rotate(7deg) saturate(.9); }
+[data-fur="matcha"] { --fur-swatch: #abc677; --fur-treatment: hue-rotate(57deg) saturate(.86) brightness(1.03); }
+[data-fur="blue"] { --fur-swatch: #8ac9f0; --fur-treatment: hue-rotate(180deg) saturate(.89) brightness(1.06); }
+[data-fur="purple"] { --fur-swatch: #c4adf3; --fur-treatment: hue-rotate(238deg) saturate(.79) brightness(1.04); }
+[data-fur="teal"] { --fur-swatch: #86cbbd; --fur-treatment: hue-rotate(139deg) saturate(.68) brightness(1.04); }
+
+.appearance-picker { display: grid; gap: 14px; }
+.appearance-preview {
+  display: grid;
+  place-items: center;
+  min-height: 112px;
+  border-radius: 18px;
+  background: radial-gradient(ellipse at 50% 57%, #fff1e2, #eee2f1 84%);
+}
+
+.profile-avatar { display: block; width: 120px; height: auto; }
+.appearance-options { min-width: 0; margin: 0; padding: 0; border: 0; }
+.appearance-options legend { margin-bottom: 7px; padding: 0; font-size: 13px; font-weight: 600; }
+.appearance-grid { display: grid; gap: 7px; }
+.appearance-species .appearance-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.appearance-color .appearance-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.appearance-choice { position: relative; cursor: pointer; }
+.appearance-radio {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  clip-path: inset(50%);
+}
+
+.appearance-option {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  min-height: 42px;
+  padding: 5px;
+  border: 1px solid #b9a2bd55;
+  border-radius: 12px;
+  background: #fff8;
+  font-size: 12px;
+  text-align: center;
+}
+
+.appearance-species .appearance-option { flex-direction: column; gap: 0; padding-bottom: 7px; }
+.appearance-option img { display: block; width: 100%; max-width: 49px; height: auto; }
+.appearance-radio:checked + .appearance-option { border-color: #8667a7; background: #eae0f2; }
+.appearance-radio:focus-visible + .appearance-option { outline: 2px solid #8667a7; outline-offset: 2px; }
+.appearance-swatch { width: 16px; height: 16px; flex: none; border-radius: 50%; background: var(--fur-swatch); }
+.appearance-picker .main { margin-top: 0; }
+
 .share-link { width: 100%; padding: .75rem; font: inherit; }
 
 .veil {
