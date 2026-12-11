@@ -11,10 +11,11 @@
   aspect-ratio: 375 / 812;
   container-type: size;
   grid-template-rows: minmax(0, 1fr) clamp(96px, 13.24%, 124px);
-  background-color: #171637;
+  background-color: #4c83d2;
   background-image:
     linear-gradient(var(--scene-tint, transparent), var(--scene-tint, transparent)),
-    url("figma-assets/background.webp?v=3");
+    linear-gradient(transparent 75.86%, #ca909c52),
+    url("figma-assets/background.webp?v=4");
   background-position: center 67%;
   background-size: cover;
 }
@@ -34,7 +35,7 @@
 .status-bar {
   height: calc(116 * var(--design-px));
   padding-top: calc(4 * var(--design-px));
-  color: #fff;
+  color: #000;
   font: 600 calc(31.716 * var(--design-px)) / 1 system-ui, sans-serif;
 }
 
@@ -57,7 +58,6 @@
   right: 9.5%;
   width: calc(159.196 * var(--design-px));
   height: auto;
-  filter: invert(1);
 }
 
 .toolbar { height: calc(108 * var(--design-px)); }
