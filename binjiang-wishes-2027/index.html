@@ -28,7 +28,7 @@
 @keyframes hop{0%,100%{transform:none}22%{transform:scale(1.04,.94)}60%{transform:translateY(-5px) rotate(-5deg)}}
 @media(prefers-reduced-motion:reduce){.buddy .skin,.buddy .eyes,.lamp-echo{animation:none!important}}
 
-.lift span{color:#4b4254;background:#fff2ebd9;border:1px solid #fff9f0aa;text-shadow:none;box-shadow:0 2px 8px #8491ab18}
+.lift .flight-caption{color:#4b4254;background:#fff2ebd9;border:1px solid #fff9f0aa;text-shadow:none;box-shadow:0 2px 8px #8491ab18}
 .buddy{align-items:end}.buddy .skin{display:block;width:100%;height:auto;pointer-events:none;filter:none;animation:softFloat 4.8s var(--lag) ease-in-out infinite}.buddy:before{left:18%;bottom:1.5%;width:67%;height:7%;background:radial-gradient(ellipse,#655d7d60 0%,#6b658134 40%,transparent 73%);filter:blur(1px)}.buddy.reach .skin{animation:softGreet 1.15s ease-in-out}.buddy .tag{background:#f9efeaaf;border:1px solid #fff8f36e;color:#49475c}.guestHead .skin{display:block;width:50px;height:44px;object-fit:contain}
 
 .card{background:linear-gradient(180deg,var(--zenith),#f8d7dc 66%,#bdc0d0);color:#41475f;padding-bottom:102px}.card .eyebrow,.card small{color:#50495e}.card:after{height:88px;background:var(--shore-study) center 89% / 100% auto no-repeat;mask-image:linear-gradient(transparent,#000 48%);z-index:-1}
@@ -52,7 +52,7 @@
 #buddy-me[data-release=raise] .held-lamp{animation:raise-lamp .78s ease-in-out both}
 .held-lamp .lamp,.lift .lamp{position:absolute;top:50%;left:50%;translate:-50% -50%;width:60px;height:auto;pointer-events:none}
 .lift{position:absolute;z-index:2;padding:0;pointer-events:auto;animation:lantern-ascent 3.6s linear both}
-.lift span{position:absolute;top:100%;left:50%;translate:-50% 0;width:max-content;max-width:42cqw;padding:5px 8px;border-radius:12px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;font-size:12px;animation:lantern-caption .26s ease-out .48s backwards}
+.lift .flight-caption{position:absolute;top:100%;left:50%;translate:-50% 0;width:max-content;max-width:calc(250 * var(--design-px) + 18px);padding:5px 8px;border-radius:12px;overflow:hidden;white-space:normal;font-size:12px;animation:lantern-caption .26s ease-out .48s backwards}
 @keyframes turn-to-river{0%,100%{scale:1}46%,54%{scale:.06 1}}
 @keyframes hide-front{0%{opacity:1}50%,100%{opacity:0}}
 @keyframes show-back{0%{opacity:0}50%,100%{opacity:1}}
@@ -69,7 +69,7 @@
   100%{transform:translate(calc(-50% + 8cqw),calc(-50% - 55cqh)) rotate(8deg) scale(.55);opacity:0}
 }
 </style>
-<link rel="stylesheet" href="homepage.css?v=12">
+<link rel="stylesheet" href="homepage.css?v=13">
 </head>
 <body>
 <main class="app" id="app">
@@ -83,22 +83,21 @@
   </div>
   <div class="toolbar">
    <button class="toolbar-back" id="back" type="button" aria-label="返回"><img src="figma-assets/back.svg" alt=""></button>
-   <img class="toolbar-logo" src="figma-assets/logo.svg" alt="她说">
+   <img class="toolbar-logo" src="figma-assets/home-logo.png" alt="她说">
   </div>
  </div>
  <header class="mast">
   <h1>漫天心愿</h1>
-  <p class="wish-count" aria-label="演示：162457 人已许下心愿">162457 人已许下心愿</p>
  </header>
- <button class="scene-action share-site" id="share-site" type="button"><span class="icon-slot"><img src="figma-assets/share.svg" alt=""></span>分享</button>
- <button class="scene-action show-avatar" id="show-avatar" type="button"><span class="icon-slot"><img src="figma-assets/avatar.png" alt=""></span>我的形象</button>
+ <button class="scene-action scene-icon music-toggle" id="music-toggle" type="button" aria-label="背景音乐" aria-pressed="false"><img class="music-off" src="figma-assets/music-off.png" alt="" width="50" height="50"><img class="music-on" src="figma-assets/music-on.png" alt="" width="50" height="50"></button>
+ <button class="scene-action scene-icon share-site" id="share-site" type="button" aria-label="分享"><img src="figma-assets/home-share.png" alt="" width="50" height="50"></button>
  <button class="scene-action show-replies" id="mine" type="button"><span class="icon-slot"><img src="figma-assets/replies.png" alt=""></span>灯与回应</button>
  <div class="stream" id="stream" aria-label="缓缓升起的心愿"></div>
  <div class="crowd" id="crowd" aria-label="江边散步的伙伴"></div>
  <div class="fx" id="fx"></div>
- <p class="partner-hint">试试碰碰伙伴<img src="figma-assets/partner-hint-tail.svg" alt=""></p>
 </section>
 <footer class="dock"><button class="primary" id="write" type="button">写下心愿</button><button class="pick" id="pick" type="button">捡一盏灯</button></footer>
+<audio id="background-music" src="figma-assets/wish-background-music.mp3" preload="none" loop hidden></audio>
 <details class="review" id="review"><summary aria-label="试演设置"><img src="figma-assets/mini-program-controls.svg" alt=""></summary><div><small>伙伴、心愿均为本地演示</small><label>江边天色<select id="tone"><option value="peach">晨蓝 · 江边破晓</option><option value="rose">雾紫 · 玫瑰霞</option><option value="gold">杏粉 · 薄金霞</option></select></label><label>体验状态<select id="preset"><option value="first">初到江边</option><option value="sent">已经放灯</option><option value="echo">收到同频回音</option><option value="empty">暂时无灯可捡</option><option value="reject">模拟一次审核退回</option></select></label><button id="pause" aria-pressed="false">暂停动效</button></div></details>
 </main>
 <div class="notice" id="notice" role="status"></div>
@@ -120,35 +119,36 @@
 const $=id=>document.getElementById(id), app=$('app'),world=$('world'),crowd=$('crowd'),stream=$('stream'),fx=$('fx'),veil=$('veil'),body=$('body');
 const art=JSON.parse($('watercolors').textContent);
 veil.style.setProperty('--shore-study',`url("${art.shore}")`);
-const species={cat:'小猫',rabbit:'小兔',bear:'小熊',dog:'小狗'};
-const furColors={pink:'桃红',orange:'橘黄',matcha:'抹茶绿',blue:'水漾蓝',purple:'梦幻紫',teal:'雾霭青'};
-const appearanceKey='binjiang-companion-appearance';
-function loadAppearance(){
- try{
-  const saved=JSON.parse(localStorage.getItem(appearanceKey));
-  if(saved&&Object.hasOwn(species,saved.species)&&Object.hasOwn(furColors,saved.color)){
-   return {species:saved.species,color:saved.color};
-  }
- }catch{/* Use the default when storage is unavailable. */}
- return {species:'cat',color:'orange'};
+function homeBuddy({frame,name,...buddy}){
+ const [left,top,width,height]=frame;
+ return {...buddy,name:name||'momo',width,height,x:(left+width/2)/750*100,y:(1409-top-height)/1409*100};
 }
 const guests=[
- {id:'peach',name:'桃桃',species:'cat',color:'pink',x:16,y:8.7,size:78,text:'想明年有个人，跟我分最后一块芝士蛋糕'},
- {id:'mint',name:'青芽',species:'rabbit',color:'matcha',x:32,y:16.5,size:68,text:'今年终于学会了游泳。想找个人把这个小事讲一遍。'},
- {id:'lilac',name:'云团团',species:'bear',color:'purple',x:68,y:17,size:76,text:'想再勇敢一次，先跟喜欢的人说周末见。'},
- {id:'sky',name:'雾耳',species:'dog',color:'teal',x:85,y:20,size:59,text:'下次路过江边，想有人一起停下来吹吹风。'}
-];
-const me={id:'me',name:'我',...loadAppearance(),x:50,y:10.4,size:84};
+ {id:'peach',name:'可可乐乐哈...',image:'home-taotao.png',frame:[124,1162,115,103],text:'想明年有个人，跟我分最后一块芝士蛋糕'},
+ {id:'mint',name:'青瓜🌶️',image:'home-qingya.png',frame:[462,1102,111,99],text:'今年终于学会了游泳。想找个人把这个小事讲一遍。'},
+ {id:'lilac',name:'鸡仔的',image:'home-chick.png',frame:[596,1041,115,103],text:'想再勇敢一次，先跟喜欢的人说周末见。'},
+ {id:'sky',image:'home-momo.png',frame:[348,1189,122,110],text:'下次路过江边，想有人一起停下来吹吹风。'},
+ {id:'expert',name:'奶茶鉴赏专家',image:'home-expert.png',frame:[53,1028,139,124],labelGap:-1,text:'想暴富'}
+].map(homeBuddy);
+const me=homeBuddy({id:'me',name:'我',image:'home-me.png',frame:[283,1082,117,79],labelGap:7});
 const samples=['明年想带妈妈坐一次她念叨了很久的夜班火车。','想找个人一起买菜，认真讨论晚上吃什么。','今年一个人搬了家，窗台上的薄荷，已经长出第二片叶子了…','希望忙了一整天回家，还有力气听完一张专辑。','新的一年，想把手机里收藏的那条徒步路线走完。','第一次在陌生城市过年。今天楼下的阿姨记住了我爱喝什么。','不想再把好消息攒到很大，才告诉朋友。','愿自己下次说「我挺好的」时，是真的挺好。'];
 const reactionTypes={same:['❤️','我也是'],together:['🤝','一起呀'],wish:['✨','心愿成真'],hug:['🧸','抱抱']};
 const sampleTotals=[{same:20,together:1,wish:102},{same:20,together:102,wish:106,hug:104},{same:12,wish:2,hug:1}];
 // A lamp is a single record. Its floating excerpt, its owner and its sheet always agree.
-const records=guests.map(g=>({id:g.id,owner:g,text:g.text})).concat(samples.map((text,i)=>({id:'s'+i,owner:guests[i%4],text}))).map((record,i)=>({
+const originalGuests=guests.filter(guest=>guest.id!=='expert');
+const records=guests.map(g=>({id:g.id,owner:g,text:g.text})).concat(samples.map((text,i)=>({id:'s'+i,owner:originalGuests[i%originalGuests.length],text}))).map((record,i)=>({
  ...record,
- profile:{name:record.owner.name,gender:['peach','mint'].includes(record.owner.id)?'female':'male',region:'北京·朝阳'},
+ profile:{name:record.owner.name,gender:['peach','mint','expert'].includes(record.owner.id)?'female':'male',region:'北京·朝阳'},
  totals:sampleTotals[i%sampleTotals.length]
 }));
 const recordById=new Map(records.map(record=>[record.id,record]));
+const lanternLanes=['one','two','three'];
+const initialLanterns=['s2','peach','expert'].map(id=>records.findIndex(record=>record.id===id));
+function lanternIndexes(history){
+ const indexes=[...initialLanterns];
+ if(history.released.length)indexes[0]=-1;
+ return indexes;
+}
 const historyPrefix='binjiang-lantern-history:';
 function blankHistory(){return {released:[],picked:[],reactions:new Map()}}
 function loadHistory(){
@@ -175,7 +175,7 @@ function loadHistory(){
 }
 const userHistory=loadHistory();
 const motionPreference=matchMedia('(prefers-reduced-motion: reduce)');
-const st={history:userHistory,empty:false,reject:false,draft:'',index:[userHistory.released.length?-1:6,0],tab:null,prevFocus:null,paused:motionPreference.matches};
+const st={history:userHistory,empty:false,reject:false,draft:'',index:lanternIndexes(userHistory),tab:null,prevFocus:null,paused:motionPreference.matches};
 function saveHistory(kind,id,value){
  if(st.history!==userHistory)return;
  try{localStorage.setItem(historyPrefix+kind+':'+id,JSON.stringify(value))}catch{/* Keep this visit's state. */}
@@ -188,19 +188,38 @@ const headerLamps=document.querySelectorAll('.sheet-lantern');
 function sheetArt(file,cls=''){
  const image=el('img',cls);image.alt='';image.src='figma-assets/'+file;return image;
 }
-function companionImage(animal,back=false){
- return `companions/${animal}${back?'-back':''}.webp`;
-}
 function skin(g,className='skin',back=false){
- const source=companionImage(g.species,back);
- return `<span class="${className}" data-species="${g.species}" data-fur="${g.color}" style="--skin-mask:url('${source}')"><img src="${source}" alt="" draggable="false" width="192" height="172"></span>`;
+ const source=back?'companions/dog-back.webp':'figma-assets/'+g.image;
+ const color=back?' data-fur="blue"':'';
+ return `<span class="${className}"${color}><img src="${source}" alt="" draggable="false" width="${g.width}" height="${g.height}"></span>`;
 }
 function notice(text){$('notice').textContent=text;clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('notice').textContent='',2500)}
+const music=$('background-music'),musicToggle=$('music-toggle');
+function syncMusic(){musicToggle.setAttribute('aria-pressed',String(!music.paused&&!music.ended&&!music.error))}
+for(const event of ['play','pause','ended','error'])music.addEventListener(event,syncMusic);
+musicToggle.onclick=async()=>{
+ if(!music.paused){music.pause();syncMusic();return}
+ try{await music.play();syncMusic()}catch(error){
+  if(error.name!=='AbortError')notice('音乐暂时无法播放');
+  syncMusic();
+ }
+};
 function sceneSkin(g){
  if(g!==me)return skin(g);
  return '<span class="avatar">'+skin(g,'skin avatar-front')+skin(g,'skin avatar-back',true)+'</span>';
 }
-function renderCrowd(){crowd.replaceChildren();for(const g of [...guests,me]){const b=btn('','buddy',()=>g===me?showMine():st.empty?emptyPick():read(st.index.map((_,i)=>cardAt(i)).find(r=>r.owner===g)||records.find(r=>r.id===g.id)));b.id='buddy-'+g.id;b.setAttribute('aria-label',g===me?'我：查看我的灯':'读一读'+g.name+'的心愿');b.style.cssText=`--x:${g.x}%;--y:${g.y}%;--size:${g.size}px;--lag:${-g.x/13}s`;b.innerHTML=sceneSkin(g);b.append(el('span','tag'+(g===me?' self':''),g===me?'我':g.name));crowd.append(b)}}
+function renderCrowd(){
+ crowd.replaceChildren();
+ for(const g of [...guests,me]){
+  const b=btn('','buddy',()=>g===me?showMine():st.empty?emptyPick():read(st.index.map((_,i)=>cardAt(i)).find(r=>r.owner===g)||recordById.get(g.id)));
+  b.id='buddy-'+g.id;
+  b.setAttribute('aria-label',g===me?'我：查看我的灯':'读一读'+g.name+'的心愿');
+  b.style.cssText=`--x:${g.x}%;--y:${g.y}%;--size:calc(${g.width} * var(--design-px));--buddy-height:calc(${g.height} * var(--design-px));--label-gap:calc(${g.labelGap||0} * var(--design-px));--lag:${-g.x/13}s`;
+  b.innerHTML=sceneSkin(g);
+  b.append(el('span','tag'+(g===me?' self':''),g.name));
+  crowd.append(b);
+ }
+}
 function cardAt(lane){return st.index[lane]===-1?st.history.released[0]:records[st.index[lane]]}
 function setFloat(b,i){const r=cardAt(i);b.querySelector('.excerpt').textContent=r.text;b.setAttribute('aria-label','读这盏灯：'+r.text);b.dataset.record=r.id}
 function renderStream(){
@@ -211,8 +230,18 @@ function renderStream(){
   pin.innerHTML=lamp;
   stream.append(pin);
  }
- for(let i=0;i<2;i++){const b=btn('','float '+(i?'two':'one'),()=>cardAt(i).owner===me?showMine():read(cardAt(i)));b.innerHTML='<span class="lamp-slot">'+lamp+'</span><span class="snippet"><span class="excerpt"></span></span>';setFloat(b,i);
-  b.addEventListener('animationiteration',e=>{if(e.target!==b||st.tab||document.hidden||st.paused)return;st.index[i]=(st.index[i]+(i?5:3))%records.length;if(st.index[i]===st.index[1-i])st.index[i]=(st.index[i]+1)%records.length;setFloat(b,i);wiggle(cardAt(i).owner.id)});stream.append(b)}
+ lanternLanes.forEach((lane,i)=>{
+  const b=btn('','float '+lane,()=>cardAt(i).owner===me?showMine():read(cardAt(i)));
+  b.innerHTML='<span class="lamp-slot">'+lamp+'</span><span class="snippet"><span class="excerpt"></span></span>';
+  setFloat(b,i);
+  b.addEventListener('animationiteration',event=>{
+   if(event.target!==b||st.tab||document.hidden||st.paused)return;
+   let next=(st.index[i]+3+2*i)%records.length;
+   while(st.index.includes(next))next=(next+1)%records.length;
+   st.index[i]=next;setFloat(b,i);wiggle(cardAt(i).owner.id);
+  });
+  stream.append(b);
+ });
 }
 function fitSheetViewport(){
  const view=window.visualViewport;
@@ -343,7 +372,9 @@ function flyLantern(r){
  flight.style.left=x+'px';
  flight.style.top=y+'px';
  flight.innerHTML=lamp;
- flight.append(el('span','',r.text));
+ const caption=el('span','flight-caption');
+ caption.append(el('span','excerpt',r.text));
+ flight.append(caption);
  flight.setAttribute('aria-label','我的灯：'+r.text);
  release.flight=flight;
  held.remove();
@@ -400,59 +431,6 @@ function write(){
  send.disabled=!t.value.trim();
  t.oninput=()=>{st.draft=t.value;send.disabled=!t.value.trim();err.textContent='';t.removeAttribute('aria-invalid')};
  body.append(help,field,send);
-}
-function appearanceGroup(name,title,options,selected,decorate){
- const group=el('fieldset','appearance-options appearance-'+name);
- const choices=el('div','appearance-grid');
- for(const [key,label] of Object.entries(options)){
-  const radio=el('input','appearance-radio');
-  radio.type='radio';radio.name=name;radio.value=key;radio.checked=key===selected;
-  const card=el('span','appearance-option');
-  decorate(card,key);
-  card.append(el('span','',label));
-  const option=el('label','appearance-choice');
-  option.append(radio,card);choices.append(option);
- }
- group.append(el('legend','',title),choices);
- return group;
-}
-function showAvatar(){
- open('avatar','我的形象');
- const draft={species:me.species,color:me.color};
- const picker=el('div','appearance-picker');
- const preview=el('div','appearance-preview');
- preview.setAttribute('role','img');
- const animals=appearanceGroup('species','形象',species,draft.species,(card,key)=>{
-  card.innerHTML=skin({species:key,color:draft.color});
- });
- const colors=appearanceGroup('color','主色调',furColors,draft.color,(card,key)=>{
-  const swatch=el('span','appearance-swatch');
-  swatch.dataset.fur=key;swatch.setAttribute('aria-hidden','true');card.append(swatch);
- });
- function renderPreview(){
-  preview.innerHTML=skin(draft,'skin profile-avatar');
-  preview.setAttribute('aria-label',furColors[draft.color]+'的'+species[draft.species]);
-  animals.querySelectorAll('.skin').forEach(image=>{image.dataset.fur=draft.color});
- }
- picker.addEventListener('change',event=>{
-  draft[event.target.name]=event.target.value;
-  renderPreview();
- });
- const save=btn('保存形象','main',()=>{
-  Object.assign(me,draft);
-  $('buddy-me').querySelectorAll('.skin').forEach(sprite=>{
-   const source=companionImage(me.species,sprite.classList.contains('avatar-back'));
-   sprite.querySelector('img').src=source;
-   sprite.style.setProperty('--skin-mask',`url("${source}")`);
-   sprite.dataset.species=me.species;
-   sprite.dataset.fur=me.color;
-  });
-  try{localStorage.setItem(appearanceKey,JSON.stringify(draft))}catch{/* Keep the session selection. */}
-  close();notice('形象已更新');
- });
- renderPreview();
- picker.append(preview,animals,colors,save);
- body.append(picker);
 }
 function showShare(){
  open('site-share','分享');
@@ -556,12 +534,12 @@ function demoHistory(mode){
 }
 function reset(mode){
  close();finishRelease(false);stand(me.x,me.y);fx.replaceChildren();$('riverFx').replaceChildren();clearTimeout(toastTimer);$('notice').textContent='';st.draft='';
- st.history=mode==='first'?userHistory:demoHistory(mode);st.index=[st.history.released.length?-1:6,0];st.empty=mode==='empty';st.reject=mode==='reject';avoid=-1;
+ st.history=mode==='first'?userHistory:demoHistory(mode);st.index=lanternIndexes(st.history);st.empty=mode==='empty';st.reject=mode==='reject';avoid=-1;
  renderStream();$('review').open=false;if(mode==='echo'||mode==='sent')showMine();else if(mode==='empty')emptyPick();else if(mode==='reject')write()
 }
 function motion(){if(st.paused)finishRelease();app.classList.toggle('paused',st.paused);$('pause').textContent=st.paused?'继续动效':'暂停动效';$('pause').setAttribute('aria-pressed',String(st.paused))}
 $('write').onclick=write;$('pick').onclick=pick;$('mine').onclick=()=>showMine();
-$('show-avatar').onclick=showAvatar;$('share-site').onclick=showShare;
+$('share-site').onclick=showShare;
 $('back').onclick=()=>{if(history.length>1)history.back()};
 $('tone').onchange=e=>app.dataset.tone=e.target.value;$('preset').onchange=e=>reset(e.target.value);$('pause').onclick=()=>{st.paused=!st.paused;motion()};renderCrowd();renderStream();motion();
 motionPreference.addEventListener('change',event=>{if(event.matches)finishRelease()});
