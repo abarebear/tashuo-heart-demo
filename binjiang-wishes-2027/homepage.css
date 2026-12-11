@@ -149,6 +149,14 @@
 .music-toggle[aria-pressed="false"] .music-on,
 .music-toggle[aria-pressed="true"] .music-off { display: none; }
 
+@media (prefers-reduced-motion: no-preference) {
+  .music-toggle[aria-pressed="true"] .music-on { animation: music-icon-spin 12s linear infinite; }
+}
+
+@keyframes music-icon-spin {
+  to { transform: rotate(360deg); }
+}
+
 .show-replies {
   --icon-width: 85.33;
   top: calc(874 * var(--design-px));
