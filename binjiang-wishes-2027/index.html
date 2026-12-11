@@ -41,32 +41,32 @@
 
 .distant-firework {
   position: absolute;
-  top: 52%;
-  left: 13%;
+  top: 46.5%;
+  left: 87%;
   width: 44em;
   height: 44em;
-  font-size: calc(2 * var(--design-px));
-  color: #fff0cf;
+  font-size: calc(2.3 * var(--design-px));
+  color: #fff5db;
   translate: -50% -50%;
   opacity: 0;
 }
 
 .distant-firework + .distant-firework {
-  top: 44%;
-  left: 85%;
-  color: #f8e4ff;
+  top: 51.5%;
+  left: 13%;
+  color: #fae9ff;
   rotate: 24deg;
-  scale: .85;
-  --burst-delay: 8.5s;
+  scale: .9;
+  --burst-delay: 5.8s;
 }
 
 .distant-firework::before {
   content: "";
   position: absolute;
   inset: 0;
-  background: repeating-conic-gradient(from 4deg, currentColor 0deg 1.8deg, transparent 3.2deg 30deg);
-  mask-image: radial-gradient(circle, transparent 10%, #000 35%, transparent 67%);
-  opacity: .58;
+  background: repeating-conic-gradient(from 4deg, currentColor 0deg 2.3deg, transparent 4deg 30deg);
+  mask-image: radial-gradient(circle, transparent 8%, #000 32%, transparent 69%);
+  opacity: .75;
 }
 
 .distant-firework::after {
@@ -74,9 +74,10 @@
   position: absolute;
   inset: 50% auto auto 50%;
   translate: -50% -50%;
-  width: 1.6em;
-  height: 1.6em;
+  width: 1.9em;
+  height: 1.9em;
   border-radius: 50%;
+  background: currentColor;
   box-shadow:
     1em -18em 0 currentColor, 10em -16em 0 currentColor, 17em -9em 0 -.2em currentColor,
     20em 1em 0 currentColor, 14em 9em 0 -.15em currentColor, 9em 16em 0 currentColor,
@@ -85,13 +86,14 @@
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .distant-firework { animation: distant-burst 16s var(--burst-delay, 1.5s) infinite; }
+  .distant-firework { animation: distant-burst 12s var(--burst-delay, .2s) infinite; }
 }
 
 @keyframes distant-burst {
   0% { opacity: 0; transform: scale(.24); animation-timing-function: ease-out; }
-  2% { opacity: .5; transform: scale(.64); animation-timing-function: ease-out; }
-  10%, 100% { opacity: 0; transform: translateY(3em) scale(1); }
+  3.5% { opacity: .78; transform: scale(.82); animation-timing-function: ease-out; }
+  8% { opacity: .58; transform: translateY(1em) scale(.96); }
+  20%, 100% { opacity: 0; transform: translateY(4em) scale(1.04); }
 }
 
 @keyframes buddy-idle {
