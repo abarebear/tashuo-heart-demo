@@ -29,10 +29,18 @@
 @media(prefers-reduced-motion:reduce){.buddy .skin,.buddy .eyes,.lamp-echo{animation:none!important}}
 
 .lift .flight-caption{color:#4b4254;background:#fff2ebd9;border:1px solid #fff9f0aa;text-shadow:none;box-shadow:0 2px 8px #8491ab18}
-.buddy{align-items:end}.buddy .skin{display:block;width:100%;height:auto;pointer-events:none;filter:none;animation:softFloat 4.8s var(--lag) ease-in-out infinite}.buddy:before{left:18%;bottom:1.5%;width:67%;height:7%;background:radial-gradient(ellipse,#655d7d60 0%,#6b658134 40%,transparent 73%);filter:blur(1px)}.buddy.reach .skin{animation:softGreet 1.15s ease-in-out}.buddy .tag{background:#f9efeaaf;border:1px solid #fff8f36e;color:#49475c}.guestHead .skin{display:block;width:50px;height:44px;object-fit:contain}
+.buddy{align-items:end}.buddy .skin{display:block;width:100%;height:auto;pointer-events:none;filter:none;animation:buddy-idle 3.6s var(--lag) ease-in-out infinite}.buddy:before{left:18%;bottom:1.5%;width:67%;height:7%;background:radial-gradient(ellipse,#655d7d60 0%,#6b658134 40%,transparent 73%);filter:blur(1px)}.buddy.reach .skin{animation:softGreet 1.15s ease-in-out}.buddy .tag{background:#f9efeaaf;border:1px solid #fff8f36e;color:#49475c}.guestHead .skin{display:block;width:50px;height:44px;object-fit:contain}
 
 .card{background:linear-gradient(180deg,var(--zenith),#f8d7dc 66%,#bdc0d0);color:#41475f;padding-bottom:102px}.card .eyebrow,.card small{color:#50495e}.card:after{height:88px;background:var(--shore-study) center 89% / 100% auto no-repeat;mask-image:linear-gradient(transparent,#000 48%);z-index:-1}
-@keyframes softFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-2.2px) scale(1.007,.996)}}
+@keyframes buddy-idle {
+  0%, 34%, 66%, 100% { transform: none; }
+  13% { transform: translateY(-1px) rotate(-2.5deg); }
+  25% { transform: translateY(-1px) rotate(2.5deg); }
+  39%, 52% { transform: scale(1.025, .96); }
+  45% { transform: translateY(-4px) rotate(-1.5deg) scale(.99, 1.025); }
+  58% { transform: translateY(-3px) rotate(1.5deg) scale(.99, 1.02); }
+  63% { transform: scale(1.015, .98); }
+}
 @keyframes softGreet{0%,100%{transform:none}30%{transform:rotate(-4deg) translateY(-2px)}65%{transform:rotate(2deg) translateY(-1px)}}
 @media(prefers-reduced-motion:reduce){.buddy .skin,.buddy.reach .skin{animation:none!important}}
 .avatar{position:relative;z-index:1;display:block;pointer-events:none;transform-origin:center bottom}
