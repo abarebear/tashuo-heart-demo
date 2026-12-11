@@ -69,7 +69,7 @@
   100%{transform:translate(calc(-50% + 8cqw),calc(-50% - 55cqh)) rotate(8deg) scale(.55);opacity:0}
 }
 </style>
-<link rel="stylesheet" href="homepage.css?v=11">
+<link rel="stylesheet" href="homepage.css?v=12">
 </head>
 <body>
 <main class="app" id="app">
@@ -140,15 +140,54 @@ const guests=[
 ];
 const me={id:'me',name:'我',...loadAppearance(),x:50,y:10.4,size:84};
 const samples=['明年想带妈妈坐一次她念叨了很久的夜班火车。','想找个人一起买菜，认真讨论晚上吃什么。','今年一个人搬了家，窗台上的薄荷，已经长出第二片叶子了…','希望忙了一整天回家，还有力气听完一张专辑。','新的一年，想把手机里收藏的那条徒步路线走完。','第一次在陌生城市过年。今天楼下的阿姨记住了我爱喝什么。','不想再把好消息攒到很大，才告诉朋友。','愿自己下次说「我挺好的」时，是真的挺好。'];
+const reactionTypes={same:['❤️','我也是'],together:['🤝','一起呀'],wish:['✨','心愿成真'],hug:['🧸','抱抱']};
+const sampleTotals=[{same:20,together:1,wish:102},{same:20,together:102,wish:106,hug:104},{same:12,wish:2,hug:1}];
 // A lamp is a single record. Its floating excerpt, its owner and its sheet always agree.
-const records=guests.map(g=>({id:g.id,owner:g,text:g.text})).concat(samples.map((text,i)=>({id:'s'+i,owner:guests[i%4],text})));
+const records=guests.map(g=>({id:g.id,owner:g,text:g.text})).concat(samples.map((text,i)=>({id:'s'+i,owner:guests[i%4],text}))).map((record,i)=>({
+ ...record,
+ profile:{name:record.owner.name,gender:['peach','mint'].includes(record.owner.id)?'female':'male',region:'北京·朝阳'},
+ totals:sampleTotals[i%sampleTotals.length]
+}));
+const recordById=new Map(records.map(record=>[record.id,record]));
+const historyPrefix='binjiang-lantern-history:';
+function blankHistory(){return {released:[],picked:[],reactions:new Map()}}
+function loadHistory(){
+ const history=blankHistory(), picked=[];
+ try{
+  for(let i=0;i<localStorage.length;i++){
+   const key=localStorage.key(i);
+   if(!key?.startsWith(historyPrefix))continue;
+   const [kind,id]=key.slice(historyPrefix.length).split(':');
+   let value;
+   try{value=JSON.parse(localStorage.getItem(key))}catch{continue}
+   if(kind==='released'&&typeof value?.text==='string'&&value.text.trim()&&Number.isFinite(value.at)){
+    history.released.push({id,text:value.text,at:value.at,owner:me});
+   }else if(kind==='picked'&&recordById.has(id)&&Number.isFinite(value)){
+    picked.push({record:recordById.get(id),at:value});
+   }else if(kind==='reaction'&&recordById.has(id)&&typeof value==='string'&&Object.hasOwn(reactionTypes,value)){
+    history.reactions.set(id,value);
+   }
+  }
+ }catch{/* The prototype still works for this visit when browser storage is unavailable. */}
+ history.released.sort((a,b)=>b.at-a.at);
+ history.picked=picked.sort((a,b)=>b.at-a.at).map(item=>item.record);
+ return history;
+}
+const userHistory=loadHistory();
 const motionPreference=matchMedia('(prefers-reduced-motion: reduce)');
-const st={personal:[],reacted:new Set(),empty:false,reject:false,draft:'',index:[6,0],serial:0,tab:null,prevFocus:null,paused:motionPreference.matches};
+const st={history:userHistory,empty:false,reject:false,draft:'',index:[userHistory.released.length?-1:6,0],tab:null,prevFocus:null,paused:motionPreference.matches};
+function saveHistory(kind,id,value){
+ if(st.history!==userHistory)return;
+ try{localStorage.setItem(historyPrefix+kind+':'+id,JSON.stringify(value))}catch{/* Keep this visit's state. */}
+}
 let toastTimer,avoid=-1,release;
 function el(tag,cls,text){const n=document.createElement(tag);if(cls)n.className=cls;if(text!==undefined)n.textContent=text;return n}
 function btn(text,cls,act){const b=el('button',cls,text);b.onclick=act;return b}
 const lamp='<img class="lamp" src="figma-assets/lantern.png" alt="" draggable="false" width="150" height="150">';
-document.querySelectorAll('.sheet-lantern').forEach(slot=>{slot.innerHTML=lamp});
+const headerLamps=document.querySelectorAll('.sheet-lantern');
+function sheetArt(file,cls=''){
+ const image=el('img',cls);image.alt='';image.src='figma-assets/'+file;return image;
+}
 function companionImage(animal,back=false){
  return `companions/${animal}${back?'-back':''}.webp`;
 }
@@ -162,7 +201,7 @@ function sceneSkin(g){
  return '<span class="avatar">'+skin(g,'skin avatar-front')+skin(g,'skin avatar-back',true)+'</span>';
 }
 function renderCrowd(){crowd.replaceChildren();for(const g of [...guests,me]){const b=btn('','buddy',()=>g===me?showMine():st.empty?emptyPick():read(st.index.map((_,i)=>cardAt(i)).find(r=>r.owner===g)||records.find(r=>r.id===g.id)));b.id='buddy-'+g.id;b.setAttribute('aria-label',g===me?'我：查看我的灯':'读一读'+g.name+'的心愿');b.style.cssText=`--x:${g.x}%;--y:${g.y}%;--size:${g.size}px;--lag:${-g.x/13}s`;b.innerHTML=sceneSkin(g);b.append(el('span','tag'+(g===me?' self':''),g===me?'我':g.name));crowd.append(b)}}
-function cardAt(lane){return st.index[lane]===-1?st.personal[0]:records[st.index[lane]]}
+function cardAt(lane){return st.index[lane]===-1?st.history.released[0]:records[st.index[lane]]}
 function setFloat(b,i){const r=cardAt(i);b.querySelector('.excerpt').textContent=r.text;b.setAttribute('aria-label','读这盏灯：'+r.text);b.dataset.record=r.id}
 function renderStream(){
  stream.replaceChildren();if(st.empty)return;
@@ -195,6 +234,11 @@ function open(tab,title){
  document.querySelector('.dock').inert=true;
  const sheet=$('sheet');
  sheet.dataset.tab=tab;
+ veil.dataset.panel=tab;
+ for(const slot of headerLamps){
+  if(tab==='read'||tab==='mine')slot.replaceChildren(sheetArt('wish-sheet-lantern.png'));
+  else slot.innerHTML=tab==='write'?lamp:'';
+ }
  veil.hidden=false;
  fitSheetViewport();
  body.replaceChildren();
@@ -203,17 +247,54 @@ function open(tab,title){
  sheet.focus({preventScroll:true});
 }
 function close(){if(!st.tab)return;veil.hidden=true;st.tab=null;app.classList.remove('reading');world.inert=false;document.querySelector('.dock').inert=false;$('review').inert=false;const f=st.prevFocus;((f&&f.isConnected)?f:$('write')).focus({preventScroll:true})}
-$('close').onclick=close;veil.onclick=e=>{if(e.target===veil)close()};document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(st.tab)close();else $('review').open=false}if(e.key==='Tab'&&st.tab){const a=[...$('sheet').querySelectorAll('button:not(:disabled), textarea, input')],i=a.indexOf(document.activeElement);if(e.shiftKey&&i<=0){e.preventDefault();a[a.length-1].focus()}else if(!e.shiftKey&&i===a.length-1){e.preventDefault();a[0].focus()}}});
+$('close').onclick=close;veil.onclick=e=>{if(e.target===veil)close()};document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(st.tab)close();else $('review').open=false}if(e.key==='Tab'&&st.tab){const a=[...$('sheet').querySelectorAll('button:not(:disabled):not([tabindex="-1"]), textarea, input')],i=a.indexOf(document.activeElement);if(e.shiftKey&&i<=0){e.preventDefault();a[a.length-1].focus()}else if(!e.shiftKey&&i===a.length-1){e.preventDefault();a[0].focus()}}});
 function wiggle(id){const b=$('buddy-'+id);b.classList.remove('reach');void b.offsetWidth;b.classList.add('reach');setTimeout(()=>b.classList.remove('reach'),1300)}
 function point(g){const a=$('buddy-'+g.id).getBoundingClientRect(),w=world.getBoundingClientRect();return [a.left+a.width*.5-w.left,a.top+a.height*.55-w.top]}
 function stand(x,y){const self=$('buddy-me');self.style.setProperty('--x',x+'%');self.style.setProperty('--y',y+'%')}
 function echoTo(g){finishRelease();const a=point(me),b=point(g),spark=el('i','wave');spark.style.cssText=`--x:${a[0]}px;--y:${a[1]}px;--dx:${b[0]-a[0]}px;--dy:${b[1]-a[1]}px`;fx.append(spark);wiggle(me.id);stand(g.x+(g.x<50?12:-12),g.y-3);setTimeout(()=>{if(spark.isConnected)wiggle(g.id)},700);setTimeout(()=>spark.remove(),1350)}
-function read(r){
- open('read','一盏心愿灯');const head=el('div','guestHead');head.innerHTML=skin(r.owner);head.append(el('span','',r.owner.name+'放的灯'));body.append(head,el('p','quote',r.text));
- const reacted=st.reacted.has(r.id);const send=btn(reacted?'这盏灯已经收到你的回音':'我也有过这种感觉','main',()=>{if(st.reacted.has(r.id))return;st.reacted.add(r.id);close();echoTo(r.owner);notice('你的回音，送给了'+r.owner.name)});send.disabled=reacted;body.append(send,btn('让灯继续飘','sub',close));
+function wishCard(record){
+ const card=el('article','wish-card');
+ const profile=record.profile||{name:record.owner.name};
+ const header=el('header','wish-card-header');
+ header.append(el('span','wish-card-author',profile.name));
+ if(profile.gender)header.append(sheetArt('wish-author-'+profile.gender+'.png','wish-card-gender'));
+ if(profile.region)header.append(el('span','wish-card-region',profile.region));
+ card.append(header,el('p','wish-card-text',record.text));
+ return card;
+}
+function reactionIcon(emoji){
+ const icon=el('span','wish-reaction-icon',emoji);icon.setAttribute('aria-hidden','true');return icon;
+}
+function read(record,goBack=close){
+ open('read','一盏心愿灯');
+ const selected=st.history.reactions.get(record.id);
+ const buttons=el('div','wish-reaction-grid');
+ for(const [kind,[emoji,label]] of Object.entries(reactionTypes)){
+  const send=btn('','wish-reaction',()=>{
+   if(st.history.reactions.has(record.id))return;
+   st.history.reactions.set(record.id,kind);
+   saveHistory('reaction',record.id,kind);
+   close();echoTo(record.owner);notice('已送出「'+label+'」');
+  });
+  send.disabled=Boolean(selected);
+  send.setAttribute('aria-pressed',String(selected===kind));
+  send.append(reactionIcon(emoji),el('span','wish-reaction-label',label));
+  buttons.append(send);
+ }
+ body.append(wishCard(record),buttons,btn('让灯继续飘','sub wish-next',goBack));
 }
 function emptyPick(){open('empty','这里还有位置');body.append(el('p','','现在还没有可以捡的心愿灯。你可以先写一句，也可以沿着江边走走。'),btn('写下心愿','main',write),btn('回江边','sub',close))}
-function pick(){if(st.empty)return emptyPick();let n=Math.floor(Math.random()*records.length);if(n===avoid)n=(n+1)%records.length;avoid=n;read(records[n])}
+function pick(){
+ if(st.empty)return emptyPick();
+ let n=Math.floor(Math.random()*records.length);
+ if(n===avoid)n=(n+1)%records.length;
+ avoid=n;
+ const record=records[n];
+ if(!st.history.picked.some(item=>item.id===record.id)){
+  st.history.picked.unshift(record);saveHistory('picked',record.id,Date.now());
+ }
+ read(record);
+}
 function publishReleasedWish(){
  if(!st.empty){st.index[0]=-1;setFloat(stream.querySelector('.one'),0)}
  notice('你的灯也在这里了');
@@ -258,7 +339,7 @@ function flyLantern(r){
  const scene=world.getBoundingClientRect(), hand=held.getBoundingClientRect();
  const x=hand.left+hand.width/2-scene.left;
  const y=hand.top+hand.height/2-scene.top;
- const flight=btn('','lift',showMine);
+ const flight=btn('','lift',()=>showMine());
  flight.style.left=x+'px';
  flight.style.top=y+'px';
  flight.innerHTML=lamp;
@@ -312,7 +393,9 @@ function write(){
  const field=el('div','wish-field');field.append(input,err);
  const send=btn('放飞心愿','main',()=>{const text=t.value.trim();if(!text)return;
   if(st.reject){st.reject=false;err.textContent='演示：这句话还没有公开。可以换一种说法，再放飞。';t.setAttribute('aria-invalid','true');t.focus();return}
-  const r={id:++st.serial,text,echo:0,owner:me};st.personal.unshift(r);st.draft='';$('preset').value=st.empty?'empty':'sent';close();launch(r)
+  const at=Date.now(),id=crypto.randomUUID?.()||at+'-'+Math.random().toString(36).slice(2);
+  const r={id,text,at,owner:me};st.history.released.unshift(r);saveHistory('released',id,{text,at});
+  st.draft='';close();launch(r)
  });
  send.disabled=!t.value.trim();
  t.oninput=()=>{st.draft=t.value;send.disabled=!t.value.trim();err.textContent='';t.removeAttribute('aria-invalid')};
@@ -388,20 +471,96 @@ function showShare(){
  });
  body.append(link,copy);
 }
-function showMine(){
- open('mine','我的灯与回音');
- if(!st.personal.length){body.append(el('p','','你还没放灯。可以先读读大家的，也可以把自己的那句话留在这里。'),btn('写下心愿','main',write));return}
- for(const r of st.personal){const entry=el('div','ledger');entry.append(el('p','',r.text),btn('分享预览','',()=>share(r)),el('small','',r.echo?'有 '+r.echo+' 个伙伴也有过这种感觉。':'灯已经升起，回音会留在这里。'));body.append(entry)}
- body.append(btn('回江边','sub',close))
+const ledgerTabs={released:'我放飞的',picked:'我捡到的'};
+function wishCounts(record){
+ const counts=el('div','wish-reaction-counts');
+ const selected=st.history.reactions.get(record.id);
+ for(const [kind,[emoji,label]] of Object.entries(reactionTypes)){
+  const count=(record.totals?.[kind]||0)+Number(selected===kind);
+  if(!count)continue;
+  const display=count>99?'99+':String(count);
+  const pill=el('span','wish-reaction-count');
+  pill.dataset.selected=String(selected===kind);
+  pill.setAttribute('aria-label',label+' '+display+(selected===kind?'，已回应':''));
+  pill.append(reactionIcon(emoji),el('span','',display));
+  counts.append(pill);
+ }
+ return counts;
 }
-function share(r){open('share','心愿明信片');const card=el('div','card');card.append(el('span','eyebrow','2027　／　新年第一缕曙光'),el('b','','一起迎晨光'),el('p','quote',r.text),el('small','','她说 · 滨江许愿路　｜　来放一盏你的灯'));body.append(card,el('p','muted','分享效果预览，不会发送给任何人。'),btn('回到我的灯','main',showMine))}
+function showMine(tab='released',restore=null){
+ open('mine','灯与回应');
+ const tabs=el('div','wish-tabs');
+ tabs.setAttribute('role','tablist');tabs.setAttribute('aria-label','心愿灯记录');
+ const panel=el('div','wish-ledger-content');
+ panel.id='wish-ledger-panel';panel.setAttribute('role','tabpanel');panel.setAttribute('aria-labelledby','wish-tab-'+tab);
+ const keys=Object.keys(ledgerTabs);
+ function select(key){showMine(key);$('wish-tab-'+key).focus({preventScroll:true})}
+ for(const [key,label] of Object.entries(ledgerTabs)){
+  const control=btn(label,'',()=>select(key));control.id='wish-tab-'+key;
+  control.setAttribute('role','tab');control.setAttribute('aria-selected',String(key===tab));
+  control.setAttribute('aria-controls',panel.id);control.tabIndex=key===tab?0:-1;
+  control.onkeydown=event=>{
+   const target={ArrowLeft:keys[1-keys.indexOf(key)],ArrowRight:keys[1-keys.indexOf(key)],Home:keys[0],End:keys.at(-1)}[event.key];
+   if(target){event.preventDefault();select(target)}
+  };
+  tabs.append(control);
+ }
+ const entries=st.history[tab];
+ let restoredAction;
+ if(entries.length){
+  const list=el('div','wish-ledger-list');
+  for(const record of entries){
+   const entry=el('div','wish-ledger-entry'),card=wishCard(record);
+   const action=btn('','wish-card-action',()=>{
+    const position={id:record.id,scroll:list.scrollTop};
+    const back=()=>showMine(tab,position);
+    if(tab==='released')share(record,back);else read(record,back);
+   });
+   action.setAttribute('aria-label',(tab==='released'?'分享预览：':'查看心愿：')+record.text);
+   if(restore?.id===record.id)restoredAction=action;
+   card.append(action);entry.append(card);
+   const counts=wishCounts(record);
+   if(counts.childElementCount)entry.append(counts);
+   list.append(entry);
+  }
+  panel.append(list);
+ }else{
+  const empty=el('div','wish-ledger-empty'),message=el('div','wish-empty-message');
+  const icon=el('span','wish-empty-lantern');icon.append(sheetArt('wish-ledger-empty.png'));
+  const own=tab==='released';
+  message.append(icon,el('p','wish-empty-text',own?'还没有放飞的心愿':'还没有捡到的心愿'));
+  empty.append(message,btn(own?'写下心愿':'捡一盏灯','main',own?write:pick));
+  panel.append(empty);
+ }
+ body.append(tabs,panel);
+ if(restoredAction){panel.querySelector('.wish-ledger-list').scrollTop=restore.scroll;restoredAction.focus({preventScroll:true})}
+}
+function share(r,goBack=()=>showMine()){open('share','心愿明信片');const card=el('div','card');card.append(el('span','eyebrow','2027　／　新年第一缕曙光'),el('b','','一起迎晨光'),el('p','quote',r.text),el('small','','她说 · 滨江许愿路　｜　来放一盏你的灯'));body.append(card,el('p','muted','分享效果预览，不会发送给任何人。'),btn('回到灯与回应','main',goBack))}
+function demoHistory(mode){
+ const history=blankHistory();
+ const text='我真的好像就要飞起来，飞到梦里人拥我入怀，闭上呼吸的眼，跳起舞来。';
+ if(mode==='sent'||mode==='echo'){
+  const profile={name:'鸡仔的',gender:'male',region:'北京·朝阳'};
+  const examples=mode==='echo'?[text,text+text,text]:[text];
+  history.released=examples.map((wish,i)=>({id:'demo-'+i,text:wish,owner:me,profile,totals:mode==='echo'?sampleTotals[i%2]:{}}));
+ }
+ if(mode==='echo'){
+  history.picked=[0,1,2].map((i)=>({
+   ...records[i],text:i===1?text+text:text,
+   profile:{name:'奶茶鉴赏专家',gender:i===0?'female':'male',region:'北京·朝阳'},
+   totals:sampleTotals[1]
+  }));
+  [history.picked[0].id,history.picked[1].id].forEach(id=>history.reactions.set(id,'wish'));
+ }
+ return history;
+}
 function reset(mode){
- close();finishRelease(false);stand(me.x,me.y);fx.replaceChildren();$('riverFx').replaceChildren();clearTimeout(toastTimer);$('notice').textContent='';st.draft='';st.personal=[];st.reacted.clear();st.index=[6,0];st.empty=mode==='empty';st.reject=mode==='reject';
- if(mode==='sent'||mode==='echo'){st.personal.push({id:++st.serial,text:'想有人陪我在城市醒来之前，吃一次热乎乎的早饭。',echo:mode==='echo'?2:0,owner:me});st.index[0]=-1}
+ close();finishRelease(false);stand(me.x,me.y);fx.replaceChildren();$('riverFx').replaceChildren();clearTimeout(toastTimer);$('notice').textContent='';st.draft='';
+ st.history=mode==='first'?userHistory:demoHistory(mode);st.index=[st.history.released.length?-1:6,0];st.empty=mode==='empty';st.reject=mode==='reject';avoid=-1;
  renderStream();$('review').open=false;if(mode==='echo'||mode==='sent')showMine();else if(mode==='empty')emptyPick();else if(mode==='reject')write()
 }
 function motion(){if(st.paused)finishRelease();app.classList.toggle('paused',st.paused);$('pause').textContent=st.paused?'继续动效':'暂停动效';$('pause').setAttribute('aria-pressed',String(st.paused))}
-$('write').onclick=write;$('pick').onclick=pick;$('mine').onclick=showMine;
+$('write').onclick=write;$('pick').onclick=pick;$('mine').onclick=()=>showMine();
 $('show-avatar').onclick=showAvatar;$('share-site').onclick=showShare;
 $('back').onclick=()=>{if(history.length>1)history.back()};
 $('tone').onchange=e=>app.dataset.tone=e.target.value;$('preset').onchange=e=>reset(e.target.value);$('pause').onclick=()=>{st.paused=!st.paused;motion()};renderCrowd();renderStream();motion();
