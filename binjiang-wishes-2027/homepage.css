@@ -699,7 +699,7 @@
 }
 
 .wish-reaction-count .wish-reaction-icon { font-size: calc(28 * var(--design-px)); }
-.wish-reaction-count:is([aria-pressed="true"], [data-selected="true"]) {
+.wish-reaction-count:is([aria-pressed="true"], [data-selected="true"], [data-latest-reply="true"]) {
   background: #fff9;
   box-shadow: inset 0 0 0 1px #fff;
 }

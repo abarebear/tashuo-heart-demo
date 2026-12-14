@@ -242,7 +242,7 @@
   100%{transform:translate(calc(-50% + 8cqw),calc(-50% - 55cqh)) rotate(8deg) scale(.55);opacity:0}
 }
 </style>
-<link rel="stylesheet" href="homepage.css?v=15">
+<link rel="stylesheet" href="homepage.css?v=16">
 </head>
 <body>
 <main class="app" id="app">
@@ -272,7 +272,7 @@
 </section>
 <footer class="dock"><button class="primary" id="write" type="button">写下心愿</button><button class="pick" id="pick" type="button">捡一盏灯</button></footer>
 <audio id="background-music" src="figma-assets/wish-background-music.mp3" preload="none" loop hidden></audio>
-<details class="review" id="review"><summary aria-label="试演设置"><img src="figma-assets/mini-program-controls.svg" alt=""></summary><div><small>伙伴、心愿均为本地演示</small><label>江边天色<select id="tone"><option value="peach">晨蓝 · 江边破晓</option><option value="rose">雾紫 · 玫瑰霞</option><option value="gold">杏粉 · 薄金霞</option></select></label><label>体验状态<select id="preset"><option value="first">初到江边</option><option value="sent">已经放灯</option><option value="echo">收到同频回音</option><option value="empty">暂时无灯可捡</option><option value="reject">模拟一次审核退回</option></select></label><button id="pause" aria-pressed="false">暂停动效</button></div></details>
+<details class="review" id="review"><summary aria-label="试演设置"><img src="figma-assets/mini-program-controls.svg" alt=""></summary><div><small>伙伴、心愿和回应均为本地演示</small><label>江边天色<select id="tone"><option value="peach">晨蓝 · 江边破晓</option><option value="rose">雾紫 · 玫瑰霞</option><option value="gold">杏粉 · 薄金霞</option></select></label><label>体验状态<select id="preset"><option value="first">初到江边</option><option value="sent">已经放灯</option><option value="echo">收到同频回音</option><option value="empty">暂时无灯可捡</option><option value="reject">模拟一次审核退回</option></select></label><button id="pause" aria-pressed="false">暂停动效</button></div></details>
 </main>
 <div class="notice" id="notice" role="status"></div>
 <div class="veil" id="veil" hidden>
@@ -305,8 +305,11 @@ const guests=[
  {id:'expert',name:'奶茶鉴赏专家',image:'home-expert.png',frame:[53,1028,139,124],labelGap:-1,text:'想暴富'}
 ].map(homeBuddy);
 const me=homeBuddy({id:'me',name:'我',image:'home-me.png',frame:[283,1082,117,79],labelGap:7});
+const releasedProfile={name:'鸡仔的',gender:'male',region:'北京·朝阳'};
 const samples=['明年想带妈妈坐一次她念叨了很久的夜班火车。','想找个人一起买菜，认真讨论晚上吃什么。','今年一个人搬了家，窗台上的薄荷，已经长出第二片叶子了…','希望忙了一整天回家，还有力气听完一张专辑。','新的一年，想把手机里收藏的那条徒步路线走完。','第一次在陌生城市过年。今天楼下的阿姨记住了我爱喝什么。','不想再把好消息攒到很大，才告诉朋友。','愿自己下次说「我挺好的」时，是真的挺好。'];
 const reactionTypes={same:['❤️','我也是'],together:['🤝','一起呀'],wish:['✨','心愿成真'],hug:['🧸','抱抱']};
+const incomingReactionKinds=['same','wish','hug'];
+const incomingReactionDelay=12000;
 const sampleTotals=[{same:20,together:1,wish:102},{same:20,together:102,wish:106,hug:104},{same:12,wish:2,hug:1}];
 // A lamp is a single record. Its floating excerpt, its owner and its sheet always agree.
 const originalGuests=guests.filter(guest=>guest.id!=='expert');
@@ -335,7 +338,10 @@ function loadHistory(){
    let value;
    try{value=JSON.parse(localStorage.getItem(key))}catch{continue}
    if(kind==='released'&&typeof value?.text==='string'&&value.text.trim()&&Number.isFinite(value.at)){
-    history.released.push({id,text:value.text,at:value.at,owner:me});
+    const {text,at,reply}=value;
+    const record={id,text,at,owner:me};
+    if(Number.isFinite(reply?.at)&&reply.at>=at&&incomingReactionKinds.includes(reply.kind))record.reply=reply;
+    history.released.push(record);
    }else if(kind==='picked'&&recordById.has(id)&&Number.isFinite(value)){
     picked.push({record:recordById.get(id),at:value});
    }else if(kind==='reaction'&&recordById.has(id)&&typeof value==='string'&&Object.hasOwn(reactionTypes,value)){
@@ -551,7 +557,7 @@ function playWith(guest){
 function echoTo(g){finishRelease();const a=point(me),b=point(g),spark=el('i','wave');spark.style.cssText=`--x:${a[0]}px;--y:${a[1]}px;--dx:${b[0]-a[0]}px;--dy:${b[1]-a[1]}px`;fx.append(spark);wiggle(me.id);stand(g.x+(g.x<50?12:-12),g.y-3);setTimeout(()=>{if(spark.isConnected)wiggle(g.id)},700);setTimeout(()=>spark.remove(),1350)}
 function wishCard(record){
  const card=el('article','wish-card');
- const profile=record.profile||{name:record.owner.name};
+ const profile=record.profile||(record.owner===me?releasedProfile:{name:record.owner.name});
  const header=el('header','wish-card-header');
  header.append(el('span','wish-card-author',profile.name));
  if(profile.gender){
@@ -696,7 +702,11 @@ function write(){
  const send=btn('放飞心愿','main',()=>{const text=t.value.trim();if(!text)return;
   if(st.reject){st.reject=false;err.textContent='演示：这句话还没有公开。可以换一种说法，再放飞。';t.setAttribute('aria-invalid','true');t.focus();return}
   const at=Date.now(),id=crypto.randomUUID?.()||at+'-'+Math.random().toString(36).slice(2);
-  const r={id,text,at,owner:me};st.history.released.unshift(r);saveHistory('released',id,{text,at});
+  // Schedule one simulated incoming response so the first release can show the flow.
+  const canReceive=st.history.released.length===0||Math.random()<.65;
+  const reply=canReceive?{kind:incomingReactionKinds[Math.floor(Math.random()*incomingReactionKinds.length)],at:at+incomingReactionDelay}:undefined;
+  const r={id,text,at,owner:me,reply};
+  st.history.released.unshift(r);saveHistory('released',id,{text,at,reply});
   st.draft='';close();launch(r)
  });
  send.disabled=!t.value.trim();
@@ -721,21 +731,38 @@ function showShare(){
  body.append(link,copy);
 }
 const ledgerTabs={released:'我放飞的',picked:'我捡到的'};
-function wishCounts(record){
- const counts=el('div','wish-reaction-counts');
+function updateWishCounts(counts,record,now){
  const selected=st.history.reactions.get(record.id);
+ const received=record.reply&&record.reply.at<=now?record.reply.kind:null;
+ const latest=received||record.latestReply;
+ counts.replaceChildren();
  for(const [kind,[emoji,label]] of Object.entries(reactionTypes)){
-  const count=(record.totals?.[kind]||0)+Number(selected===kind);
+  const count=(record.totals?.[kind]||0)+Number(selected===kind)+Number(received===kind);
   if(!count)continue;
   const display=count>99?'99+':String(count);
   const pill=el('span','wish-reaction-count');
   pill.dataset.selected=String(selected===kind);
-  pill.setAttribute('aria-label',label+' '+display+(selected===kind?'，已回应':''));
+  if(latest===kind)pill.dataset.latestReply='true';
+  pill.setAttribute('aria-label',label+' '+display+(selected===kind?'，已回应':latest===kind?'，最新回应':''));
   pill.append(reactionIcon(emoji),el('span','',display));
   counts.append(pill);
  }
- return counts;
 }
+
+function showWishCounts(entry,record){
+ const counts=el('div','wish-reaction-counts');
+ const now=Date.now();
+ updateWishCounts(counts,record,now);
+ if(counts.childElementCount)entry.append(counts);
+ if(record.reply?.at>now){
+  setTimeout(()=>{
+   if(!entry.isConnected)return;
+   updateWishCounts(counts,record,Date.now());
+   if(counts.childElementCount)entry.append(counts);
+  },record.reply.at-now);
+ }
+}
+
 function showMine(tab='released',restore=null){
  open('mine','灯与回应');
  const tabs=el('div','wish-tabs');
@@ -768,8 +795,7 @@ function showMine(tab='released',restore=null){
    action.setAttribute('aria-label',(tab==='released'?'分享预览：':'查看心愿：')+record.text);
    if(restore?.id===record.id)restoredAction=action;
    card.append(action);entry.append(card);
-   const counts=wishCounts(record);
-   if(counts.childElementCount)entry.append(counts);
+   showWishCounts(entry,record);
    list.append(entry);
   }
   panel.append(list);
@@ -789,9 +815,12 @@ function demoHistory(mode){
  const history=blankHistory();
  const text='我真的好像就要飞起来，飞到梦里人拥我入怀，闭上呼吸的眼，跳起舞来。';
  if(mode==='sent'||mode==='echo'){
-  const profile={name:'鸡仔的',gender:'male',region:'北京·朝阳'};
-  const examples=mode==='echo'?[text,text+text,text]:[text];
-  history.released=examples.map((wish,i)=>({id:'demo-'+i,text:wish,owner:me,profile,totals:mode==='echo'?sampleTotals[i%2]:{}}));
+  history.released.push({id:'demo-0',text:recordById.get('lilac').text,owner:me});
+  if(mode==='echo'){
+   Object.assign(history.released[0],{totals:{same:12,wish:2,hug:2},latestReply:'hug'});
+   history.released.push({id:'demo-1',text:text+text,owner:me,totals:sampleTotals[1]},
+    {id:'demo-2',text,owner:me,totals:sampleTotals[0]});
+  }
  }
  if(mode==='echo'){
   history.picked=[0,1,2].map((i)=>({
