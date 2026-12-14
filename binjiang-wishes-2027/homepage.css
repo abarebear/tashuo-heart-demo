@@ -257,7 +257,7 @@
   overflow-wrap: anywhere;
 }
 
-:is(.float, .lift) .excerpt {
+.float .excerpt {
   display: -webkit-box;
   max-width: calc(250 * var(--design-px));
   -webkit-line-clamp: 2;
@@ -272,6 +272,44 @@
   55% { transform: translate(3px, -3px); }
   84% { opacity: 1; }
   100% { transform: translate(-2px, -29px); opacity: .04; }
+}
+
+.float[data-own] { animation: released-lantern-drift 6.4s ease-in-out infinite; }
+
+.float[data-arriving] {
+  --arrival-time: 4.1s;
+  animation: none;
+  pointer-events: none;
+}
+
+.float[data-arriving] .lamp-slot { animation: none; pointer-events: auto; }
+.float[data-arriving] .snippet { opacity: 0; }
+.float[data-arriving="flight"] .lamp-slot { animation: lantern-arrival var(--arrival-time) ease-out both; }
+.float[data-arriving="flight"] .snippet { animation: lantern-caption-arrival var(--arrival-time) ease-out both; }
+
+@keyframes lantern-arrival {
+  from {
+    transform: translate(var(--launch-x), var(--launch-y)) rotate(3.66deg) scale(var(--launch-scale));
+    animation-timing-function: cubic-bezier(.32, .18, .49, .83);
+  }
+  37% {
+    transform: translate(calc(.82 * var(--launch-x) + 1cqw), calc(.43 * var(--launch-y))) rotate(5deg) scale(calc((1 + var(--launch-scale)) / 2));
+  }
+  to { transform: none; }
+}
+
+@keyframes lantern-caption-arrival {
+  0%, 70% { opacity: 0; }
+  100% { opacity: 1; }
+}
+
+@keyframes released-lantern-drift {
+  0%, 100% { transform: none; }
+  50% { transform: translate(3px, -7px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .float[data-own] { animation: none; }
 }
 
 @keyframes sway {

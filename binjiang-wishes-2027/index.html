@@ -28,7 +28,6 @@
 @keyframes hop{0%,100%{transform:none}22%{transform:scale(1.04,.94)}60%{transform:translateY(-5px) rotate(-5deg)}}
 @media(prefers-reduced-motion:reduce){.buddy .skin,.buddy .eyes,.lamp-echo{animation:none!important}}
 
-.lift .flight-caption{color:#4b4254;background:#fff2ebd9;border:1px solid #fff9f0aa;text-shadow:none;box-shadow:0 2px 8px #8491ab18}
 .buddy{align-items:end}.buddy .skin{display:block;width:100%;height:auto;pointer-events:none;filter:none;animation:buddy-idle 3.6s var(--lag) ease-in-out infinite}.buddy:before{left:18%;bottom:1.5%;width:67%;height:7%;background:radial-gradient(ellipse,#655d7d60 0%,#6b658134 40%,transparent 73%);filter:blur(1px)}.buddy.reach .skin{animation:softGreet 1.15s ease-in-out}.buddy .tag{background:#f9efeaaf;border:1px solid #fff8f36e;color:#49475c}.guestHead .skin{display:block;width:50px;height:44px;object-fit:contain}
 
 .card{background:linear-gradient(180deg,var(--zenith),#f8d7dc 66%,#bdc0d0);color:#41475f;padding-bottom:102px}.card .eyebrow,.card small{color:#50495e}.card:after{height:88px;background:var(--shore-study) center 89% / 100% auto no-repeat;mask-image:linear-gradient(transparent,#000 48%);z-index:-1}
@@ -133,12 +132,9 @@
 #buddy-me[data-release=walk]{animation:walk-to-bank 1.22s ease-in-out both}
 #buddy-me[data-release=walk] .avatar{animation:shore-steps .305s ease-in-out 4}
 #buddy-me[data-release=raise] .avatar{animation:offer-lamp .78s ease-in-out both}
-.held-lamp,.lift{width:30px;height:42px}
-.held-lamp{position:absolute;z-index:0;left:85%;bottom:18%;translate:-50% 0;rotate:12deg;pointer-events:none}
+.held-lamp{position:absolute;z-index:0;left:85%;bottom:18%;width:30px;height:42px;translate:-50% 0;rotate:12deg;pointer-events:none}
 #buddy-me[data-release=raise] .held-lamp{animation:raise-lamp .78s ease-in-out both}
-.held-lamp .lamp,.lift .lamp{position:absolute;top:50%;left:50%;translate:-50% -50%;width:60px;height:auto;pointer-events:none}
-.lift{position:absolute;z-index:2;padding:0;pointer-events:auto;animation:lantern-ascent 3.6s linear both}
-.lift .flight-caption{position:absolute;top:100%;left:50%;translate:-50% 0;width:max-content;max-width:calc(250 * var(--design-px) + 18px);padding:5px 8px;border-radius:12px;overflow:hidden;white-space:normal;font-size:12px;animation:lantern-caption .26s ease-out .48s backwards}
+.held-lamp .lamp{position:absolute;top:50%;left:50%;translate:-50% -50%;width:60px;height:auto;pointer-events:none}
 @keyframes turn-to-river{0%,100%{scale:1}46%,54%{scale:.06 1}}
 @keyframes hide-front{0%{opacity:1}50%,100%{opacity:0}}
 @keyframes show-back{0%{opacity:0}50%,100%{opacity:1}}
@@ -315,16 +311,8 @@
 
 @keyframes offer-lamp{0%,100%{transform:none}55%{transform:scale(.96,1.04) translateY(-2px)}}
 @keyframes raise-lamp{0%{translate:-50% 0;rotate:12deg}45%{translate:calc(-50% - 13px) -17px;rotate:-6deg}100%{translate:calc(-50% - 26px) -35px;rotate:0deg}}
-@keyframes lantern-caption{from{opacity:0}}
-@keyframes lantern-ascent{
-  0%{transform:translate(-50%,-50%) rotate(0deg);animation-timing-function:ease-in}
-  20%{transform:translate(calc(-50% + 2cqw),calc(-50% - 8cqh)) rotate(-6deg)}
-  58%{transform:translate(calc(-50% + 4cqw),calc(-50% - 31cqh)) rotate(4deg) scale(.83)}
-  81%{opacity:1}
-  100%{transform:translate(calc(-50% + 8cqw),calc(-50% - 55cqh)) rotate(8deg) scale(.55);opacity:0}
-}
 </style>
-<link rel="stylesheet" href="homepage.css?v=17">
+<link rel="stylesheet" href="homepage.css?v=18">
 </head>
 <body>
 <main class="app" id="app">
@@ -571,26 +559,37 @@ function showPartnerHint(){
 }
 
 function cardAt(lane){return st.index[lane]===-1?st.history.released[0]:records[st.index[lane]]}
-function setFloat(b,i){const r=cardAt(i);b.querySelector('.excerpt').textContent=r.text;b.setAttribute('aria-label','读这盏灯：'+r.text);b.dataset.record=r.id}
+function setFloat(b,i){
+ const r=cardAt(i);
+ b.querySelector('.excerpt').textContent=r.text;
+ b.setAttribute('aria-label',(r.owner===me?'我的灯：':'读这盏灯：')+r.text);
+ b.dataset.record=r.id;
+ b.toggleAttribute('data-own',r.owner===me);
+}
+function createFloat(i){
+ const b=btn('','float '+lanternLanes[i],()=>cardAt(i).owner===me?showMine():read(cardAt(i)));
+ b.innerHTML='<span class="lamp-slot">'+lamp+'</span><span class="snippet"><span class="excerpt"></span></span>';
+ setFloat(b,i);
+ b.addEventListener('animationiteration',event=>{
+  if(event.target!==b||st.index[i]===-1||st.tab||document.hidden||st.paused)return;
+  let next=(st.index[i]+3+2*i)%records.length;
+  while(st.index.includes(next))next=(next+1)%records.length;
+  st.index[i]=next;setFloat(b,i);wiggle(cardAt(i).owner.id);
+ });
+ return b;
+}
 function renderStream(){
- stream.replaceChildren();if(st.empty)return;
- for(let i=0;i<2;i++){
-  const pin=el('div','pin');
-  pin.setAttribute('aria-hidden','true');
-  pin.innerHTML=lamp;
-  stream.append(pin);
+ stream.replaceChildren();
+ if(!st.empty){
+  for(let i=0;i<2;i++){
+   const pin=el('div','pin');
+   pin.setAttribute('aria-hidden','true');
+   pin.innerHTML=lamp;
+   stream.append(pin);
+  }
  }
- lanternLanes.forEach((lane,i)=>{
-  const b=btn('','float '+lane,()=>cardAt(i).owner===me?showMine():read(cardAt(i)));
-  b.innerHTML='<span class="lamp-slot">'+lamp+'</span><span class="snippet"><span class="excerpt"></span></span>';
-  setFloat(b,i);
-  b.addEventListener('animationiteration',event=>{
-   if(event.target!==b||st.tab||document.hidden||st.paused)return;
-   let next=(st.index[i]+3+2*i)%records.length;
-   while(st.index.includes(next))next=(next+1)%records.length;
-   st.index[i]=next;setFloat(b,i);wiggle(cardAt(i).owner.id);
-  });
-  stream.append(b);
+ lanternLanes.forEach((_,i)=>{
+  if(!st.empty||st.index[i]===-1)stream.append(createFloat(i));
  });
 }
 function fitSheetViewport(){
@@ -837,18 +836,33 @@ function pick(){
  }
  read(record);
 }
+function placeReleasedWish(arriving=false){
+ st.index[0]=-1;
+ const existing=stream.querySelector('.one');
+ const floating=existing||createFloat(0);
+ if(arriving)floating.dataset.arriving='ready';
+ if(existing)setFloat(floating,0);
+ else stream.append(floating);
+ return floating;
+}
+
 function publishReleasedWish(){
- if(!st.empty){st.index[0]=-1;setFloat(stream.querySelector('.one'),0)}
+ placeReleasedWish();
  notice('你的灯也在这里了');
 }
 
 function finishRelease(publish=true){
  if(!release)return;
- const {self,held,flight,controller}=release;
+ const {self,held,floating,controller}=release;
  release=null;
  controller.abort();
  held.remove();
- flight?.remove();
+ if(floating){
+  delete floating.dataset.arriving;
+  floating.style.removeProperty('--launch-x');
+  floating.style.removeProperty('--launch-y');
+  floating.style.removeProperty('--launch-scale');
+ }
  $('riverFx').replaceChildren();
  delete self.dataset.release;
  stand(standingSpot.x,standingSpot.y);
@@ -876,28 +890,29 @@ function reflectLamp(x,signal){
  afterAnimation(reflection,'waterEcho',()=>reflection.remove(),signal);
 }
 
-function flyLantern(r){
+function flyLantern(){
  const {self,held,controller:{signal}}=release;
- const scene=world.getBoundingClientRect(), hand=held.getBoundingClientRect();
- const x=hand.left+hand.width/2-scene.left;
- const y=hand.top+hand.height/2-scene.top;
- const flight=btn('','lift',()=>showMine());
- flight.style.left=x+'px';
- flight.style.top=y+'px';
- flight.innerHTML=lamp;
- const caption=el('span','flight-caption');
- caption.append(el('span','excerpt',r.text));
- flight.append(caption);
- flight.setAttribute('aria-label','我的灯：'+r.text);
- release.flight=flight;
+ const image=held.querySelector('.lamp');
+ const hand=image.getBoundingClientRect(), handWidth=parseFloat(getComputedStyle(image).width);
+ const scene=world.getBoundingClientRect();
+ const floating=placeReleasedWish(true);
+ const slot=floating.querySelector('.lamp-slot');
+ slot.replaceChildren(image);
+ const target=slot.getBoundingClientRect();
+ const x=hand.left+hand.width/2, y=hand.top+hand.height/2;
+ const dx=x-target.left-target.width/2, dy=y-target.top-target.height/2;
+ floating.style.setProperty('--launch-x',dx/scene.width*100+'cqw');
+ floating.style.setProperty('--launch-y',dy/scene.width*100+'cqw');
+ floating.style.setProperty('--launch-scale',handWidth/parseFloat(getComputedStyle(image).width));
+ release.floating=floating;
  held.remove();
  self.dataset.release='air';
- world.append(flight);
- reflectLamp(x,signal);
- afterAnimation(flight,'lantern-ascent',()=>finishRelease(),signal);
+ reflectLamp(x-scene.left,signal);
+ floating.dataset.arriving='flight';
+ afterAnimation(slot,'lantern-arrival',()=>finishRelease(),signal);
 }
 
-function walkToBank(r){
+function walkToBank(){
  const {self,held,controller:{signal}}=release;
  const scene=world.getBoundingClientRect(), current=self.getBoundingClientRect();
  self.style.setProperty('--walk-x',current.left+current.width/2-scene.left+'px');
@@ -910,11 +925,11 @@ function walkToBank(r){
  self.dataset.release='walk';
  afterAnimation(self,'walk-to-bank',()=>{
   self.dataset.release='raise';
-  afterAnimation(held,'raise-lamp',()=>flyLantern(r),signal);
+  afterAnimation(held,'raise-lamp',flyLantern,signal);
  },signal);
 }
 
-function launch(r){
+function launch(){
  finishGroundWalk();
  if(release)finishRelease(false);
  else standingSpot=avatarPosition();
@@ -924,7 +939,7 @@ function launch(r){
  held.setAttribute('aria-hidden','true');
  release={self,held,controller};
  self.dataset.release='turn';
- afterAnimation(self.querySelector('.avatar'),'turn-to-river',()=>walkToBank(r),controller.signal);
+ afterAnimation(self.querySelector('.avatar'),'turn-to-river',walkToBank,controller.signal);
 }
 function write(){
  open('write','写下心愿');
@@ -945,7 +960,7 @@ function write(){
   const reply=canReceive?{kind:incomingReactionKinds[Math.floor(Math.random()*incomingReactionKinds.length)],at:at+incomingReactionDelay}:undefined;
   const r={id,text,at,owner:me,reply};
   st.history.released.unshift(r);saveHistory('released',id,{text,at,reply});
-  st.draft='';close();launch(r)
+  st.draft='';close();launch()
  });
  send.disabled=!t.value.trim();
  t.oninput=()=>{st.draft=t.value;send.disabled=!t.value.trim();err.textContent='';t.removeAttribute('aria-invalid')};
