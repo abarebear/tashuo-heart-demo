@@ -309,7 +309,7 @@
 @keyframes offer-lamp{0%,100%{transform:none}55%{transform:scale(.96,1.04) translateY(-2px)}}
 @keyframes raise-lamp{0%{translate:-50% 0;rotate:12deg}45%{translate:calc(-50% - 13px) -17px;rotate:-6deg}100%{translate:calc(-50% - 26px) -35px;rotate:0deg}}
 </style>
-<link rel="stylesheet" href="homepage.css?v=21">
+<link rel="stylesheet" href="homepage.css?v=22">
 </head>
 <body>
 <main class="app" id="app">
@@ -837,11 +837,6 @@ function placeReleasedWish(arriving=false){
  return floating;
 }
 
-function publishReleasedWish(){
- placeReleasedWish();
- notice('你的灯也在这里了');
-}
-
 function finishRelease(publish=true){
  if(!release)return;
  const {self,held,floating,controller}=release;
@@ -857,7 +852,7 @@ function finishRelease(publish=true){
  $('riverFx').replaceChildren();
  delete self.dataset.release;
  stand(standingSpot.x,standingSpot.y);
- if(publish)publishReleasedWish();
+ if(publish)placeReleasedWish();
 }
 
 function afterAnimation(element,name,callback,signal){
@@ -924,7 +919,7 @@ function launch(){
  finishGroundWalk();
  if(release)finishRelease(false);
  else standingSpot=avatarPosition();
- if(motionPreference.matches){publishReleasedWish();return}
+ if(motionPreference.matches){placeReleasedWish();return}
  const self=$('buddy-me'), held=el('span','held-lamp'), controller=new AbortController();
  held.innerHTML=lamp;
  held.setAttribute('aria-hidden','true');

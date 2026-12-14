@@ -603,7 +603,7 @@
 .wish-avatar {
   width: calc(40 * var(--design-px));
   height: calc(40 * var(--design-px));
-  object-fit: cover;
+  object-fit: contain;
   flex: none;
 }
 .wish-card-gender {
