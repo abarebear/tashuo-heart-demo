@@ -352,7 +352,7 @@ function sheetArt(file,cls=''){
  const image=el('img',cls);image.alt='';image.src='figma-assets/'+file;return image;
 }
 function skin(g,className='skin',back=false){
- const source=back?'companions/dog-back.webp':'figma-assets/'+g.image;
+ const source=back?'companions/dog-back.webp':'figma-assets/'+g.image+'?v=2';
  const color=back?' data-fur="blue"':'';
  return `<span class="${className}"${color}><img src="${source}" alt="" draggable="false" width="${g.width}" height="${g.height}"></span>`;
 }
