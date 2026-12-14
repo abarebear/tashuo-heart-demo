@@ -40,7 +40,7 @@
   pointer-events: none;
 }
 
-.distant-firework {
+.distant-firework, .partner-firework {
   position: absolute;
   top: var(--burst-y);
   left: var(--burst-x);
@@ -73,9 +73,9 @@
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .firework-glow { animation: firework-bloom var(--fireworks-cycle) var(--burst-delay) infinite; }
+  .firework-glow { animation: firework-bloom var(--fireworks-cycle) var(--burst-delay) var(--firework-repeat, infinite); }
   .firework-spark {
-    animation: firework-scatter var(--fireworks-cycle) calc(var(--burst-delay) + var(--spark-delay)) infinite;
+    animation: firework-scatter var(--fireworks-cycle) calc(var(--burst-delay) + var(--spark-delay)) var(--firework-repeat, infinite);
   }
 }
 
@@ -147,6 +147,51 @@
 
 #buddy-me[data-partner-play] { transition: none; }
 .buddy[data-partner-play] .skin { animation: none; }
+.buddy[data-partner-side="left"] { --partner-lean: -1; }
+.buddy[data-partner-side="right"] { --partner-lean: 1; }
+
+.buddy[data-partner-play="cuddle"] .skin {
+  --cuddle-shift: calc(var(--partner-lean) * 8 * var(--design-px));
+  --cuddle-tilt: calc(var(--partner-lean) * 5deg);
+  transform: translateX(var(--cuddle-shift)) rotate(var(--cuddle-tilt)) scale(1.025, .96);
+}
+.paused .buddy[data-partner-play="cuddle"] .skin { animation: none; }
+
+.partner-firework {
+  --fireworks-cycle: 11s;
+  --firework-repeat: 1;
+  top: calc(var(--burst-y) - 90 * var(--design-px));
+}
+
+.partner-firework-launch {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: calc(5 * var(--design-px));
+  height: calc(28 * var(--design-px));
+  margin-left: calc(-2.5 * var(--design-px));
+  border-radius: 50%;
+  background: linear-gradient(#fff9db, #ffd690a8 40%, transparent 92%);
+  opacity: 0;
+}
+
+.partner-firework[data-still] .firework-glow { opacity: .34; scale: .82; animation: none; }
+.partner-firework[data-still] .firework-spark {
+  opacity: var(--spark-peak);
+  translate: calc(.74 * var(--spark-x)) calc(.74 * var(--spark-y));
+  animation: none;
+}
+
+.partner-heart {
+  position: absolute;
+  top: calc(var(--burst-y) - 16 * var(--design-px));
+  left: var(--burst-x);
+  translate: -50% -50%;
+  color: #ec7195;
+  text-shadow: 0 0 7px #ffe6f0;
+  font-size: calc(34 * var(--design-px));
+  line-height: 1;
+}
 
 .partner-sparkler {
   --sparkler-direction: 1;
@@ -210,6 +255,11 @@
 @media (prefers-reduced-motion: no-preference) {
   #buddy-me[data-partner-play="walk"] .avatar { animation: shore-steps .3s ease-in-out infinite; }
   .buddy[data-partner-play="wave"] .skin { animation: partner-sway .58s ease-in-out infinite alternate; }
+  .buddy[data-partner-play="sway"] .skin { animation: partner-sway-together 1s ease-in-out 3; }
+  .buddy[data-partner-play="cuddle"] .skin { animation: partner-cuddle 2.4s ease-in-out both; }
+  .buddy[data-partner-play="fireworks"] .skin { animation: partner-watch-firework 1.26s ease-in-out both; }
+  .partner-firework:not([data-still]) .partner-firework-launch { animation: partner-firework-rise .62s ease-out both; }
+  .partner-heart:not([data-still]) { animation: partner-heart-float 2.4s ease-out both; }
   .partner-sparkler { animation: sparkler-wave .58s ease-in-out infinite alternate; }
   .partner-sparkler[data-side="left"] { animation-delay: -.18s; }
   .sparkler-tip { animation: sparkler-glow .55s ease-in-out infinite alternate; }
@@ -219,6 +269,37 @@
 @keyframes partner-sway {
   from { transform: rotate(-2deg); }
   to { transform: translateY(-1px) rotate(2deg); }
+}
+
+@keyframes partner-sway-together {
+  0%, 50%, 100% { transform: none; }
+  25% { transform: translateY(-1px) rotate(-5deg); }
+  75% { transform: translateY(-1px) rotate(5deg); }
+}
+
+@keyframes partner-cuddle {
+  0%, 100% { transform: none; }
+  30% { transform: translateX(var(--cuddle-shift)) rotate(var(--cuddle-tilt)) scale(1.04, .94); }
+  47%, 78% { transform: translateX(var(--cuddle-shift)) rotate(var(--cuddle-tilt)) scale(1.025, .96); }
+}
+
+@keyframes partner-heart-float {
+  0%, 18% { opacity: 0; transform: translateY(3px) scale(.56); }
+  41% { opacity: .95; transform: translateY(-5px) scale(1); }
+  100% { opacity: 0; transform: translateY(-21px) scale(.85); }
+}
+
+@keyframes partner-watch-firework {
+  0%, 45%, 100% { transform: none; }
+  15% { transform: scale(1.035, .95); }
+  32% { transform: translateY(-2px) rotate(calc(var(--partner-lean) * 3deg)); }
+  77% { transform: translateY(-1px) rotate(calc(var(--partner-lean) * 2deg)); }
+}
+
+@keyframes partner-firework-rise {
+  0% { opacity: 0; transform: translateY(calc(126 * var(--design-px))) scaleY(.65); }
+  26%, 72% { opacity: .9; }
+  100% { opacity: 0; transform: translateY(0) scaleY(.78); }
 }
 
 @keyframes sparkler-wave {
@@ -299,9 +380,9 @@ function homeBuddy({frame,name,...buddy}){
 }
 const guests=[
  {id:'peach',name:'可可乐乐哈...',image:'home-taotao.png',frame:[124,1162,115,103],text:'想明年有个人，跟我分最后一块芝士蛋糕'},
- {id:'mint',name:'青瓜🌶️',image:'home-qingya.png',frame:[462,1102,111,99],sparklerRise:12,text:'今年终于学会了游泳。想找个人把这个小事讲一遍。'},
- {id:'lilac',name:'鸡仔的',image:'home-chick.png',frame:[596,1041,115,103],sparklerRise:34,text:'想再勇敢一次，先跟喜欢的人说周末见。'},
- {id:'sky',image:'home-momo.png',frame:[348,1189,122,110],sparklerSide:1,text:'下次路过江边，想有人一起停下来吹吹风。'},
+ {id:'mint',name:'青瓜🌶️',image:'home-qingya.png',frame:[462,1102,111,99],partnerRise:12,text:'今年终于学会了游泳。想找个人把这个小事讲一遍。'},
+ {id:'lilac',name:'鸡仔的',image:'home-chick.png',frame:[596,1041,115,103],partnerRise:34,text:'想再勇敢一次，先跟喜欢的人说周末见。'},
+ {id:'sky',image:'home-momo.png',frame:[348,1189,122,110],partnerSide:1,text:'下次路过江边，想有人一起停下来吹吹风。'},
  {id:'expert',name:'奶茶鉴赏专家',image:'home-expert.png',frame:[53,1028,139,124],labelGap:-1,text:'想暴富'}
 ].map(homeBuddy);
 const me=homeBuddy({id:'me',name:'我',image:'home-me.png',frame:[283,1082,117,79],labelGap:7});
@@ -360,8 +441,27 @@ function saveHistory(kind,id,value){
  if(st.history!==userHistory)return;
  try{localStorage.setItem(historyPrefix+kind+':'+id,JSON.stringify(value))}catch{/* Keep this visit's state. */}
 }
-let toastTimer,avoid=-1,release,partnerPlay;
+let toastTimer,avoid=-1,release,partnerPlay,lastPartnerActivity;
 function el(tag,cls,text){const n=document.createElement(tag);if(cls)n.className=cls;if(text!==undefined)n.textContent=text;return n}
+
+function createFirework(className,size,delay,color){
+ const burst=el('span',className);
+ burst.style.cssText=`--burst-delay:${delay}s;--burst-size:${size};--burst-color:${color}`;
+ burst.append(el('span','firework-glow'));
+
+ const count=Math.round(10+8*size);
+ for(let i=0;i<count;i++){
+  const angle=(i+Math.random()*.85)*2*Math.PI/count;
+  const radius=size*(13+Math.random()*17);
+  const spark=el('span','firework-spark');
+  spark.style.cssText=`--spark-angle:${angle.toFixed(3)}rad;
+   --spark-x:${(Math.cos(angle)*radius).toFixed(2)}em;--spark-y:${(Math.sin(angle)*radius).toFixed(2)}em;
+   --spark-length:${(2.3+Math.random()*4).toFixed(2)}em;--spark-width:${(1.15+Math.random()*.8).toFixed(2)}em;
+   --spark-peak:${(.65+Math.random()*.33).toFixed(2)};--spark-delay:${(Math.random()*.18).toFixed(3)}s`;
+  burst.append(spark);
+ }
+ return burst;
+}
 
 function renderDistantFireworks(){
  const sky=$('distant-fireworks');
@@ -375,21 +475,9 @@ function renderDistantFireworks(){
  ];
 
  for(const {x,y,delay,size,color} of bursts){
-  const burst=el('span','distant-firework');
-  burst.style.cssText=`--burst-x:${x}%;--burst-y:${y}%;--burst-delay:${delay}s;--burst-size:${size};--burst-color:${color}`;
-  burst.append(el('span','firework-glow'));
-
-  const count=Math.round(10+8*size);
-  for(let i=0;i<count;i++){
-   const angle=(i+Math.random()*.85)*2*Math.PI/count;
-   const radius=size*(13+Math.random()*17);
-   const spark=el('span','firework-spark');
-   spark.style.cssText=`--spark-angle:${angle.toFixed(3)}rad;
-    --spark-x:${(Math.cos(angle)*radius).toFixed(2)}em;--spark-y:${(Math.sin(angle)*radius).toFixed(2)}em;
-    --spark-length:${(2.3+Math.random()*4).toFixed(2)}em;--spark-width:${(1.15+Math.random()*.8).toFixed(2)}em;
-    --spark-peak:${(.65+Math.random()*.33).toFixed(2)};--spark-delay:${(Math.random()*.18).toFixed(3)}s`;
-   burst.append(spark);
-  }
+  const burst=createFirework('distant-firework',size,delay,color);
+  burst.style.setProperty('--burst-x',x+'%');
+  burst.style.setProperty('--burst-y',y+'%');
   sky.append(burst);
  }
 }
@@ -425,7 +513,7 @@ function renderCrowd(){
  for(const g of [...guests,me]){
   const b=btn('','buddy',()=>g===me?showMine():playWith(g));
   b.id='buddy-'+g.id;
-  b.setAttribute('aria-label',g===me?'我：查看我的灯':'和'+g.name+'一起挥仙女棒');
+  b.setAttribute('aria-label',g===me?'我：查看我的灯':'和'+g.name+'互动');
   b.style.cssText=`--x:${g.x}%;--y:${g.y}%;--size:calc(${g.width} * var(--design-px));--buddy-height:calc(${g.height} * var(--design-px));--label-gap:calc(${g.labelGap||0} * var(--design-px));--lag:${-g.x/13}s`;
   b.innerHTML=sceneSkin(g);
   b.append(el('span','tag'+(g===me?' self':''),g.name));
@@ -503,10 +591,49 @@ function giveSparkler(buddy,side){
  return sparkler;
 }
 
-function clearPartnerSparklers(play){
- for(const sparkler of play.sparklers)sparkler.remove();
- play.sparklers.length=0;
+function placePartnerEffect(play,effect){
+ const scene=world.getBoundingClientRect();
+ const self=play.self.getBoundingClientRect(), target=play.target.getBoundingClientRect();
+ const x=(self.left+self.right+target.left+target.right)/4-scene.left;
+ const y=Math.min(self.top,target.top)-scene.top;
+ effect.style.setProperty('--burst-x',x/scene.width*100+'%');
+ effect.style.setProperty('--burst-y',y/scene.height*100+'%');
+ effect.setAttribute('aria-hidden','true');
+ effect.toggleAttribute('data-still',play.still);
+ fx.append(effect);
+ play.props.push(effect);
+}
+
+const partnerActivities=[
+ {name:'wave',duration:2400},
+ {name:'sway',duration:3000},
+ {name:'fireworks',duration:3100},
+ {name:'cuddle',duration:2400}
+];
+
+function startPartnerActivity(play,name,side){
+ const {self,target}=play;
+ self.dataset.partnerPlay=target.dataset.partnerPlay=name;
+ self.dataset.partnerSide=side>0?'left':'right';
+ target.dataset.partnerSide=side>0?'right':'left';
+
+ if(name==='wave'){
+  play.props.push(giveSparkler(self,self.dataset.partnerSide),giveSparkler(target,target.dataset.partnerSide));
+ }else if(name==='fireworks'){
+  const burst=createFirework('partner-firework',1.08,.53,'#ffd4de');
+  burst.append(el('span','partner-firework-launch'));
+  placePartnerEffect(play,burst);
+ }else if(name==='cuddle'){
+  placePartnerEffect(play,el('span','partner-heart','♥'));
+ }
+}
+
+function clearPartnerEffects(play){
+ for(const prop of play.props)prop.remove();
+ play.props.length=0;
  delete play.target.dataset.partnerPlay;
+ delete play.self.dataset.partnerSide;
+ delete play.target.dataset.partnerSide;
 }
 
 function finishPartnerPlay(){
@@ -515,7 +642,7 @@ function finishPartnerPlay(){
  partnerPlay=null;
  play.walk?.cancel();
  clearTimeout(play.timer);
- clearPartnerSparklers(play);
+ clearPartnerEffects(play);
  stand(me.x,me.y);
  delete play.self.dataset.partnerPlay;
 }
@@ -536,21 +663,23 @@ function playWith(guest){
  const {left,bottom}=getComputedStyle(self);
  finishPartnerPlay();
 
- const side=guest.sparklerSide??Math.sign(me.x-guest.x);
- const gap=((me.width+guest.width)/2+9)/750*100;
+ const choices=partnerActivities.filter(activity=>activity.name!==lastPartnerActivity);
+ const {name,duration}=choices[Math.floor(Math.random()*choices.length)];
+ const side=guest.partnerSide??Math.sign(me.x-guest.x);
+ const gap=((me.width+guest.width)/2+(name==='cuddle'?-10:9))/750*100;
  const x=guest.x+side*gap;
- const y=guest.y+(guest.sparklerRise||0)/1409*100;
- const play={self,target,sparklers:[],still:st.paused||motionPreference.matches};
+ const y=guest.y+(guest.partnerRise||0)/1409*100;
+ const play={self,target,props:[],still:st.paused||motionPreference.matches};
  partnerPlay=play;
  self.dataset.partnerPlay='walk';
  walkWithPartner(play,x,y,()=>{
-  self.dataset.partnerPlay=target.dataset.partnerPlay='wave';
-  play.sparklers.push(giveSparkler(self,side>0?'left':'right'),giveSparkler(target,side>0?'right':'left'));
+  lastPartnerActivity=name;
+  startPartnerActivity(play,name,side);
   play.timer=setTimeout(()=>{
-   clearPartnerSparklers(play);
+   clearPartnerEffects(play);
    self.dataset.partnerPlay='walk';
    walkWithPartner(play,me.x,me.y,finishPartnerPlay);
-  },2400);
+  },duration);
  },{left,bottom});
 }
 
