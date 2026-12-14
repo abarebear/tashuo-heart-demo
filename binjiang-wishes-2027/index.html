@@ -638,11 +638,11 @@ function launch(r){
 }
 function write(){
  open('write','写下心愿');
- const help=el('p','write-help','这句话会匿名出现在天空，可以写明年的期待，也可以记下今年的一件小事');
+ const help=el('p','write-help','心愿匿名升空，也许会被懂你的人遇见');
  help.id='wish-help';
  const t=el('textarea');
  t.id='wish';t.setAttribute('aria-label','我的新年心愿');t.setAttribute('aria-describedby','wish-help wish-error');
- t.placeholder='到了2027，我想在时间里回流，让寂寞记住我...';
+ t.placeholder='到了2027，我想...';
  t.maxLength=180;t.value=st.draft;
  const err=el('div','error');err.id='wish-error';err.setAttribute('role','status');
  const input=el('div','wish-input');input.append(t);
