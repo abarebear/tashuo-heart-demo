@@ -511,7 +511,10 @@ function wishCard(record){
  const profile=record.profile||{name:record.owner.name};
  const header=el('header','wish-card-header');
  header.append(el('span','wish-card-author',profile.name));
- if(profile.gender)header.append(sheetArt('wish-author-'+profile.gender+'.png','wish-card-gender'));
+ if(profile.gender){
+  const icon=profile.gender==='male'?'wish-author-male.png?v=2':'wish-author-'+profile.gender+'.png';
+  header.append(sheetArt(icon,'wish-card-gender'));
+ }
  if(profile.region)header.append(el('span','wish-card-region',profile.region));
  card.append(header,el('p','wish-card-text',record.text));
  return card;
