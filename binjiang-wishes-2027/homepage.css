@@ -14,7 +14,7 @@
   background-color: #4c83d2;
 }
 
-.app::before, .app::after {
+.app::before {
   content: "";
   position: absolute;
   inset: 0;
@@ -26,10 +26,6 @@
   background: url("figma-assets/background.webp?v=4") center / 100% 100% no-repeat;
 }
 
-.app::after {
-  z-index: -1;
-  background: var(--scene-tint,transparent);
-}
 
 .app-chrome {
   position: absolute;
@@ -86,13 +82,11 @@
 }
 
 .toolbar-back img { width: calc(36 * var(--design-px)); height: auto; }
-.review {
+.mini-controls {
+  position: absolute;
   top: calc(138 * var(--design-px));
   right: calc(14 * var(--design-px));
   z-index: 6;
-}
-
-.review summary {
   display: grid;
   place-items: center;
   width: calc(174 * var(--design-px));
@@ -103,7 +97,7 @@
   background: #ffffff4d;
 }
 
-.review summary img { width: calc(121 * var(--design-px)); height: auto; }
+.mini-controls img { width: calc(121 * var(--design-px)); height: auto; }
 
 .mast {
   position: absolute;
@@ -415,8 +409,6 @@
 
 /* Shared half-sheet geometry and styles from the write-wish design. */
 .veil {
-  --zenith: #aad4df;
-  --light: #f3babc;
   --design-px: calc(100cqw / 750);
   --sheet-ink: #562a28;
   --sheet-muted: #865c5a;
@@ -433,8 +425,6 @@
   container-type: inline-size;
 }
 
-.app[data-tone="gold"] ~ .veil { --zenith: #c0d8db; --light: #f4c3a9; }
-.app[data-tone="rose"] ~ .veil { --zenith: #c2cde7; --light: #efc0d5; }
 
 .sheet {
   position: relative;
@@ -518,7 +508,7 @@
 
 .sheet[data-tab="write"] .main { margin-top: 0; }
 .sheet[data-tab="write"] #body { display: grid; justify-items: center; gap: calc(48 * var(--design-px)); }
-.sheet #body > p, .sheet .error { text-align: center; }
+.sheet #body > p { text-align: center; }
 .sheet .write-help { width: min(100%, calc(558 * var(--design-px))); margin: 0; letter-spacing: .01em; }
 .wish-field { width: 100%; }
 .wish-input {
@@ -561,8 +551,6 @@
 }
 
 .wish-input textarea::placeholder { color: #562a2866; }
-.wish-field .error { margin-top: 7px; }
-.wish-field .error:empty { display: none; }
 .share-link {
   width: 100%;
   padding: .75rem;
@@ -822,5 +810,3 @@
 }
 
 .sheet .wish-ledger-empty .main { flex: none; margin: 0 auto auto; }
-
-.messages-link { display: block; padding: 10px; text-align: center; color: inherit; }
