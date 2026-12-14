@@ -254,7 +254,7 @@
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  #buddy-me:is([data-partner-play="walk"], [data-ground-walk]) .avatar { animation: shore-steps .3s ease-in-out infinite; }
+  #buddy-me:is([data-partner-play="walk"], [data-ground-walk]) .avatar { animation: shore-steps .4s ease-in-out infinite; }
   .buddy[data-partner-play="wave"] .skin { animation: partner-sway .58s ease-in-out infinite alternate; }
   .buddy[data-partner-play="sway"] .skin { animation: partner-sway-together 1s ease-in-out 3; }
   .buddy[data-partner-play="cuddle"] .skin { animation: partner-cuddle 2.4s ease-in-out both; }
@@ -554,16 +554,16 @@ function showPartnerHint(){
  if(readSetting(hintSetting)==='1')return;
  saveSetting(hintSetting,'1');
 
- const self=$('buddy-me');
+ const buddy=$('buddy-mint');
  const hint=el('span','partner-hint','试试碰碰其他伙伴');
  hint.id='partner-hint';
- self.setAttribute('aria-describedby',hint.id);
- self.append(hint);
+ buddy.setAttribute('aria-describedby',hint.id);
+ buddy.append(hint);
 
  function dismiss(){
   clearTimeout(timer);
   document.removeEventListener('click',dismiss,true);
-  self.removeAttribute('aria-describedby');
+  buddy.removeAttribute('aria-describedby');
   hint.remove();
  }
  const timer=setTimeout(dismiss,5000);
@@ -669,7 +669,7 @@ function moveOnGround(target,scene){
  const self=$('buddy-me');
  self.dataset.groundWalk='true';
  setStandingSpot(target);
- const speed=scene.width*.46;
+ const speed=scene.width*.34;
  const walk=animateAvatarWalk(from,target,distance/speed*1000,'linear');
  groundWalk=walk;
  walk.onfinish=()=>{
@@ -756,7 +756,7 @@ function finishPartnerPlay(){
 function walkWithPartner(play,to,arrive,from=avatarPosition()){
  stand(to.x,to.y);
  if(play.still){arrive();return}
- play.walk=animateAvatarWalk(from,to,900,'ease-in-out');
+ play.walk=animateAvatarWalk(from,to,1200,'ease-in-out');
  play.walk.onfinish=()=>{if(partnerPlay===play)arrive()};
 }
 
