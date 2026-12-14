@@ -19,13 +19,12 @@
   position: absolute;
   inset: 0;
   pointer-events: none;
-}
-
-.app::before {
   z-index: -2;
-  background: url("figma-assets/background.webp?v=4") center / 100% 100% no-repeat;
+  /* Figma's 373px fade sits behind both actions on the 1624px canvas. */
+  background:
+    linear-gradient(#d7a6bd00, #e0abb4) center bottom / 100% calc(373 * var(--design-px)) no-repeat,
+    url("figma-assets/shore-dusk.jpg") center / cover no-repeat;
 }
-
 
 .app-chrome {
   position: absolute;
@@ -329,7 +328,14 @@
   pointer-events: none;
 }
 
-.dock > button { pointer-events: auto; }
+.dock > button {
+  pointer-events: auto;
+  text-shadow: 0 1px calc(5 * var(--design-px)) #63295666;
+}
+
+.dock .pick {
+  text-shadow: 0 1px calc(5 * var(--design-px)) #65214f99, 0 0 calc(14 * var(--design-px)) #82315d55;
+}
 
 .primary, .pick, .sheet .main {
   font-size: calc(32 * var(--design-px));
