@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>消息 · 她说</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;min-height:100dvh;display:grid;place-items:center;background:radial-gradient(ellipse,#dee1e6,#9da9bf);font-family:"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif;color:#232326}
+main{width:min(100%,430px);aspect-ratio:375/812;container-type:size;overflow:hidden;background:white;position:relative;box-shadow:0 12px 80px #17121e66}
+img{display:block}
+.bar,footer img{width:100%}
+header{height:11.733cqw;display:flex;align-items:center;justify-content:center;gap:3cqw;font-size:4.53cqw;font-weight:600;padding-bottom:1.6cqw}
+header span{position:relative;color:#cdcdd1}
+header i{height:3.6cqw;width:1px;background:#f2f2f5}
+header b{position:relative}
+header b:after{content:"";position:absolute;top:6.4cqw;left:2.8cqw;width:3.47cqw;height:1.07cqw;background:#6863ed;border-radius:1cqw}
+.dot:after{content:"";position:absolute;background:#ff743b;width:1.87cqw;height:1.87cqw;border-radius:50%;right:0;top:0}
+.banner{display:flex;align-items:center;justify-content:space-between;height:11.733cqw;padding:0 6.4cqw 0 5.33cqw;background:#e9f9fe;color:inherit;text-decoration:none;font-size:3.46cqw;letter-spacing:.1cqw;white-space:nowrap}
+.banner strong{width:17.33cqw;text-align:center;font-size:2.93cqw;font-weight:500;color:#63636b;line-height:6.4cqw;background:white;border-radius:4cqw;box-shadow:0 .26cqw .94cqw #0001}
+h2,summary{font-size:3.73cqw;line-height:5.33cqw;font-weight:500;color:#85858f;margin:0 5.33cqw;display:flex;align-items:center;gap:3.2cqw;list-style:none}
+summary{margin-top:6.4cqw;cursor:pointer}
+summary::-webkit-details-marker{display:none}
+summary img,h2 img{width:4.27cqw}
+summary img,h2 img:first-of-type{margin-left:auto}
+details:not([open]) summary img{transform:rotate(180deg)}
+.board{display:flex;gap:4cqw;padding:4cqw;overflow:auto;scrollbar-width:none}
+.board img,.board:after{width:18.4cqw;height:18.4cqw;flex:none}
+.board:after{content:"";border-radius:5cqw;border:1px dashed #eceafd;background:#fcfcff}
+h2{margin-top:3.87cqw;margin-bottom:4cqw}
+article{height:21.067cqw;padding:0 5.33cqw;display:flex;align-items:center;position:relative;gap:4.53cqw}
+article.dot:after{top:60%;right:6cqw}
+article>img{width:15.73cqw}
+article .likes{margin-top:-1.8cqw}
+article .summer{width:18.67cqw;margin:0 -1.47cqw}
+article b{display:flex;align-items:center;font-size:4.27cqw;font-weight:600;line-height:5.87cqw;gap:.8cqw}
+b img{width:4.27cqw}
+p{color:#b5b5bd;font-size:3.73cqw;line-height:5cqw;margin:1cqw 0 0}
+aside{color:#716aff;border:1px solid;border-radius:6cqw;font-size:3.33cqw;width:12.8cqw;text-align:center;margin-left:auto;line-height:6cqw}
+small{margin-left:auto;align-self:flex-start;margin-top:4.8cqw;color:#7970ff;background:#efeeff;padding:.8cqw 2.4cqw;border-radius:4cqw;font-size:2.67cqw}
+footer{position:absolute;inset:auto 0 0;background:white}
+</style>
+</head>
+<body>
+<main>
+<img class="bar" src="figma-assets/status.png" alt="">
+<header><b>消息</b><i></i><span class="dot">动态</span></header>
+<a class="banner" href="./"><span>🎆 [新年许愿] 一起写下对2027的期许</span><strong>立即参与</strong></a>
+<details open>
+<summary>答题板（2）<img src="figma-assets/arrow.png" alt=""></summary>
+<div class="board">
+<img src="figma-assets/waiting.png" alt="等待中">
+<img src="figma-assets/portrait1.png" alt="">
+<img src="figma-assets/portrait2.png" alt="">
+<img src="figma-assets/portrait3.png" alt="">
+</div>
+</details>
+<h2>全部消息<img src="figma-assets/search.png" alt=""><img src="figma-assets/sort.png" alt=""></h2>
+<article><img class="likes" src="figma-assets/likes.png" alt=""><div><b>99+人喜欢了我</b><p>哇！TA们是谁？？</p></div><aside>查看</aside></article>
+<article class="dot"><img class="summer" src="figma-assets/summer.png" alt=""><div><b>夏目</b><p>hi</p></div><small>剩余48小时</small></article>
+<article class="dot"><img src="figma-assets/assistant.png" alt=""><div><b>小她</b><p>欢迎来到她说</p></div></article>
+<article class="dot"><img src="figma-assets/dico.png" alt=""><div><b>dico<img src="figma-assets/heart.png" alt=""></b><p>西单店</p></div></article>
+<article class="dot"><img src="figma-assets/woods.png" alt=""><div><b>dico<img src="figma-assets/heart.png" alt=""></b><p>西单店</p></div></article>
+<footer><img src="figma-assets/tabs.png" alt="推荐 发现 消息 我的"></footer>
+</main>
+</body>
+</html>

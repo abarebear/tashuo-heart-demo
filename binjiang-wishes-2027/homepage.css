@@ -2,7 +2,8 @@
   --scene-max-width: 430px;
   --scene-visible-height: min(100dvh, calc(min(100vw, var(--scene-max-width)) * 812 / 375));
   --heading-font: "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
-  --action-gradient: linear-gradient(#bc9de7 9.89%, #ea99d2 49.451%, #f6bab1 89.011%);
+  --action-gradient: linear-gradient(84.146deg, #6351d800 25.118%, #683bd94f 61.366%, #6351d800 97.946%),
+    linear-gradient(90deg, #ab84e7 15.527%, #e993f1 93.066%);
 }
 
 .app {
@@ -23,17 +24,12 @@
 
 .app::before {
   z-index: -2;
-  border: 1px solid transparent;
-  /* Slice the original artwork at the horizon and the beach to give the sea a shorter band. */
-  border-image: url("figma-assets/background.webp?v=4") 600 0 410 fill / 51.5% 0 34.5% 0 stretch;
+  background: url("figma-assets/background.webp?v=4") center / 100% 100% no-repeat;
 }
 
 .app::after {
   z-index: -1;
-  background-image:
-    linear-gradient(var(--scene-tint, transparent), var(--scene-tint, transparent)),
-    linear-gradient(transparent 75.86%, #ca909c52),
-    linear-gradient(#272b621f, #31345d10 33%, transparent 51.5%);
+  background: var(--scene-tint,transparent);
 }
 
 .app-chrome {
@@ -99,7 +95,7 @@
   display: grid;
   place-items: center;
   width: calc(174 * var(--design-px));
-  height: calc(64 * var(--design-px));
+  height: calc(72 * var(--design-px));
   padding: 0;
   border: 1px solid #00000014;
   border-radius: 999px;
@@ -129,7 +125,12 @@
   margin: 0;
   font-size: calc(80 * var(--design-px));
   line-height: 1.2;
-  text-shadow: 0 0 calc(40 * var(--design-px)) #877bf999, 0 0 calc(4 * var(--design-px)) #9889ff;
+  color: transparent;
+  width: calc(489 * var(--design-px));
+  background: url(figma-assets/hero.png) center / contain no-repeat;
+  line-height: calc(156 * var(--design-px));
+  margin-top: calc(-30 * var(--design-px));
+  white-space: nowrap;
 }
 
 .scene-action {
@@ -174,17 +175,18 @@
 }
 
 .show-replies {
-  --icon-width: 85.33;
+  --icon-width: 72;
+  gap: 0;
   top: calc(874 * var(--design-px));
-  left: 83.47%;
+  left: 84.27%;
   text-shadow: 0 0 calc(4 * var(--design-px)) #7057d9;
 }
 
 .icon-slot {
   position: relative;
   display: block;
-  width: calc(64 * var(--design-px));
-  height: calc(64 * var(--design-px));
+  width: calc(72 * var(--design-px));
+  height: calc(72 * var(--design-px));
 }
 
 .icon-slot img {
@@ -326,7 +328,8 @@
   display: grid;
   justify-items: center;
   align-content: start;
-  gap: calc(36 * var(--design-px));
+  gap: calc(20 * var(--design-px));
+  top: calc(-20 * var(--design-px));
   padding: 0;
   color: #fff;
   pointer-events: none;
@@ -343,19 +346,17 @@
   width: min(100%, calc(512 * var(--design-px)));
   min-height: calc(88 * var(--design-px));
   padding: 0 1rem;
-  border: calc(1 * var(--design-px)) solid transparent;
   border-radius: 999px;
-  background:
-    var(--action-gradient) padding-box,
-    conic-gradient(from .315deg, var(--action-edge, #ffffffcc), var(--action-edge-dim, #ffffff29) 59.13%, var(--action-edge, #ffffffcc)) border-box;
-  box-shadow: inset 0 0 calc(30 * var(--design-px)) calc(8 * var(--design-px)) #ffffffcc,
-    0 0 calc(20 * var(--design-px)) #ffffff40;
+  background: var(--action-gradient);
+  font-weight: 600;
+  box-shadow: inset 0 calc(2 * var(--design-px)) calc(16 * var(--design-px)) calc(4 * var(--design-px)) #e9c0f8,
+    0 0 0 calc(3 * var(--design-px)) #fffd, 0 0 calc(16 * var(--design-px)) calc(2 * var(--design-px)) #6c36ab1a;
 }
 
 .pick {
-  min-height: 28px;
-  margin-top: calc(-6 * var(--design-px));
-  padding: 0 1rem;
+  width: min(100%, calc(512 * var(--design-px)));
+  min-height: calc(88 * var(--design-px));
+  font-weight: 600;
 }
 
 /* Home companion renders already include their Figma color and highlights. */
@@ -443,7 +444,7 @@
   padding: calc(60 * var(--design-px)) calc(60 * var(--design-px)) max(calc(80 * var(--design-px)), env(safe-area-inset-bottom));
   border-radius: calc(60 * var(--design-px)) calc(60 * var(--design-px)) 0 0;
   background: linear-gradient(#ffe3eb, #ffede2);
-  box-shadow: inset 0 0 calc(40 * var(--design-px)) calc(14 * var(--design-px)) #fffc;
+  box-shadow: inset 0 calc(4 * var(--design-px)) calc(20 * var(--design-px)) #ffffff99;
   color: var(--sheet-ink);
   animation: arrive .22s ease-out;
 }
@@ -471,12 +472,12 @@
   height: calc(48 * var(--design-px));
 }
 
-.sheet[data-tab="write"] .sheet-lantern { display: block; }
+
 .sheet-lantern img {
   position: absolute;
-  top: 43%;
+  top: 45%;
   left: 50%;
-  width: calc(84 * var(--design-px));
+  width: calc(51 * var(--design-px));
   height: auto;
   translate: -50% -50%;
 }
@@ -499,14 +500,12 @@
 .sheet p { font-size: max(12px, calc(24 * var(--design-px))); line-height: 1.42; overflow-wrap: anywhere; }
 .sheet .muted, .sheet .sub, .guestHead { color: var(--sheet-muted); }
 .sheet .main {
-  --action-edge: #fff;
-  --action-edge-dim: #fff9;
   display: block;
   margin: calc(32 * var(--design-px)) auto 0;
   color: #fff;
 }
 
-.sheet .main:disabled { opacity: .6; }
+.sheet .main:disabled { opacity: .4; }
 .sheet .sub {
   display: block;
   min-height: 40px;
@@ -521,6 +520,7 @@
 .sheet .write-help { width: min(100%, calc(558 * var(--design-px))); margin: 0; letter-spacing: .01em; }
 .wish-field { width: 100%; }
 .wish-input {
+  position: relative;
   --text-scale: .875;
   height: calc(255 * var(--design-px));
   overflow: hidden;
@@ -528,13 +528,22 @@
   background: #fff;
 }
 
-.wish-input:focus-within { outline: 2px solid var(--sheet-focus); outline-offset: 2px; }
+.wish-counter {
+  position: absolute;
+  right: calc(36 * var(--design-px));
+  bottom: calc(30 * var(--design-px));
+  color: #562a2866;
+  font-size: calc(24 * var(--design-px));
+  line-height: 1.4;
+  pointer-events: none;
+}
+.wish-input:focus-within { box-shadow: 0 0 0 1px #a7769126; }
 .wish-input textarea {
   display: block;
   width: calc(100% / var(--text-scale));
-  height: calc(100% / var(--text-scale));
+  height: calc((100% - 58 * var(--design-px)) / var(--text-scale));
   margin: 0;
-  padding: calc(30 * var(--design-px) / var(--text-scale)) calc(36 * var(--design-px) / var(--text-scale));
+  padding: calc(30 * var(--design-px) / var(--text-scale)) calc(36 * var(--design-px) / var(--text-scale)) 0;
   border: 0;
   outline: 0;
   resize: none;
@@ -569,17 +578,16 @@
 }
 
 /* Wish reading and the two lantern collections. */
-.sheet:is([data-tab="read"], [data-tab="mine"]) h2 {
-  font-weight: 700;
-  letter-spacing: .04em;
+.sheet:is([data-tab="write"], [data-tab="read"], [data-tab="mine"]) .sheet-lantern { display: block; }
+.sheet[data-tab="write"] { --title: url(figma-assets/write.png); --title-width: 248; }
+.sheet[data-tab="read"] { --title: url(figma-assets/read.png); --title-width: 207; }
+.sheet[data-tab="mine"] { --title: url(figma-assets/mine.png); --title-width: 165; }
+.sheet:is([data-tab="write"], [data-tab="read"], [data-tab="mine"]) h2 {
+  width: calc(var(--title-width) * var(--design-px));
+  white-space: nowrap;
+  background: var(--title) center / auto calc(38 * var(--design-px)) no-repeat;
+  color: transparent;
 }
-
-.sheet:is([data-tab="read"], [data-tab="mine"]) .sheet-lantern { display: block; }
-.sheet:is([data-tab="read"], [data-tab="mine"]) .sheet-lantern img {
-  top: 45%;
-  width: calc(51 * var(--design-px));
-}
-
 .sheet[data-tab="read"] .sheet-heading { margin-bottom: calc(48 * var(--design-px)); }
 .sheet[data-tab="read"] #body {
   display: grid;
@@ -593,23 +601,44 @@
   min-width: 0;
   overflow: hidden;
   border-radius: calc(40 * var(--design-px));
-  background: #fff;
+  padding: calc(36 * var(--design-px));
+  background: var(--paper,url(figma-assets/paperList.png)) center / 100% 100% no-repeat;
 }
-
+.wish-card[data-lines="1"] { --paper: url(figma-assets/paperShort.png); }
+.wish-card[data-lines="3"] { --paper: url(figma-assets/paperLong.png); }
 .wish-card-header {
   display: flex;
-  flex-wrap: wrap;
   align-items: center;
   gap: calc(8 * var(--design-px));
-  min-height: calc(66 * var(--design-px));
-  padding: calc(16 * var(--design-px)) calc(36 * var(--design-px));
-  background: #f4d0e2;
-  font-size: max(12px, calc(24 * var(--design-px)));
-  line-height: 1.4;
+  color: white;
+  font-size: calc(24 * var(--design-px));
+  line-height: calc(34 * var(--design-px));
+  font-weight: 500;
   letter-spacing: .01em;
-  overflow-wrap: anywhere;
 }
-
+.wish-card-region { margin-left: auto; }
+.wish-year {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: calc(3 * var(--design-px));
+  margin-bottom: calc(16 * var(--design-px));
+}
+.wish-year img { width: calc(152 * var(--design-px)); height: auto; }
+.wish-year .wish-avatar {
+  width: calc(120 * var(--design-px));
+  height: calc(107 * var(--design-px));
+  object-fit: contain;
+}
+.sheet[data-tab="read"] .wish-card { --paper: url(figma-assets/paperRead.png); }
+.sheet[data-tab="read"] .wish-year {
+  align-items: center;
+  margin: calc(30 * var(--design-px)) 0;
+}
+.sheet[data-tab="read"] .wish-avatar {
+  width: calc(160 * var(--design-px));
+  height: calc(143 * var(--design-px));
+}
 .wish-card-gender {
   width: calc(34 * var(--design-px));
   height: calc(34 * var(--design-px));
@@ -619,10 +648,13 @@
 
 .sheet .wish-card-text {
   margin: 0;
-  padding: calc(30 * var(--design-px)) calc(36 * var(--design-px));
-  font-size: max(14px, calc(28 * var(--design-px)));
-  font-weight: 600;
-  line-height: 1.42;
+  width: fit-content;
+  max-width: 100%;
+  margin-inline: auto;
+  text-align: left;
+  font-size: calc(28 * var(--design-px));
+  font-weight: 500;
+  line-height: calc(39 * var(--design-px));
   letter-spacing: .04em;
   white-space: pre-wrap;
 }
@@ -653,9 +685,10 @@
   gap: calc(8 * var(--design-px));
   min-height: max(44px, calc(88 * var(--design-px)));
   padding: calc(12 * var(--design-px));
-  border: max(1px, calc(2 * var(--design-px))) solid #fff;
+  box-shadow: inset 0 calc(2 * var(--design-px)) calc(16 * var(--design-px)) white,
+    0 0 0 calc(3 * var(--design-px)) #fffc, 0 0 calc(20 * var(--design-px)) #6c36ab24;
   border-radius: 999px;
-  background: #fff6;
+  background: #ffffff99;
   font-size: max(14px, calc(30 * var(--design-px)));
   font-weight: 600;
   line-height: 1.4;
@@ -768,7 +801,7 @@
   letter-spacing: .04em;
 }
 
-.wish-reaction-count .wish-reaction-icon { font-size: calc(28 * var(--design-px)); }
+.wish-reaction-count .wish-reaction-icon { color: #562a28; font-size: calc(28 * var(--design-px)); }
 .wish-reaction-count:is([aria-pressed="true"], [data-selected="true"], [data-latest-reply="true"]) {
   background: #fff9;
   box-shadow: inset 0 0 0 1px #fff;
@@ -812,3 +845,5 @@
 }
 
 .sheet .wish-ledger-empty .main { flex: none; margin: 0 auto auto; }
+
+.messages-link { display: block; padding: 10px; text-align: center; color: inherit; }

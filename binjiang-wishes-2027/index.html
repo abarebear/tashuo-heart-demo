@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#4c83d2">
-<title>漫天心愿 · 她说</title>
+<title>新年许心愿 · 她说</title>
 <style>
 *{box-sizing:border-box}html{color-scheme:light}body{margin:0;min-height:100vh;min-height:100dvh;display:grid;place-items:center;background:radial-gradient(ellipse at 50% 42%,#dee1e6,#b6bdcc 55%,#9da9bf);font-family:"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif;color:#fff4df}button,textarea,select{font:inherit}button{border:0;cursor:pointer;color:inherit;background:none}button:focus-visible,select:focus-visible,summary:focus-visible,textarea:focus-visible{outline:2px solid #ffbc76;outline-offset:3px}button:disabled{opacity:.55;cursor:default}button{touch-action:manipulation;-webkit-tap-highlight-color:transparent}.app{position:relative;isolation:isolate;display:grid;overflow:hidden;box-shadow:0 12px 80px #17121e66}.app[data-tone=gold]{--scene-tint:#ffd69c14}.app[data-tone=rose]{--scene-tint:#f0a5dd14}
 .world{position:relative;isolation:isolate;container-type:size}.river-effects,.crowd,.fx{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
@@ -312,7 +312,7 @@
 @keyframes offer-lamp{0%,100%{transform:none}55%{transform:scale(.96,1.04) translateY(-2px)}}
 @keyframes raise-lamp{0%{translate:-50% 0;rotate:12deg}45%{translate:calc(-50% - 13px) -17px;rotate:-6deg}100%{translate:calc(-50% - 26px) -35px;rotate:0deg}}
 </style>
-<link rel="stylesheet" href="homepage.css?v=18">
+<link rel="stylesheet" href="homepage.css?v=19">
 </head>
 <body>
 <main class="app" id="app">
@@ -331,18 +331,18 @@
   </div>
  </div>
  <header class="mast">
-  <h1>漫天心愿</h1>
+  <h1>新年许心愿</h1>
  </header>
  <button class="scene-action scene-icon music-toggle" id="music-toggle" type="button" aria-label="背景音乐" aria-pressed="true"><img class="music-off" src="figma-assets/music-off.png" alt="" width="50" height="50"><img class="music-on" src="figma-assets/music-on.png" alt="" width="50" height="50"></button>
  <button class="scene-action scene-icon share-site" id="share-site" type="button" aria-label="分享"><img src="figma-assets/home-share.png" alt="" width="50" height="50"></button>
- <button class="scene-action show-replies" id="mine" type="button"><span class="icon-slot"><img src="figma-assets/replies.png" alt=""></span>灯与回应</button>
+ <button class="scene-action show-replies" id="mine" type="button"><span class="icon-slot"><img src="figma-assets/responses.png" alt=""></span>灯与回应</button>
  <div class="stream" id="stream" aria-label="缓缓升起的心愿"></div>
  <div class="crowd" id="crowd" aria-label="江边散步的伙伴"></div>
  <div class="fx" id="fx"></div>
 </section>
-<footer class="dock"><button class="primary" id="write" type="button">写下心愿</button><button class="pick" id="pick" type="button">捡一盏灯</button></footer>
+<footer class="dock"><button class="primary" id="write" type="button">写下新年心愿</button><button class="pick" id="pick" type="button">捡一盏灯</button></footer>
 <audio id="background-music" src="figma-assets/wish-background-music.mp3" preload="none" loop hidden></audio>
-<details class="review" id="review"><summary aria-label="试演设置"><img src="figma-assets/mini-program-controls.svg" alt=""></summary><div><small>伙伴、心愿和回应均为本地演示</small><label>江边天色<select id="tone"><option value="peach">晨蓝 · 江边破晓</option><option value="rose">雾紫 · 玫瑰霞</option><option value="gold">杏粉 · 薄金霞</option></select></label><label>体验状态<select id="preset"><option value="first">初到江边</option><option value="sent">已经放灯</option><option value="echo">收到同频回音</option><option value="empty">暂时无灯可捡</option><option value="reject">模拟一次审核退回</option></select></label><button id="pause" aria-pressed="false">暂停动效</button></div></details>
+<details class="review" id="review"><summary aria-label="试演设置"><img src="figma-assets/mini-program-controls.svg" alt=""></summary><div><small>伙伴、心愿和回应均为本地演示</small><label>江边天色<select id="tone"><option value="peach">晨蓝 · 江边破晓</option><option value="rose">雾紫 · 玫瑰霞</option><option value="gold">杏粉 · 薄金霞</option></select></label><label>体验状态<select id="preset"><option value="first">初到江边</option><option value="sent">已经放灯</option><option value="echo">收到同频回音</option><option value="empty">暂时无灯可捡</option><option value="reject">模拟一次审核退回</option></select></label><a href="messages.html" class="messages-link">查看消息页入口</a><button id="pause" aria-pressed="false">暂停动效</button></div></details>
 </main>
 <div class="notice" id="notice" role="status"></div>
 <div class="veil" id="veil" hidden>
@@ -615,11 +615,12 @@ function open(tab,title){
  sheet.dataset.tab=tab;
  veil.dataset.panel=tab;
  for(const slot of headerLamps){
-  if(tab==='read'||tab==='mine')slot.replaceChildren(sheetArt('wish-sheet-lantern.png'));
-  else slot.innerHTML=tab==='write'?lamp:'';
+  if(['write','read','mine'].includes(tab))slot.replaceChildren(sheetArt('wish-sheet-lantern.png'));
+  else slot.replaceChildren();
  }
  veil.hidden=false;
  fitSheetViewport();
+ cardSizes.disconnect();
  body.replaceChildren();
  $('modalTitle').textContent=title;
  sheet.scrollTop=0;
@@ -796,11 +797,14 @@ function wishCard(record){
  const header=el('header','wish-card-header');
  header.append(el('span','wish-card-author',profile.name));
  if(profile.gender){
-  const icon=profile.gender==='male'?'wish-author-male.png?v=2':'wish-author-'+profile.gender+'.png';
+  const icon=profile.gender+'.png';
   header.append(sheetArt(icon,'wish-card-gender'));
  }
  if(profile.region)header.append(el('span','wish-card-region',profile.region));
- card.append(header,el('p','wish-card-text',record.text));
+ const scene=el('div','wish-year');
+ scene.setAttribute('aria-hidden','true');
+ scene.append(sheetArt('year26.png'),sheetArt((record.cardImage||record.owner.image)+'?v=2','wish-avatar'),sheetArt('year27.png'));
+ card.append(header,scene,el('p','wish-card-text',record.text));
  return card;
 }
 function reactionIcon(emoji){
@@ -942,17 +946,27 @@ function launch(){
  afterAnimation(self.querySelector('.avatar'),'turn-to-river',walkToBank,controller.signal);
 }
 function write(){
- open('write','写下心愿');
+ open('write','写下新年心愿');
  const help=el('p','write-help','心愿匿名升空，也许会被懂你的人遇见');
  help.id='wish-help';
  const t=el('textarea');
  t.id='wish';t.setAttribute('aria-label','我的新年心愿');t.setAttribute('aria-describedby','wish-help wish-error');
  t.placeholder='到了2027，我想...';
- t.maxLength=180;t.value=st.draft;
+ const counter=el('span','wish-counter');
+ const segmenter=typeof Intl.Segmenter==='function'?new Intl.Segmenter('zh',{granularity:'grapheme'}):null;
+ function updateDraft(){
+  const chars=segmenter?Array.from(segmenter.segment(t.value),part=>part.segment):Array.from(t.value);
+  if(chars.length>50)t.value=chars.slice(0,50).join('');
+  counter.textContent=t.value?Math.min(chars.length,50)+'/50':'';
+  st.draft=t.value;
+  send.disabled=!t.value.trim();
+  err.textContent='';t.removeAttribute('aria-invalid');
+ }
+ t.value=st.draft;
  const err=el('div','error');err.id='wish-error';err.setAttribute('role','status');
- const input=el('div','wish-input');input.append(t);
+ const input=el('div','wish-input');input.append(t,counter);
  const field=el('div','wish-field');field.append(input,err);
- const send=btn('放飞心愿','main',()=>{const text=t.value.trim();if(!text)return;
+ const send=btn('放飞新年心愿','main',()=>{updateDraft();const text=t.value.trim();if(!text)return;
   if(st.reject){st.reject=false;err.textContent='演示：这句话还没有公开。可以换一种说法，再放飞。';t.setAttribute('aria-invalid','true');t.focus();return}
   const at=Date.now(),id=crypto.randomUUID?.()||at+'-'+Math.random().toString(36).slice(2);
   // Schedule one simulated incoming response so the first release can show the flow.
@@ -962,8 +976,9 @@ function write(){
   st.history.released.unshift(r);saveHistory('released',id,{text,at,reply});
   st.draft='';close();launch()
  });
- send.disabled=!t.value.trim();
- t.oninput=()=>{st.draft=t.value;send.disabled=!t.value.trim();err.textContent='';t.removeAttribute('aria-invalid')};
+ t.oninput=e=>{if(!e.isComposing)updateDraft()};
+ t.oncompositionend=updateDraft;
+ updateDraft();
  body.append(help,field,send);
 }
 function showShare(){
@@ -1016,6 +1031,13 @@ function showWishCounts(entry,record){
  }
 }
 
+// Select the matching Figma artwork after line wrapping, including on resize.
+const cardSizes=new ResizeObserver(entries=>{
+ for(const {target,contentRect} of entries){
+  const lines=Math.round(contentRect.height/parseFloat(getComputedStyle(target).lineHeight));
+  if(lines && target.isConnected)target.parentElement.dataset.lines=Math.min(lines,3);
+ }
+});
 function showMine(tab='released',restore=null){
  open('mine','灯与回应');
  const tabs=el('div','wish-tabs');
@@ -1048,6 +1070,7 @@ function showMine(tab='released',restore=null){
    action.setAttribute('aria-label',(tab==='released'?'分享预览：':'查看心愿：')+record.text);
    if(restore?.id===record.id)restoredAction=action;
    card.append(action);entry.append(card);
+   cardSizes.observe(card.querySelector(".wish-card-text"));
    showWishCounts(entry,record);
    list.append(entry);
   }
@@ -1068,17 +1091,17 @@ function demoHistory(mode){
  const history=blankHistory();
  const text='我真的好像就要飞起来，飞到梦里人拥我入怀，闭上呼吸的眼，跳起舞来。';
  if(mode==='sent'||mode==='echo'){
-  history.released.push({id:'demo-0',text:recordById.get('lilac').text,owner:me});
+  history.released.push({id:'demo-0',text,owner:me,cardImage:'home-momo.png'});
   if(mode==='echo'){
-   Object.assign(history.released[0],{totals:{same:12,wish:2,hug:2},latestReply:'hug'});
-   history.released.push({id:'demo-1',text:text+text,owner:me,totals:sampleTotals[1]},
+   Object.assign(history.released[0],{totals:sampleTotals[0]});
+   history.released.push({id:'demo-1',text:'痛快成魔',owner:me,cardImage:'home-momo.png',totals:sampleTotals[1]},
     {id:'demo-2',text,owner:me,totals:sampleTotals[0]});
   }
  }
  if(mode==='echo'){
-  history.picked=[0,1,2].map((i)=>({
-   ...records[i],text:i===1?text+text:text,
-   profile:{name:'奶茶鉴赏专家',gender:i===0?'female':'male',region:'北京·朝阳'},
+  history.picked=[1,2,0].map((i)=>({
+   ...records[i],text:i===1?text+text.slice(0,15):i===2?'暴富':text,
+   profile:{name:'奶茶鉴赏专家',gender:i===1?'female':'male',region:'北京·朝阳'},
    totals:sampleTotals[1]
   }));
   [history.picked[0].id,history.picked[1].id].forEach(id=>history.reactions.set(id,'wish'));
@@ -1093,7 +1116,7 @@ function reset(mode){
 function motion(){if(st.paused){finishGroundWalk();finishPartnerPlay();finishRelease()}app.classList.toggle('paused',st.paused);$('pause').textContent=st.paused?'继续动效':'暂停动效';$('pause').setAttribute('aria-pressed',String(st.paused))}
 $('write').onclick=write;$('pick').onclick=pick;$('mine').onclick=()=>showMine();
 $('share-site').onclick=showShare;
-$('back').onclick=()=>{if(history.length>1)history.back()};
+$('back').onclick=()=>{if(history.length>1)history.back();else location.href='messages.html'};
 $('tone').onchange=e=>app.dataset.tone=e.target.value;$('preset').onchange=e=>reset(e.target.value);$('pause').onclick=()=>{st.paused=!st.paused;motion()};renderDistantFireworks();renderCrowd();renderStream();showPartnerHint();motion();
 app.addEventListener('click',groundClick);
 motionPreference.addEventListener('change',event=>{if(event.matches){finishGroundWalk();finishPartnerPlay();finishRelease()}});
