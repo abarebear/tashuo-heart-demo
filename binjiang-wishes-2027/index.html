@@ -33,6 +33,7 @@
 
 .card{background:linear-gradient(180deg,var(--zenith),#f8d7dc 66%,#bdc0d0);color:#41475f;padding-bottom:102px}.card .eyebrow,.card small{color:#50495e}.card:after{height:88px;background:var(--shore-study) center 89% / 100% auto no-repeat;mask-image:linear-gradient(transparent,#000 48%);z-index:-1}
 .distant-fireworks {
+  --fireworks-cycle: 15s;
   position: absolute;
   inset: 0;
   z-index: 1;
@@ -41,59 +42,72 @@
 
 .distant-firework {
   position: absolute;
-  top: 46.5%;
-  left: 87%;
-  width: 44em;
-  height: 44em;
-  font-size: calc(2.3 * var(--design-px));
-  color: #fff5db;
-  translate: -50% -50%;
+  top: var(--burst-y);
+  left: var(--burst-x);
+  font-size: calc(2 * var(--design-px));
+  color: var(--burst-color);
+}
+
+.firework-glow, .firework-spark {
+  position: absolute;
   opacity: 0;
 }
 
-.distant-firework + .distant-firework {
-  top: 51.5%;
-  left: 13%;
-  color: #fae9ff;
-  rotate: 24deg;
-  scale: .9;
-  --burst-delay: 5.8s;
-}
-
-.distant-firework::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: repeating-conic-gradient(from 4deg, currentColor 0deg 2.3deg, transparent 4deg 30deg);
-  mask-image: radial-gradient(circle, transparent 8%, #000 32%, transparent 69%);
-  opacity: .75;
-}
-
-.distant-firework::after {
-  content: "";
-  position: absolute;
-  inset: 50% auto auto 50%;
+.firework-glow {
+  width: calc(38em * var(--burst-size));
+  height: calc(38em * var(--burst-size));
   translate: -50% -50%;
-  width: 1.9em;
-  height: 1.9em;
+  background: radial-gradient(circle, #fff7e9, currentColor 17%, transparent 68%);
+}
+
+.firework-spark {
+  top: calc(var(--spark-width) / -2);
+  left: calc(-1 * var(--spark-length));
+  width: var(--spark-length);
+  height: var(--spark-width);
   border-radius: 50%;
-  background: currentColor;
-  box-shadow:
-    1em -18em 0 currentColor, 10em -16em 0 currentColor, 17em -9em 0 -.2em currentColor,
-    20em 1em 0 currentColor, 14em 9em 0 -.15em currentColor, 9em 16em 0 currentColor,
-    -2em 19em 0 -.2em currentColor, -10em 14em 0 currentColor, -17em 8em 0 -.15em currentColor,
-    -18em -2em 0 currentColor, -15em -10em 0 -.2em currentColor, -8em -15em 0 currentColor;
+  background: linear-gradient(90deg, transparent, currentColor 63%, #fffaf1 86%, transparent);
+  transform-origin: right center;
+  rotate: var(--spark-angle);
+  box-shadow: 0 0 1.2em -.45em currentColor;
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .distant-firework { animation: distant-burst 12s var(--burst-delay, .2s) infinite; }
+  .firework-glow { animation: firework-bloom var(--fireworks-cycle) var(--burst-delay) infinite; }
+  .firework-spark {
+    animation: firework-scatter var(--fireworks-cycle) calc(var(--burst-delay) + var(--spark-delay)) infinite;
+  }
 }
 
-@keyframes distant-burst {
-  0% { opacity: 0; transform: scale(.24); animation-timing-function: ease-out; }
-  3.5% { opacity: .78; transform: scale(.82); animation-timing-function: ease-out; }
-  8% { opacity: .58; transform: translateY(1em) scale(.96); }
-  20%, 100% { opacity: 0; transform: translateY(4em) scale(1.04); }
+@keyframes firework-bloom {
+  0% { opacity: 0; scale: .28; }
+  3% { opacity: .36; scale: .6; animation-timing-function: ease-out; }
+  11%, 100% { opacity: 0; scale: 1.54; }
+}
+
+@keyframes firework-scatter {
+  0% { opacity: 0; translate: 0 0; scale: .4 1; animation-timing-function: ease-out; }
+  3.6% {
+    opacity: var(--spark-peak);
+    translate: calc(.72 * var(--spark-x)) calc(.72 * var(--spark-y));
+    scale: 1 1;
+    animation-timing-function: ease-out;
+  }
+  9.2% {
+    opacity: calc(.55 * var(--spark-peak));
+    translate: var(--spark-x) calc(var(--spark-y) + 2em);
+    scale: .62 .96;
+  }
+  14% {
+    opacity: calc(.24 * var(--spark-peak));
+    translate: calc(1.07 * var(--spark-x)) calc(1.04 * var(--spark-y) + 4em);
+    scale: .42 .82;
+  }
+  20%, 100% {
+    opacity: 0;
+    translate: calc(1.11 * var(--spark-x)) calc(1.06 * var(--spark-y) + 8em);
+    scale: .3 .7;
+  }
 }
 
 @keyframes buddy-idle {
@@ -234,10 +248,7 @@
 <main class="app" id="app">
 <section class="world" id="world" aria-label="破晓前的滨江许愿路">
  <svg class="river-effects" viewBox="0 0 430 710" preserveAspectRatio="none" aria-hidden="true"><g id="riverFx"></g></svg>
- <div class="distant-fireworks" aria-hidden="true">
-  <span class="distant-firework"></span>
-  <span class="distant-firework"></span>
- </div>
+ <div class="distant-fireworks" id="distant-fireworks" aria-hidden="true"></div>
  <div class="app-chrome">
   <div class="status-bar" aria-hidden="true">
    <span class="status-time">9:41</span>
@@ -345,6 +356,38 @@ function saveHistory(kind,id,value){
 }
 let toastTimer,avoid=-1,release,partnerPlay;
 function el(tag,cls,text){const n=document.createElement(tag);if(cls)n.className=cls;if(text!==undefined)n.textContent=text;return n}
+
+function renderDistantFireworks(){
+ const sky=$('distant-fireworks');
+ const bursts=[
+  {x:87,y:46.5,delay:.16,size:1,color:'#ffe6b4'},
+  {x:13,y:51,delay:2.5,size:.87,color:'#ebd9ff'},
+  {x:88,y:28.5,delay:4.95,size:.73,color:'#ffd1e0'},
+  {x:49,y:52.5,delay:7.25,size:.77,color:'#fff0c7'},
+  {x:12,y:36.5,delay:8.7,size:.92,color:'#ecdaff'},
+  {x:83,y:52.5,delay:12.25,size:.73,color:'#ffcedf'}
+ ];
+
+ for(const {x,y,delay,size,color} of bursts){
+  const burst=el('span','distant-firework');
+  burst.style.cssText=`--burst-x:${x}%;--burst-y:${y}%;--burst-delay:${delay}s;--burst-size:${size};--burst-color:${color}`;
+  burst.append(el('span','firework-glow'));
+
+  const count=Math.round(10+8*size);
+  for(let i=0;i<count;i++){
+   const angle=(i+Math.random()*.85)*2*Math.PI/count;
+   const radius=size*(13+Math.random()*17);
+   const spark=el('span','firework-spark');
+   spark.style.cssText=`--spark-angle:${angle.toFixed(3)}rad;
+    --spark-x:${(Math.cos(angle)*radius).toFixed(2)}em;--spark-y:${(Math.sin(angle)*radius).toFixed(2)}em;
+    --spark-length:${(2.3+Math.random()*4).toFixed(2)}em;--spark-width:${(1.15+Math.random()*.8).toFixed(2)}em;
+    --spark-peak:${(.65+Math.random()*.33).toFixed(2)};--spark-delay:${(Math.random()*.18).toFixed(3)}s`;
+   burst.append(spark);
+  }
+  sky.append(burst);
+ }
+}
+
 function btn(text,cls,act){const b=el('button',cls,text);b.onclick=act;return b}
 const lamp='<img class="lamp" src="figma-assets/lantern.png" alt="" draggable="false" width="150" height="150">';
 const headerLamps=document.querySelectorAll('.sheet-lantern');
@@ -769,7 +812,7 @@ function motion(){if(st.paused){finishPartnerPlay();finishRelease()}app.classLis
 $('write').onclick=write;$('pick').onclick=pick;$('mine').onclick=()=>showMine();
 $('share-site').onclick=showShare;
 $('back').onclick=()=>{if(history.length>1)history.back()};
-$('tone').onchange=e=>app.dataset.tone=e.target.value;$('preset').onchange=e=>reset(e.target.value);$('pause').onclick=()=>{st.paused=!st.paused;motion()};renderCrowd();renderStream();motion();
+$('tone').onchange=e=>app.dataset.tone=e.target.value;$('preset').onchange=e=>reset(e.target.value);$('pause').onclick=()=>{st.paused=!st.paused;motion()};renderDistantFireworks();renderCrowd();renderStream();motion();
 motionPreference.addEventListener('change',event=>{if(event.matches){finishPartnerPlay();finishRelease()}});
 })();
 </script>
