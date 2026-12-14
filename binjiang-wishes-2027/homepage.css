@@ -1,7 +1,6 @@
 :root {
   --scene-max-width: 430px;
   --scene-visible-height: min(100dvh, calc(min(100vw, var(--scene-max-width)) * 812 / 375));
-  --heading-font: "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
   --action-gradient: linear-gradient(84.146deg, #6351d800 25.118%, #683bd94f 61.366%, #6351d800 97.946%),
     linear-gradient(90deg, #ab84e7 15.527%, #e993f1 93.066%);
 }
@@ -48,7 +47,9 @@
   height: calc(116 * var(--design-px));
   padding-top: calc(4 * var(--design-px));
   color: #000;
-  font: 600 calc(31.716 * var(--design-px)) / 1 system-ui, sans-serif;
+  font-size: calc(31.716 * var(--design-px));
+  font-weight: 600;
+  line-height: 1;
 }
 
 .status-time { margin-left: 13.5%; }
@@ -116,7 +117,6 @@
 }
 
 .mast h1, .primary, .pick, .sheet h2, .sheet .main {
-  font-family: var(--heading-font);
   font-weight: 700;
   letter-spacing: .04em;
 }
@@ -460,7 +460,8 @@
 .sheet h2 {
   margin: 0;
   font-size: calc(40 * var(--design-px));
-  line-height: 1.2;
+  line-height: 1.4;
+  font-weight: 600;
   text-align: center;
 }
 
@@ -517,6 +518,7 @@
 
 .sheet[data-tab="write"] .main { margin-top: 0; }
 .sheet[data-tab="write"] #body { display: grid; justify-items: center; gap: calc(48 * var(--design-px)); }
+.sheet #body > p, .sheet .error { text-align: center; }
 .sheet .write-help { width: min(100%, calc(558 * var(--design-px))); margin: 0; letter-spacing: .01em; }
 .wish-field { width: 100%; }
 .wish-input {
@@ -579,15 +581,6 @@
 
 /* Wish reading and the two lantern collections. */
 .sheet:is([data-tab="write"], [data-tab="read"], [data-tab="mine"]) .sheet-lantern { display: block; }
-.sheet[data-tab="write"] { --title: url(figma-assets/write.png); --title-width: 248; }
-.sheet[data-tab="read"] { --title: url(figma-assets/read.png); --title-width: 207; }
-.sheet[data-tab="mine"] { --title: url(figma-assets/mine.png); --title-width: 165; }
-.sheet:is([data-tab="write"], [data-tab="read"], [data-tab="mine"]) h2 {
-  width: calc(var(--title-width) * var(--design-px));
-  white-space: nowrap;
-  background: var(--title) center / auto calc(38 * var(--design-px)) no-repeat;
-  color: transparent;
-}
 .sheet[data-tab="read"] .sheet-heading { margin-bottom: calc(48 * var(--design-px)); }
 .sheet[data-tab="read"] #body {
   display: grid;
@@ -601,43 +594,29 @@
   min-width: 0;
   overflow: hidden;
   border-radius: calc(40 * var(--design-px));
-  padding: calc(36 * var(--design-px));
-  background: var(--paper,url(figma-assets/paperList.png)) center / 100% 100% no-repeat;
+  padding: calc(48 * var(--design-px));
+  background: var(--paper, url(figma-assets/wish-medium.png)) center / 100% 100% no-repeat;
 }
-.wish-card[data-lines="1"] { --paper: url(figma-assets/paperShort.png); }
-.wish-card[data-lines="3"] { --paper: url(figma-assets/paperLong.png); }
+.wish-card[data-lines="1"] { --paper: url(figma-assets/wish-short.png); }
+.wish-card[data-lines="3"] { --paper: url(figma-assets/wish-long.png); }
 .wish-card-header {
   display: flex;
   align-items: center;
   gap: calc(8 * var(--design-px));
   color: white;
-  font-size: calc(24 * var(--design-px));
-  line-height: calc(34 * var(--design-px));
-  font-weight: 500;
+  font-size: calc(26 * var(--design-px));
+  line-height: calc(36 * var(--design-px));
+  font-weight: 600;
   letter-spacing: .01em;
+  white-space: nowrap;
 }
+.wish-card-author { overflow: hidden; text-overflow: ellipsis; }
 .wish-card-region { margin-left: auto; }
-.wish-year {
-  display: flex;
-  align-items: flex-end;
-  justify-content: center;
-  gap: calc(3 * var(--design-px));
-  margin-bottom: calc(16 * var(--design-px));
-}
-.wish-year img { width: calc(152 * var(--design-px)); height: auto; }
-.wish-year .wish-avatar {
-  width: calc(120 * var(--design-px));
-  height: calc(107 * var(--design-px));
-  object-fit: contain;
-}
-.sheet[data-tab="read"] .wish-card { --paper: url(figma-assets/paperRead.png); }
-.sheet[data-tab="read"] .wish-year {
-  align-items: center;
-  margin: calc(30 * var(--design-px)) 0;
-}
-.sheet[data-tab="read"] .wish-avatar {
-  width: calc(160 * var(--design-px));
-  height: calc(143 * var(--design-px));
+.wish-avatar {
+  width: calc(40 * var(--design-px));
+  height: calc(40 * var(--design-px));
+  object-fit: cover;
+  flex: none;
 }
 .wish-card-gender {
   width: calc(34 * var(--design-px));
@@ -647,17 +626,15 @@
 }
 
 .sheet .wish-card-text {
-  margin: 0;
-  width: fit-content;
-  max-width: 100%;
-  margin-inline: auto;
+  margin: calc(30 * var(--design-px)) 0 0;
   text-align: left;
-  font-size: calc(28 * var(--design-px));
+  font-size: calc(30 * var(--design-px));
   font-weight: 500;
-  line-height: calc(39 * var(--design-px));
+  line-height: calc(42 * var(--design-px));
   letter-spacing: .04em;
   white-space: pre-wrap;
 }
+.wish-card[data-lines="1"] .wish-card-text { text-align: center; }
 
 .wish-card-action {
   position: absolute;

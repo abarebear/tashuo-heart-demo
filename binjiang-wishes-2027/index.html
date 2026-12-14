@@ -312,7 +312,7 @@
 @keyframes offer-lamp{0%,100%{transform:none}55%{transform:scale(.96,1.04) translateY(-2px)}}
 @keyframes raise-lamp{0%{translate:-50% 0;rotate:12deg}45%{translate:calc(-50% - 13px) -17px;rotate:-6deg}100%{translate:calc(-50% - 26px) -35px;rotate:0deg}}
 </style>
-<link rel="stylesheet" href="homepage.css?v=19">
+<link rel="stylesheet" href="homepage.css?v=20">
 </head>
 <body>
 <main class="app" id="app">
@@ -626,7 +626,7 @@ function open(tab,title){
  sheet.scrollTop=0;
  sheet.focus({preventScroll:true});
 }
-function close(){if(!st.tab)return;veil.hidden=true;st.tab=null;app.classList.remove('reading');world.inert=false;document.querySelector('.dock').inert=false;$('review').inert=false;const f=st.prevFocus;((f&&f.isConnected)?f:$('write')).focus({preventScroll:true})}
+function close(){if(!st.tab)return;cardSizes.disconnect();veil.hidden=true;st.tab=null;app.classList.remove('reading');world.inert=false;document.querySelector('.dock').inert=false;$('review').inert=false;const f=st.prevFocus;((f&&f.isConnected)?f:$('write')).focus({preventScroll:true})}
 $('close').onclick=close;veil.onclick=e=>{if(e.target===veil)close()};document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(st.tab)close();else if(partnerPlay)finishPartnerPlay();else $('review').open=false}if(e.key==='Tab'&&st.tab){const a=[...$('sheet').querySelectorAll('button:not(:disabled):not([tabindex="-1"]), textarea, input')],i=a.indexOf(document.activeElement);if(e.shiftKey&&i<=0){e.preventDefault();a[a.length-1].focus()}else if(!e.shiftKey&&i===a.length-1){e.preventDefault();a[0].focus()}}});
 function wiggle(id){const b=$('buddy-'+id);b.classList.remove('reach');void b.offsetWidth;b.classList.add('reach');setTimeout(()=>b.classList.remove('reach'),1300)}
 function point(g){const a=$('buddy-'+g.id).getBoundingClientRect(),w=world.getBoundingClientRect();return [a.left+a.width*.5-w.left,a.top+a.height*.55-w.top]}
@@ -795,16 +795,16 @@ function wishCard(record){
  const card=el('article','wish-card');
  const profile=record.profile||(record.owner===me?releasedProfile:{name:record.owner.name});
  const header=el('header','wish-card-header');
- header.append(el('span','wish-card-author',profile.name));
+ header.append(sheetArt((record.cardImage||record.owner.image)+'?v=2','wish-avatar'),
+  el('span','wish-card-author',profile.name));
  if(profile.gender){
   const icon=profile.gender+'.png';
   header.append(sheetArt(icon,'wish-card-gender'));
  }
  if(profile.region)header.append(el('span','wish-card-region',profile.region));
- const scene=el('div','wish-year');
- scene.setAttribute('aria-hidden','true');
- scene.append(sheetArt('year26.png'),sheetArt((record.cardImage||record.owner.image)+'?v=2','wish-avatar'),sheetArt('year27.png'));
- card.append(header,scene,el('p','wish-card-text',record.text));
+ const text=el('p','wish-card-text',record.text);
+ card.append(header,text);
+ cardSizes.observe(text);
  return card;
 }
 function reactionIcon(emoji){
@@ -828,7 +828,7 @@ function read(record,goBack=close){
  }
  body.append(wishCard(record),buttons,btn('让灯继续飘','sub wish-next',goBack));
 }
-function emptyPick(){open('empty','这里还有位置');body.append(el('p','','现在还没有可以捡的心愿灯。你可以先写一句，也可以沿着江边走走。'),btn('写下心愿','main',write),btn('回江边','sub',close))}
+function emptyPick(){open('empty','这里还有位置');body.append(el('p','','现在还没有可以捡的心愿灯。你可以先写一句，也可以沿着江边走走。'),btn('写下新年心愿','main',write),btn('回江边','sub',close))}
 function pick(){
  if(st.empty)return emptyPick();
  let n=Math.floor(Math.random()*records.length);
@@ -1070,7 +1070,6 @@ function showMine(tab='released',restore=null){
    action.setAttribute('aria-label',(tab==='released'?'分享预览：':'查看心愿：')+record.text);
    if(restore?.id===record.id)restoredAction=action;
    card.append(action);entry.append(card);
-   cardSizes.observe(card.querySelector(".wish-card-text"));
    showWishCounts(entry,record);
    list.append(entry);
   }
@@ -1080,7 +1079,7 @@ function showMine(tab='released',restore=null){
   const icon=el('span','wish-empty-lantern');icon.append(sheetArt('wish-ledger-empty.png'));
   const own=tab==='released';
   message.append(icon,el('p','wish-empty-text',own?'还没有放飞的心愿':'还没有捡到的心愿'));
-  empty.append(message,btn(own?'写下心愿':'捡一盏灯','main',own?write:pick));
+  empty.append(message,btn(own?'写下新年心愿':'捡一盏灯','main',own?write:pick));
   panel.append(empty);
  }
  body.append(tabs,panel);
@@ -1094,14 +1093,15 @@ function demoHistory(mode){
   history.released.push({id:'demo-0',text,owner:me,cardImage:'home-momo.png'});
   if(mode==='echo'){
    Object.assign(history.released[0],{totals:sampleTotals[0]});
-   history.released.push({id:'demo-1',text:'痛快成魔',owner:me,cardImage:'home-momo.png',totals:sampleTotals[1]},
-    {id:'demo-2',text,owner:me,totals:sampleTotals[0]});
+   history.released.push({id:'demo-1',text:'我要成魔',owner:me,cardImage:'home-momo.png',totals:sampleTotals[1]},
+    {id:'demo-2',text:'我要成魔',cardImage:'home-momo.png',owner:me,totals:sampleTotals[0]});
   }
  }
  if(mode==='echo'){
   history.picked=[1,2,0].map((i)=>({
-   ...records[i],text:i===1?text+text.slice(0,15):i===2?'暴富':text,
-   profile:{name:'奶茶鉴赏专家',gender:i===1?'female':'male',region:'北京·朝阳'},
+   ...records[i],text:i===1?text+text.slice(0,14):'暴富暴美',
+   cardImage:i===1?'home-qingya.png':'home-chick.png',
+   profile:{name:i===1?'奶茶鉴赏专家':'鸡仔的',gender:i===1?'female':'male',region:'北京·朝阳'},
    totals:sampleTotals[1]
   }));
   [history.picked[0].id,history.picked[1].id].forEach(id=>history.reactions.set(id,'wish'));
