@@ -228,7 +228,7 @@
   100%{transform:translate(calc(-50% + 8cqw),calc(-50% - 55cqh)) rotate(8deg) scale(.55);opacity:0}
 }
 </style>
-<link rel="stylesheet" href="homepage.css?v=14">
+<link rel="stylesheet" href="homepage.css?v=15">
 </head>
 <body>
 <main class="app" id="app">
@@ -617,7 +617,7 @@ function walkToBank(r){
  const scene=world.getBoundingClientRect(), current=self.getBoundingClientRect();
  self.style.setProperty('--walk-x',current.left+current.width/2-scene.left+'px');
  self.style.setProperty('--walk-y',scene.bottom-current.bottom+'px');
- // The background uses center 67%, so the bank stays near this line as the viewport changes.
+ // Stop just onto the sand, below the shoreline.
  const bankHeight=app.clientHeight*.67+18;
  const bankBottom=Math.max(0,(scene.height-bankHeight)/scene.height*100);
  stand(50,bankBottom);

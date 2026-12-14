@@ -12,12 +12,28 @@
   container-type: size;
   grid-template-rows: 86.76% minmax(0, 1fr);
   background-color: #4c83d2;
+}
+
+.app::before, .app::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.app::before {
+  z-index: -2;
+  border: 1px solid transparent;
+  /* Slice the original artwork at the horizon and the beach to give the sea a shorter band. */
+  border-image: url("figma-assets/background.webp?v=4") 600 0 410 fill / 51.5% 0 34.5% 0 stretch;
+}
+
+.app::after {
+  z-index: -1;
   background-image:
     linear-gradient(var(--scene-tint, transparent), var(--scene-tint, transparent)),
     linear-gradient(transparent 75.86%, #ca909c52),
-    url("figma-assets/background.webp?v=4");
-  background-position: center 67%;
-  background-size: cover;
+    linear-gradient(#272b621f, #31345d10 33%, transparent 51.5%);
 }
 
 .app-chrome {
