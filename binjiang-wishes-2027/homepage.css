@@ -166,7 +166,7 @@
 .music-toggle[aria-pressed="true"] .music-off { display: none; }
 
 @media (prefers-reduced-motion: no-preference) {
-  .music-toggle[aria-pressed="true"] .music-on { animation: music-icon-spin 12s linear infinite; }
+  .music-toggle[data-playing] .music-on { animation: music-icon-spin 12s linear infinite; }
 }
 
 @keyframes music-icon-spin {
@@ -291,7 +291,10 @@
   gap: calc(36 * var(--design-px));
   padding: 0;
   color: #fff;
+  pointer-events: none;
 }
+
+.dock > button { pointer-events: auto; }
 
 .primary, .pick, .sheet .main {
   font-size: calc(32 * var(--design-px));
@@ -341,6 +344,35 @@
 }
 
 .buddy .tag.self { background: #ffffff99; color: #562a28; font-weight: 500; }
+
+.partner-hint {
+  position: absolute;
+  z-index: 3;
+  bottom: calc(100% + 16 * var(--design-px));
+  left: 50%;
+  translate: -50% 0;
+  width: max-content;
+  padding: calc(12 * var(--design-px)) calc(28 * var(--design-px));
+  border-radius: 999px;
+  background: #0003;
+  color: #fff;
+  font-size: max(12px, calc(24 * var(--design-px)));
+  font-weight: 500;
+  line-height: 1.4;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+.partner-hint::after {
+  content: "";
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  translate: -50% 0;
+  width: calc(24 * var(--design-px));
+  height: calc(16 * var(--design-px));
+  background: url("figma-assets/partner-hint-tail.svg") center / contain no-repeat;
+}
 
 /* Shared half-sheet geometry and styles from the write-wish design. */
 .veil {
