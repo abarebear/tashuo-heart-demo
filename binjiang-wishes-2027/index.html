@@ -310,7 +310,7 @@
 @keyframes offer-lamp{0%,100%{transform:none}55%{transform:scale(.96,1.04) translateY(-2px)}}
 @keyframes raise-lamp{0%{translate:-50% 0;rotate:12deg}45%{translate:calc(-50% - 13px) -17px;rotate:-6deg}100%{translate:calc(-50% - 26px) -35px;rotate:0deg}}
 </style>
-<link rel="stylesheet" href="homepage.css?v=29">
+<link rel="stylesheet" href="homepage.css?v=30">
 </head>
 <body>
 <main class="app" id="app">
@@ -333,7 +333,7 @@
  </header>
  <button class="scene-action scene-icon music-toggle" id="music-toggle" type="button" aria-label="背景音乐" aria-pressed="true"><img class="music-off" src="figma-assets/music-off.png" alt="" width="50" height="50"><img class="music-on" src="figma-assets/music-on.png" alt="" width="50" height="50"></button>
  <button class="scene-action scene-icon share-site" id="share-site" type="button" aria-label="分享"><img src="figma-assets/home-share.png" alt="" width="50" height="50"></button>
- <button class="scene-action show-replies" id="mine" type="button"><span class="icon-slot"></span><span class="mine-label">我的心愿</span></button>
+ <button class="scene-action show-replies" id="mine" type="button"><span class="icon-slot"><img src="figma-assets/my-wishes-icon.png" alt=""></span><span class="mine-label">我的心愿</span></button>
  <div class="stream" id="stream" aria-label="缓缓升起的心愿"></div>
  <div class="crowd" id="crowd" aria-label="江边散步的伙伴"></div>
  <div class="fx" id="fx"></div>
@@ -469,7 +469,6 @@ function renderDistantFireworks(){
 
 function btn(text,cls,act){const b=el('button',cls,text);b.onclick=act;return b}
 const lamp='<img class="lamp" src="figma-assets/wish-lamp.png" alt="" draggable="false" width="232" height="232">';
-document.querySelector('#mine .icon-slot').innerHTML=lamp;
 const headerLamps=document.querySelectorAll('.sheet-lantern');
 function sheetArt(file,cls=''){
  const image=el('img',cls);image.alt='';image.src='figma-assets/'+file;return image;

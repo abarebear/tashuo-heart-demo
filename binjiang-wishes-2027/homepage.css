@@ -183,12 +183,13 @@
   width: calc(68 * var(--design-px));
   height: calc(68 * var(--design-px));
   margin-bottom: calc(-6 * var(--design-px));
-  border-radius: 50%;
-  background: linear-gradient(#e4ba83, #f38455);
-  box-shadow: inset 0 0 0 calc(2 * var(--design-px)) #fff8da, inset 0 0 calc(14 * var(--design-px)) #ffefd5;
 }
-
-.icon-slot img { width: calc(76 * var(--design-px)); max-width: none; height: auto; grid-area: 1 / 1; }
+.icon-slot img {
+  width: 146.66%;
+  max-width: none;
+  height: auto;
+  pointer-events: none;
+}
 .mine-label {
   position: relative;
   padding: calc(2 * var(--design-px)) calc(14 * var(--design-px));
