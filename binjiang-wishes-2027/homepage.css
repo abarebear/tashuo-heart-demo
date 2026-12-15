@@ -118,7 +118,7 @@
   margin: 0;
   width: calc(484 * var(--design-px));
   height: calc(130 * var(--design-px));
-  background: url(figma-assets/wish-title.svg) center / contain no-repeat;
+  background: url(figma-assets/wish-title.png) center / contain no-repeat;
   color: transparent;
   font-size: calc(80 * var(--design-px));
   line-height: calc(130 * var(--design-px));
@@ -419,7 +419,7 @@
   translate: -50% 0;
   width: calc(15.588 * var(--design-px));
   height: calc(13 * var(--design-px));
-  background: url("figma-assets/wish-tip.svg") center / contain no-repeat;
+  background: url("figma-assets/wish-tip.png") center / contain no-repeat;
 }
 
 /* Shared half-sheet geometry and styles from the write-wish design. */

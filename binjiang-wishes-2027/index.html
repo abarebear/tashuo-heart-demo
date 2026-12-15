@@ -19,7 +19,8 @@
 #buddy-me{z-index:2;transition:left 1s ease-in-out,bottom 1s ease-in-out}.paused #buddy-me{transition:none}@media(prefers-reduced-motion:reduce){#buddy-me{transition:none}}
 
 .buddy .skin{filter:drop-shadow(0 2px 2px #332e4e40);animation:stroll 3.8s var(--lag) ease-in-out infinite}.buddy:before{width:63%;left:18%;bottom:3%;height:9%;background:#2729437d}.buddy .eyes{transform-box:fill-box;transform-origin:center;animation:blink 6.7s var(--lag,0s) infinite}.buddy.reach .skin{animation:hop .85s ease-in-out}.buddy .tag{background:#272c47c4}
-.lamp-echo{animation:waterEcho 2.4s ease-out both;transform-box:fill-box;transform-origin:center}
+.lamp-echo{position:absolute;top:65.683%;width:4.024%;height:3.141%;animation:waterEcho 2.4s ease-out both}
+.lamp-echo i{position:absolute;height:5.83%;border-radius:99px;background:#ffdc9e}
 @keyframes waterEcho{0%{opacity:0;transform:scaleX(.4)}20%{opacity:.82}100%{opacity:0;transform:scaleX(1.3)}}
 @keyframes blink{0%,44%,47%,100%{transform:scaleY(1)}45.5%{transform:scaleY(.12)}}
 @keyframes stroll{0%,100%{transform:translateY(0) rotate(-1deg)}50%{transform:translateY(-2px) rotate(1.5deg)}}
@@ -309,21 +310,21 @@
 @keyframes offer-lamp{0%,100%{transform:none}55%{transform:scale(.96,1.04) translateY(-2px)}}
 @keyframes raise-lamp{0%{translate:-50% 0;rotate:12deg}45%{translate:calc(-50% - 13px) -17px;rotate:-6deg}100%{translate:calc(-50% - 26px) -35px;rotate:0deg}}
 </style>
-<link rel="stylesheet" href="homepage.css?v=25">
+<link rel="stylesheet" href="homepage.css?v=26">
 </head>
 <body>
 <main class="app" id="app">
 <section class="world" id="world" aria-label="破晓前的滨江许愿路">
- <svg class="river-effects" viewBox="0 0 430 710" preserveAspectRatio="none" aria-hidden="true"><g id="riverFx"></g></svg>
+ <div class="river-effects" id="riverFx" aria-hidden="true"></div>
  <div class="distant-fireworks" id="distant-fireworks" aria-hidden="true"></div>
  <div class="app-chrome">
   <div class="status-bar" aria-hidden="true">
    <span class="status-time">9:41</span>
    <span class="status-island"></span>
-   <img class="status-indicators" src="figma-assets/status-indicators.svg" alt="">
+   <img class="status-indicators" src="figma-assets/status-indicators.png" alt="">
   </div>
   <div class="toolbar">
-   <button class="toolbar-back" id="back" type="button" aria-label="返回"><img src="figma-assets/back.svg" alt=""></button>
+   <button class="toolbar-back" id="back" type="button" aria-label="返回"><img src="figma-assets/back.png" alt=""></button>
    <img class="toolbar-logo" src="figma-assets/home-logo.png" alt="她说">
   </div>
  </div>
@@ -339,12 +340,12 @@
 </section>
 <footer class="dock"><button class="primary" id="write" type="button">写下新年心愿</button><button class="pick" id="pick" type="button">捡一盏灯</button></footer>
 <audio id="background-music" src="figma-assets/ai-ru-huo.mp3" preload="none" loop hidden></audio>
-<div class="mini-controls" aria-hidden="true"><img src="figma-assets/mini-program-controls.svg" alt=""></div>
+<div class="mini-controls" aria-hidden="true"><img src="figma-assets/mini-program-controls.png" alt=""></div>
 </main>
 <div class="notice" id="notice" role="status"></div>
 <div class="veil" id="veil" hidden>
  <section class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="modalTitle" tabindex="-1">
-  <button class="cross" id="close" aria-label="关闭弹窗"><img src="figma-assets/sheet-close.svg" alt="" width="36" height="36"></button>
+  <button class="cross" id="close" aria-label="关闭弹窗"><img src="figma-assets/sheet-close.png" alt="" width="36" height="36"></button>
   <div class="sheet-heading">
    <span class="sheet-lantern" aria-hidden="true"></span>
    <h2 id="modalTitle"></h2>
@@ -473,7 +474,7 @@ function sheetArt(file,cls=''){
  const image=el('img',cls);image.alt='';image.src='figma-assets/'+file;return image;
 }
 function skin(g,className='skin',back=false){
- const source=back?'companions/dog-back.webp':'figma-assets/'+g.image+'?v=2';
+ const source=back?'companions/dog-back.png':'figma-assets/'+g.image+'?v=2';
  const color=back?' data-fur="blue"':'';
  return `<span class="${className}"${color}><img src="${source}" alt="" draggable="false" width="${g.width}" height="${g.height}"></span>`;
 }
@@ -888,13 +889,17 @@ function afterAnimation(element,name,callback,signal){
 }
 
 function reflectLamp(x,signal){
- const reflection=document.createElementNS('http://www.w3.org/2000/svg','path');
- const at=430*x/world.clientWidth;
- reflection.setAttribute('d',`M${at-3} 467h8m-11 3h7m1 4h6m-15 4h11m-4 5h8m-16 5h13`);
- reflection.setAttribute('class','lamp-echo');
- reflection.setAttribute('stroke','#ffdc9e');
- reflection.setAttribute('stroke-width','1.3');
- reflection.setAttribute('stroke-linecap','round');
+ const reflection=document.createElement('div');
+ reflection.className='lamp-echo';
+ // Six ripples in the original 430 × 710 scene coordinates, including rounded ends.
+ reflection.style.left=(x/world.clientWidth-8.65/430)*100+'%';
+ for(const [dx,dy,length] of [[-3,0,8],[-6,3,7],[2,7,6],[-7,11,11],[0,16,8],[-8,21,13]]){
+  const line=document.createElement('i');
+  line.style.left=(dx+8)/17.3*100+'%';
+  line.style.top=dy/22.3*100+'%';
+  line.style.width=(length+1.3)/17.3*100+'%';
+  reflection.append(line);
+ }
  $('riverFx').replaceChildren(reflection);
  afterAnimation(reflection,'waterEcho',()=>reflection.remove(),signal);
 }
