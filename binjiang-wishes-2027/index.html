@@ -309,7 +309,7 @@
 @keyframes offer-lamp{0%,100%{transform:none}55%{transform:scale(.96,1.04) translateY(-2px)}}
 @keyframes raise-lamp{0%{translate:-50% 0;rotate:12deg}45%{translate:calc(-50% - 13px) -17px;rotate:-6deg}100%{translate:calc(-50% - 26px) -35px;rotate:0deg}}
 </style>
-<link rel="stylesheet" href="homepage.css?v=24">
+<link rel="stylesheet" href="homepage.css?v=25">
 </head>
 <body>
 <main class="app" id="app">
@@ -536,7 +536,7 @@ function showPartnerHint(){
  if(!replay&&readSetting(hintSetting)==='1')return;
 
  const buddy=$('buddy-mint');
- const hint=el('span','partner-hint','试试碰碰其他伙伴');
+ const hint=el('span','partner-hint','试试碰碰伙伴');
  hint.id='partner-hint';
  buddy.setAttribute('aria-describedby',hint.id);
  buddy.append(hint);
@@ -596,7 +596,7 @@ function createFloat(i){
 }
 function renderStream(){
  stream.replaceChildren();
- for(let i=0;i<2;i++){
+ for(let i=0;i<3;i++){
   const pin=el('div','pin');
   pin.setAttribute('aria-hidden','true');
   pin.innerHTML=lamp;
@@ -956,7 +956,7 @@ function write(){
  help.id='wish-help';
  const t=el('textarea');
  t.id='wish';t.setAttribute('aria-label','我的新年心愿');t.setAttribute('aria-describedby','wish-help');
- t.placeholder='到了2027，我想...';
+ t.placeholder='新的一年，你期待怎样的瞬间...\n比如：想有个人，和我分最后一块芝士蛋糕';
  const counter=el('span','wish-counter');
  const segmenter=typeof Intl.Segmenter==='function'?new Intl.Segmenter('zh',{granularity:'grapheme'}):null;
  function updateDraft(){

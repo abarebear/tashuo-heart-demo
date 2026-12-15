@@ -23,7 +23,7 @@
   /* Figma's 373px fade sits behind both actions on the 1624px canvas. */
   background:
     linear-gradient(#d7a6bd00, #e0abb4) center bottom / 100% calc(373 * var(--design-px)) no-repeat,
-    url("figma-assets/shore-dusk.jpg") center / cover no-repeat;
+    url("figma-assets/shore-blue.jpg") center / cover no-repeat;
 }
 
 .app-chrome {
@@ -100,7 +100,7 @@
 
 .mast {
   position: absolute;
-  inset: calc(236 * var(--design-px)) 0 auto;
+  inset: calc(215 * var(--design-px)) 0 auto;
   display: grid;
   justify-items: center;
   z-index: 4;
@@ -116,13 +116,12 @@
 
 .mast h1 {
   margin: 0;
-  font-size: calc(80 * var(--design-px));
-  line-height: 1.2;
+  width: calc(484 * var(--design-px));
+  height: calc(130 * var(--design-px));
+  background: url(figma-assets/wish-title.svg) center / contain no-repeat;
   color: transparent;
-  width: calc(489 * var(--design-px));
-  background: url(figma-assets/hero.png) center / contain no-repeat;
-  line-height: calc(156 * var(--design-px));
-  margin-top: calc(-30 * var(--design-px));
+  font-size: calc(80 * var(--design-px));
+  line-height: calc(130 * var(--design-px));
   white-space: nowrap;
 }
 
@@ -221,6 +220,15 @@
 .pin { --lantern-box: 42.474; --lantern-art: 70.32; position: absolute; opacity: .6; animation: bob 5s ease-in-out infinite; }
 .pin:first-child { left: 10.4%; top: calc(389 * var(--design-px)); }
 .pin:nth-child(2) { left: 35.33%; top: calc(438 * var(--design-px)); animation-delay: -1s; }
+.pin:nth-child(3) {
+  --lantern-box: 41;
+  --lantern-art: 52.74;
+  left: 81.832%;
+  top: calc(340.74 * var(--design-px));
+  opacity: .4;
+  animation-delay: -2s;
+}
+.pin:nth-child(3) img { rotate: -30deg; }
 .lamp-slot img, .pin img {
   position: absolute;
   inset: 50% auto auto 50%;
@@ -387,18 +395,18 @@
 .buddy[aria-describedby="partner-hint"] { z-index: 3; }
 .partner-hint {
   position: absolute;
-  z-index: 3;
-  bottom: calc(100% + 16 * var(--design-px));
+  bottom: calc(100% + 12 * var(--design-px));
   left: 50%;
   translate: -50% 0;
   width: max-content;
-  padding: calc(12 * var(--design-px)) calc(28 * var(--design-px));
+  padding: calc(4 * var(--design-px)) calc(16 * var(--design-px));
   border-radius: 999px;
-  background: rgb(54 43 89 / 72%);
-  color: #fff;
-  font-size: max(12px, calc(24 * var(--design-px)));
+  background: #ffffff99;
+  color: #562a28;
+  font-size: calc(24 * var(--design-px));
   font-weight: 500;
-  line-height: 1.4;
+  line-height: calc(34 * var(--design-px));
+  letter-spacing: .04em;
   white-space: nowrap;
   pointer-events: none;
 }
@@ -409,9 +417,9 @@
   top: 100%;
   left: 50%;
   translate: -50% 0;
-  width: calc(24 * var(--design-px));
-  height: calc(16 * var(--design-px));
-  background: url("figma-assets/partner-hint-tail.svg?v=2") center / contain no-repeat;
+  width: calc(15.588 * var(--design-px));
+  height: calc(13 * var(--design-px));
+  background: url("figma-assets/wish-tip.svg") center / contain no-repeat;
 }
 
 /* Shared half-sheet geometry and styles from the write-wish design. */
@@ -557,7 +565,13 @@
   transform-origin: top left;
 }
 
-.wish-input textarea::placeholder { color: #562a2866; }
+.wish-input textarea::placeholder {
+  color: #562a2866;
+  opacity: 1;
+  font-size: calc(32 * var(--design-px));
+  letter-spacing: .04em;
+  line-height: 1.4;
+}
 .share-link {
   width: 100%;
   padding: .75rem;
