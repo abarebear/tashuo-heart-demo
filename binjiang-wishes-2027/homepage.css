@@ -11,7 +11,7 @@
   aspect-ratio: 375 / 812;
   container-type: size;
   grid-template-rows: 86.76% minmax(0, 1fr);
-  background-color: #4c83d2;
+  background-color: #5652a7;
 }
 
 .app::before {
@@ -23,7 +23,7 @@
   /* Figma's 373px fade sits behind both actions on the 1624px canvas. */
   background:
     linear-gradient(#d7a6bd00, #e0abb4) center bottom / 100% calc(373 * var(--design-px)) no-repeat,
-    url("figma-assets/shore-blue.jpg") center / cover no-repeat;
+    url("figma-assets/shore-twilight.jpg") center / cover no-repeat;
 }
 
 .app-chrome {
@@ -69,7 +69,7 @@
 }
 
 .toolbar { height: calc(108 * var(--design-px)); }
-.toolbar-logo { width: calc(136 * var(--design-px)); height: auto; }
+.toolbar-logo { width: calc(87 * var(--design-px)); height: auto; }
 .toolbar-back {
   position: absolute;
   left: max(4%, calc(56 * var(--design-px) - 11px));
@@ -89,7 +89,7 @@
   display: grid;
   place-items: center;
   width: calc(174 * var(--design-px));
-  height: calc(72 * var(--design-px));
+  height: calc(64 * var(--design-px));
   padding: 0;
   border: 1px solid #00000014;
   border-radius: 999px;
@@ -144,7 +144,7 @@
 
 .scene-icon {
   --hit-size: max(44px, calc(50 * var(--design-px)));
-  top: calc(269 * var(--design-px) - var(--hit-size) / 2);
+  top: calc(var(--icon-y) * var(--design-px) - var(--hit-size) / 2);
   left: calc(var(--icon-center) * var(--design-px) - var(--hit-size) / 2);
   width: var(--hit-size);
   height: var(--hit-size);
@@ -153,8 +153,8 @@
 }
 
 .scene-icon img { width: calc(50 * var(--design-px)); height: auto; }
-.music-toggle { --icon-center: 65; }
-.share-site { --icon-center: 685; }
+.music-toggle { --icon-center: 693; --icon-y: 371; }
+.share-site { --icon-center: 693; --icon-y: 280; }
 .music-toggle[aria-pressed="false"] .music-on,
 .music-toggle[aria-pressed="true"] .music-off { display: none; }
 
@@ -167,26 +167,34 @@
 }
 
 .show-replies {
-  --icon-width: 72;
+  top: calc(588 * var(--design-px));
+  left: 85.0667%;
+  width: max-content;
   gap: 0;
-  top: calc(874 * var(--design-px));
-  left: 84.27%;
-  text-shadow: 0 0 calc(4 * var(--design-px)) #7057d9;
+  color: #562a28;
+  font-size: calc(20 * var(--design-px));
+  line-height: 1.4;
 }
 
 .icon-slot {
-  position: relative;
-  display: block;
-  width: calc(72 * var(--design-px));
-  height: calc(72 * var(--design-px));
+  grid-template: 100% / 100%;
+  display: grid;
+  place-items: center;
+  width: calc(68 * var(--design-px));
+  height: calc(68 * var(--design-px));
+  margin-bottom: calc(-6 * var(--design-px));
+  border-radius: 50%;
+  background: linear-gradient(#e4ba83, #f38455);
+  box-shadow: inset 0 0 0 calc(2 * var(--design-px)) #fff8da, inset 0 0 calc(14 * var(--design-px)) #ffefd5;
 }
 
-.icon-slot img {
-  position: absolute;
-  inset: 50% auto auto 50%;
-  width: calc(var(--icon-width, 64) * var(--design-px));
-  height: auto;
-  translate: -50% -50%;
+.icon-slot img { width: calc(76 * var(--design-px)); max-width: none; height: auto; grid-area: 1 / 1; }
+.mine-label {
+  position: relative;
+  padding: calc(2 * var(--design-px)) calc(14 * var(--design-px));
+  background: linear-gradient(to top, #ffb47e 3.125%, #fed598);
+  border-radius: 999px;
+  box-shadow: inset 0 calc(2 * var(--design-px)) calc(4 * var(--design-px)) #f1e7b14d, 0 0 calc(8 * var(--design-px)) #6c36ab1a;
 }
 
 .stream { position: absolute; inset: 0; z-index: 2; pointer-events: none; }
@@ -203,9 +211,9 @@
   animation-delay: var(--float-delay, -4s);
 }
 
-.float.one { top: calc(507 * var(--design-px)); left: 7.6%; }
-.float.two { --float-time: 20s; --float-delay: -8s; top: calc(389 * var(--design-px)); left: 50%; }
-.float.three { --float-time: 18s; --float-delay: -5s; top: calc(618 * var(--design-px)); left: 45.47%; }
+.float.one { top: calc(507 * var(--design-px)); left: 6.2667%; }
+.float.two { --float-time: 20s; --float-delay: -8s; top: calc(389 * var(--design-px)); left: 48.6667%; }
+.float.three { --float-time: 18s; --float-delay: -5s; top: calc(615 * var(--design-px)); left: 44.1333%; }
 .float .lamp-slot, .pin {
   position: relative;
   display: grid;
@@ -215,20 +223,20 @@
 }
 
 .float .lamp-slot { animation: sway 4.5s ease-in-out infinite; }
-.float:is(.one, .three) .lamp-slot { --lantern-box: 90.257; --lantern-art: 149.43; margin-bottom: calc(-14 * var(--design-px)); }
-.float.two .lamp-slot { --lantern-box: 67.958; --lantern-art: 112.51; --sway-angle: -8.66deg; margin-bottom: calc(-10 * var(--design-px)); animation-delay: -2s; }
-.pin { --lantern-box: 42.474; --lantern-art: 70.32; position: absolute; opacity: .6; animation: bob 5s ease-in-out infinite; }
+.float:is(.one, .three) .lamp-slot { --lantern-box: 105.856; --lantern-art: 116; margin-bottom: calc(-14 * var(--design-px)); }
+.float.two .lamp-slot { --lantern-box: 79.392; --lantern-art: 87; --sway-angle: -8.66deg; margin-bottom: calc(-10 * var(--design-px)); animation-delay: -2s; }
+.pin { --lantern-box: 42.474; --lantern-art: 48.333; position: absolute; opacity: .6; animation: bob 5s ease-in-out infinite; }
 .pin:first-child { left: 10.4%; top: calc(389 * var(--design-px)); }
 .pin:nth-child(2) { left: 35.33%; top: calc(438 * var(--design-px)); animation-delay: -1s; }
 .pin:nth-child(3) {
   --lantern-box: 41;
-  --lantern-art: 52.74;
+  --lantern-art: 36.25;
   left: 81.832%;
   top: calc(340.74 * var(--design-px));
   opacity: .4;
   animation-delay: -2s;
 }
-.pin:nth-child(3) img { rotate: -30deg; }
+.pin:nth-child(3) img { rotate: -9.85deg; }
 .lamp-slot img, .pin img {
   position: absolute;
   inset: 50% auto auto 50%;
@@ -239,7 +247,10 @@
   pointer-events: none;
 }
 
-.float.two .lamp-slot img, .pin:first-child img { scale: -1 1; rotate: 3.66deg; }
+.float.one .lamp-slot img { rotate: -6.23deg; }
+.float.three .lamp-slot img { rotate: -2.78deg; }
+.float.two .lamp-slot img { scale: -1 1; rotate: 6.23deg; }
+.pin:first-child img { scale: -1 1; rotate: 3.66deg; }
 .float .snippet {
   display: block;
   width: fit-content;
@@ -483,7 +494,7 @@
   position: absolute;
   top: 45%;
   left: 50%;
-  width: calc(51 * var(--design-px));
+  width: calc(58 * var(--design-px));
   height: auto;
   translate: -50% -50%;
 }
@@ -821,7 +832,7 @@
   height: calc(140 * var(--design-px));
 }
 
-.wish-empty-lantern img { width: calc(121 * var(--design-px)); height: auto; }
+.wish-empty-lantern img { width: calc(140 * var(--design-px)); height: auto; }
 .sheet .wish-empty-text {
   margin: 0;
   text-align: center;
