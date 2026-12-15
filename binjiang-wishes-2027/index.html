@@ -309,7 +309,7 @@
 @keyframes offer-lamp{0%,100%{transform:none}55%{transform:scale(.96,1.04) translateY(-2px)}}
 @keyframes raise-lamp{0%{translate:-50% 0;rotate:12deg}45%{translate:calc(-50% - 13px) -17px;rotate:-6deg}100%{translate:calc(-50% - 26px) -35px;rotate:0deg}}
 </style>
-<link rel="stylesheet" href="homepage.css?v=23">
+<link rel="stylesheet" href="homepage.css?v=24">
 </head>
 <body>
 <main class="app" id="app">
@@ -532,8 +532,8 @@ function renderCrowd(){
 }
 function showPartnerHint(){
  const hintSetting='binjiang-partner-hint-seen';
- if(readSetting(hintSetting)==='1')return;
- saveSetting(hintSetting,'1');
+ const replay=new URLSearchParams(location.search).get('hint')==='1';
+ if(!replay&&readSetting(hintSetting)==='1')return;
 
  const buddy=$('buddy-mint');
  const hint=el('span','partner-hint','试试碰碰其他伙伴');
@@ -541,13 +541,36 @@ function showPartnerHint(){
  buddy.setAttribute('aria-describedby',hint.id);
  buddy.append(hint);
 
+ // Count only foreground time with the bubble on screen, after initial loading.
+ let remaining=5000,started=null,timer,inView=false,seen=false;
+ function sync(){
+  if(started!==null){
+   remaining-=performance.now()-started;
+   clearTimeout(timer);
+   started=null;
+  }
+  if(!inView||document.hidden||document.readyState!=='complete')return;
+  seen=true;
+  started=performance.now();
+  timer=setTimeout(dismiss,Math.max(0,remaining));
+ }
+ const observer=new IntersectionObserver(entries=>{
+  inView=entries[entries.length-1].intersectionRatio>=.98;
+  sync();
+ },{threshold:.98});
  function dismiss(){
   clearTimeout(timer);
+  observer.disconnect();
+  window.removeEventListener('load',sync);
+  document.removeEventListener('visibilitychange',sync);
   document.removeEventListener('click',dismiss,true);
+  if(seen)saveSetting(hintSetting,'1');
   buddy.removeAttribute('aria-describedby');
   hint.remove();
  }
- const timer=setTimeout(dismiss,5000);
+ observer.observe(hint);
+ window.addEventListener('load',sync,{once:true});
+ document.addEventListener('visibilitychange',sync);
  document.addEventListener('click',dismiss,true);
 }
 

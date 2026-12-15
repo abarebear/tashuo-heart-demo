@@ -384,6 +384,7 @@
 
 .buddy .tag.self { background: #ffffff99; color: #562a28; font-weight: 500; }
 
+.buddy[aria-describedby="partner-hint"] { z-index: 3; }
 .partner-hint {
   position: absolute;
   z-index: 3;
@@ -393,7 +394,7 @@
   width: max-content;
   padding: calc(12 * var(--design-px)) calc(28 * var(--design-px));
   border-radius: 999px;
-  background: #0003;
+  background: rgb(54 43 89 / 72%);
   color: #fff;
   font-size: max(12px, calc(24 * var(--design-px)));
   font-weight: 500;
@@ -410,7 +411,7 @@
   translate: -50% 0;
   width: calc(24 * var(--design-px));
   height: calc(16 * var(--design-px));
-  background: url("figma-assets/partner-hint-tail.svg") center / contain no-repeat;
+  background: url("figma-assets/partner-hint-tail.svg?v=2") center / contain no-repeat;
 }
 
 /* Shared half-sheet geometry and styles from the write-wish design. */
