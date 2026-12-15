@@ -25,15 +25,15 @@ main{min-height:100dvh;display:flex;justify-content:center;align-items:center;ga
 .likehead{margin:0 0 40px 30px}
 .morelikes{height:520px;overflow:hidden}
 .morelikes img{margin-top:-530px}
-.bubble,.banner{position:absolute;color:white;font-weight:600;font-size:28px;letter-spacing:.84px;white-space:nowrap;animation:appear .22s ease-out}
+.bubble,.renewal-prompt{position:absolute;color:white;font-weight:600;font-size:28px;letter-spacing:.84px;white-space:nowrap;animation:appear .22s ease-out}
 .bubble{right:12px;top:201px;padding-top:13px;filter:drop-shadow(0 5px 50px #0003)}
 .bubble>img{position:absolute;top:0;right:0}
-.bubble span,.banner button:first-child{display:flex;align-items:center}
-.bubble span{gap:10px;line-height:44px;padding:10px 32px;background:rgba(255,63,66,.895);border-radius:38px;backdrop-filter:blur(50px)}
-.banner{left:30px;width:690px;bottom:176px;padding-top:20px}
-.banner button:first-child{width:100%;background:#7545dc;opacity:.9;border-radius:44px;justify-content:space-between;height:108px;padding:0 40px;letter-spacing:.84px}
-.banner span{font-size:24px;letter-spacing:.72px;background:white;color:#7545dc;padding:4px 30px;line-height:40px;border-radius:28px}
-.banner .close{position:absolute;right:-15px;top:-15px;width:70px;height:70px;display:grid;place-items:center}
+.bubble span{display:flex;align-items:center;gap:10px;line-height:44px;padding:10px 32px;background:rgba(255,63,66,.895);border-radius:38px;backdrop-filter:blur(50px)}
+.renewal-prompt{left:119px;width:512px;bottom:176px;padding-top:20px}
+.renewal-fade{position:absolute;inset:auto 0 0;height:301px;background:linear-gradient(transparent,#fff 76.224%);pointer-events:none}
+.renewal-fade+.renewal-prompt{bottom:64px}
+.renewal-button{display:block;width:100%;height:88px;border-radius:592px;color:white;letter-spacing:inherit;line-height:44px;background:linear-gradient(#7041d4 0%,#7545dc 43%,#7949df 100%);box-shadow:0 0 0 1px #7545dc,inset 0 2px 3px #ffffff63,inset 0 -2px 3px #ffffff59,inset 0 0 16px #b799ff50,2.5px 0 #e6e6e6,-2.5px 0 #e6e6e6,0 16px 30px #00000005}
+.renewal-prompt .close{position:absolute;right:-20px;top:-20px;width:80px;height:80px;display:grid;place-items:center;border-radius:50%}
 .close img{background:#c4bbff;padding:8px;border-radius:50%;box-sizing:content-box}
 @keyframes appear{from{opacity:0;transform:translateY(8px)}}
 .member{background:#fafafd;--cta:#ff5f53;--ink:#fff;--renew:#f05736}
@@ -127,4 +127,4 @@ select{max-width:176px;background:transparent;border:0;font-size:14px;text-align
   .done{background:var(--purple);color:white;margin-top:16px;height:44px;border-radius:100px;width:100%}
   .done:hover{color:white}
 }
-@media(prefers-reduced-motion:reduce){.sheet,.banner,.bubble{animation:none}}
+@media(prefers-reduced-motion:reduce){.sheet,.renewal-prompt,.bubble{animation:none}}

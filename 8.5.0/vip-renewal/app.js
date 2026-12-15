@@ -7,6 +7,7 @@ const hot=(action,label,x,y,w,h)=>'<button class="hot" aria-label="'+label+'" da
 const back=hot("back","返回",18,85,108,88);
 let s=newUser(),page='rec',source='rec',prior='featured',visible=false,reason='',timer,toastTimer,index=1,accepted=false,receipt=null;
 const title=()=>s.tier==='black'?'黑金VIP':'VIP';
+const reminder=()=>title()+' '+remaining(s)+'天到期，续费保持特权';
 const plan=()=>plans[s.tier][index];
 const date=ms=>new Date(ms).toISOString().slice(0,10).replaceAll('-','.');
 const active=()=>!['order','success'].includes(page);
@@ -29,8 +30,8 @@ function feedback(){
     heading=canRenew(s)?'可以提前续费':'暂无续费入口';
     detail=canRenew(s)?'点击「立即续费」进入对应的会员购买页。':blockReason(s,page);
   }else if(visible){
-    heading=page==='rec'?'续费气泡展示中':'续费浮层展示中';
-    detail=page==='rec'?'点击气泡进入续费页，10 秒后自动消失。':'点击「去续费」进入购买页，或点 × 关闭。';
+    heading=page==='rec'?'续费气泡展示中':'续费按钮展示中';
+    detail=page==='rec'?'点击气泡进入续费页，10 秒后自动消失。':'点击紫色按钮进入续费页，或点 × 关闭。';
   }else{
     heading=reason||'本页不展示提醒';detail=blockReason(s,page)||'再次进入本页或点击「重新演示」即可查看提示。';
   }
@@ -59,13 +60,14 @@ function dismiss(msg=''){
 function showPrompt(){
   visible=shouldShow(s,page);
   if(!visible)return;
-  const copy=title()+' '+remaining(s)+'天到期，续费保持特权';
+  const copy=reminder();
   if(page==='rec'){
     $('prompt').innerHTML='<button class="bubble" data-action="order">'+pic('tip.svg')+'<span>'+copy+pic('arrow.svg')+'</span></button>';
     $('bar').getBoundingClientRect();$('bar').className='run';
     timer=setTimeout(()=>{dismiss('气泡已自动消失');feedback()},10000);
   }else{
-    $('prompt').innerHTML='<div class="banner" style="bottom:'+(page==='likes'?64:176)+'px"><button data-action="order">'+copy+'<span>去续费</span></button><button class="close" aria-label="关闭续费提示" data-action="close">'+pic('close.svg')+'</button></div>';
+    const footer=page==='likes'?'<div class="renewal-fade"><div class="home"></div></div>':'';
+    $('prompt').innerHTML=footer+'<div class="renewal-prompt"><button class="renewal-button" data-action="order">'+copy+'</button><button class="close" aria-label="关闭续费提示" data-action="close">'+pic('close.svg')+'</button></div>';
   }
 }
 function feed(){
@@ -145,7 +147,7 @@ function replay(){
 const actions={
   rec:()=>go('rec'),featured:()=>go('featured'),
   benefits:()=>go('benefits'),likes:()=>go('likes'),order:()=>go('order'),back:leave,
-  close:()=>{dismiss('浮层已关闭');feedback()},cancel:closeSheet,filters,pay,confirm:confirmOrder,
+  close:()=>{dismiss('续费按钮已关闭');feedback()},cancel:closeSheet,filters,pay,confirm:confirmOrder,
   terms:()=>sheet('<h2>自动续费与增值服务协议</h2><p>原型演示说明</p><p>当前选择为 '+title()+' '+plan()[0]+' 个月，订阅价 ¥'+plan()[1]+'。续费时长从原到期日开始计算，自动续订可随时取消。</p><p>这里仅展示交互，不会签订协议或发起真实支付。</p>'+confirmButton('cancel','我知道了')),
   finish:()=>go(source),apply:()=>{s.filter=$('advanced').checked;s.top=$('super').checked;go(page)},
   tomorrow:()=>{s.now+=DAY;go(page)},replay,
@@ -162,8 +164,8 @@ document.addEventListener('click',e=>{
     if(s.tier===tier)return;
     s.tier=tier;
     if(visible){
-      const node=$('prompt').querySelector('.bubble span,.banner button:first-child');
-      node.firstChild.textContent=title()+' '+remaining(s)+'天到期，续费保持特权';
+      const node=$('prompt').querySelector('.bubble span,.renewal-button');
+      node.firstChild.textContent=reminder();
       feedback();
     }else go(active()?page:source);
     return;
