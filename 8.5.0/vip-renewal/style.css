@@ -20,31 +20,38 @@ main{min-height:100dvh;display:flex;justify-content:center;align-items:center;ga
 .cards>img{width:690px}
 .tabs::before{content:'';position:absolute;inset:21px 38px 36px;border-radius:100px;backdrop-filter:blur(30px);background:#ffffff80;z-index:-1}
 .tabs{isolation:isolate}
-.likes{background:#f9f9fc}
+.view.likes{background:#f9f9fc}
 .likes .scroll{top:176px;padding:32px 30px 110px}
 .likehead{margin:0 0 40px 30px}
 .morelikes{height:520px;overflow:hidden}
 .morelikes img{margin-top:-530px}
-.bubble,.renewal-prompt{position:absolute;color:white;font-weight:600;font-size:28px;letter-spacing:.84px;white-space:nowrap;animation:appear .22s ease-out}
-.bubble{right:12px;top:201px;padding-top:13px;filter:drop-shadow(0 5px 50px #0003)}
+.bubble,.renewal-prompt{position:absolute;font-weight:600;white-space:nowrap;animation:appear .22s ease-out}
+.bubble{right:12px;top:201px;padding-top:13px;color:#fffffd;font-size:28px;letter-spacing:.84px;filter:drop-shadow(0 5px 50px #0003)}
 .bubble>img{position:absolute;top:0;right:0}
-.bubble span{display:flex;align-items:center;gap:10px;line-height:44px;padding:10px 32px;background:rgba(255,63,66,.895);border-radius:38px;backdrop-filter:blur(50px)}
-.renewal-prompt{left:119px;width:512px;bottom:176px;padding-top:20px}
-.renewal-fade{position:absolute;inset:auto 0 0;height:301px;background:linear-gradient(transparent,#fff 76.224%);pointer-events:none}
-.renewal-fade+.renewal-prompt{bottom:64px}
-.renewal-button{display:block;width:100%;height:88px;border-radius:592px;color:white;letter-spacing:inherit;line-height:44px;background:linear-gradient(#7041d4 0%,#7545dc 43%,#7949df 100%);box-shadow:0 0 0 1px #7545dc,inset 0 2px 3px #ffffff63,inset 0 -2px 3px #ffffff59,inset 0 0 16px #b799ff50,2.5px 0 #e6e6e6,-2.5px 0 #e6e6e6,0 16px 30px #00000005}
-.renewal-prompt .close{position:absolute;right:-20px;top:-20px;width:80px;height:80px;display:grid;place-items:center;border-radius:50%}
-.close img{background:#c4bbff;padding:8px;border-radius:50%;box-sizing:content-box}
+.bubble>span,.renewal-button{display:flex;align-items:center;justify-content:center;gap:10px;height:64px}
+.bubble>span{padding:10px 32px;line-height:44px;background:#6f58e2;border-radius:38px}
+.bubble .reminder-text{min-width:419px}
+.renewal-prompt{left:148px;bottom:176px;padding-top:16px}
+.renewal-prompt.likes{bottom:64px}
+.renewal-button{width:453px;border-radius:100px;background:#f1f0ff;box-shadow:0 0 0 1px #c4bbff;color:#7d77d8;font-size:24px;letter-spacing:.72px;line-height:40px;padding:12px 28px 12px 32px}
+.renewal-prompt .close{position:absolute;right:-26px;top:-18px;width:68px;height:68px;display:grid;place-items:center;border-radius:50%}
+.close img{background:rgba(0,0,0,.4);padding:8px;border-radius:50%;box-sizing:content-box}
 @keyframes appear{from{opacity:0;transform:translateY(8px)}}
-.member{background:#fafafd;--cta:#ff5f53;--ink:#fff;--renew:#f05736}
-.black{--cta:#44298e;--ink:#ffd4af;--renew:#5e48ee}
+.member{background:#fafafd;--cta:#ff5f54;--ink:#fff;--renew:#ea593a}
+.black{--cta:#462b8d;--ink:#ffc9ba;--renew:#5e48ee}
 .member .scroll{padding-bottom:112px}
 .memberhead{position:relative;height:539px}
 .memberhead.black{height:549px}
 .memberhead>img{position:absolute;top:0}
-.memberinfo{position:absolute;left:145px;top:414px;background:white;height:74px;width:557px;border-radius:0 0 30px 0;display:flex;align-items:center;justify-content:space-between;padding:0 14px 0 9px;font-size:22px;letter-spacing:1px;color:#84848c}
-.memberinfo em{font-style:normal;color:var(--renew)}
-.memberinfo button{background:var(--renew);color:white;width:180px;line-height:56px;border-radius:36px;font-size:24px;letter-spacing:1px;font-weight:500}
+.memberhead>.edge,.order .edge{position:absolute;left:730px;top:202px}
+.order .edge{top:200px}
+.order.black .edge{left:-25px;top:201px;transform:scaleX(-1)}
+.memberinfo{position:absolute;left:145px;top:416px;background:white;height:74px;width:557px;border-radius:0 0 30px 0;display:flex;align-items:center;justify-content:space-between;padding:0 14px 0 9px;font-size:22px;letter-spacing:1px;color:#84848c}
+.memberinfo em{font-style:normal;color:#f17157}
+.black .memberinfo em{color:#44298e}
+.vip .memberinfo{padding-right:18px}
+.paybar .primary{font-weight:500}
+.memberinfo button{color:#fffffd;background:var(--renew);width:180px;line-height:56px;border-radius:36px;font-size:24px;letter-spacing:1px;font-weight:500}
 .blist{margin:auto}
 .home{position:absolute;bottom:16px;width:268px;height:10px;left:241px;border-radius:8px;background:#232326;pointer-events:none}
 .order .scroll{bottom:270px;padding-bottom:40px}

@@ -5,7 +5,7 @@ const pic=(key,alt='',attr='')=>'<img draggable="false" src="'+(files[key]||'ass
 const png=(k,alt='',attr='')=>pic(k+'.png',alt,attr);
 const hot=(action,label,x,y,w,h)=>'<button class="hot" aria-label="'+label+'" data-action="'+action+'" style="left:'+x+'px;top:'+y+'px;width:'+w+'px;height:'+h+'px"></button>';
 const back=hot("back","返回",18,85,108,88);
-let s=newUser(),page='rec',source='rec',prior='featured',visible=false,reason='',timer,toastTimer,index=1,accepted=false,receipt=null;
+let s=newUser(),page='rec',source='rec',prior='featured',sourceScroll=0,visible=false,reason='',timer,toastTimer,index=1,accepted=false,receipt=null;
 const title=()=>s.tier==='black'?'黑金VIP':'VIP';
 const reminder=()=>title()+' '+remaining(s)+'天到期，续费保持特权';
 const plan=()=>plans[s.tier][index];
@@ -22,16 +22,16 @@ addEventListener('resize',scale);scale();
 function feedback(){
   let heading,detail;
   if(page==='order'){
-    heading=title()+' · 续费购买';
+    heading=title()+' · 购买页';
     detail='原到期日 '+date(s.expiry)+'，续费后 '+date(addMonths(s.expiry,plan()[0]))+' 到期。';
   }else if(page==='success'){
     heading='续费成功';detail='新有效期至 '+date(s.expiry)+'，已开启自动续订。';
   }else if(page==='benefits'){
-    heading=canRenew(s)?'可以提前续费':'暂无续费入口';
+    heading=canRenew(s)?title()+' · 续费页':'暂无续费入口';
     detail=canRenew(s)?'点击「立即续费」进入对应的会员购买页。':blockReason(s,page);
   }else if(visible){
     heading=page==='rec'?'续费气泡展示中':'续费按钮展示中';
-    detail=page==='rec'?'点击气泡进入续费页，10 秒后自动消失。':'点击紫色按钮进入续费页，或点 × 关闭。';
+    detail=page==='rec'?'点击气泡进入续费页，10 秒后自动消失。':'点击浅紫色按钮进入续费页，或点 × 关闭。';
   }else{
     heading=reason||'本页不展示提醒';detail=blockReason(s,page)||'再次进入本页或点击「重新演示」即可查看提示。';
   }
@@ -47,7 +47,7 @@ function feedback(){
   }
   $('hours').value=String(Math.max(0,time));
   document.querySelectorAll('[data-tier]').forEach(b=>b.setAttribute('aria-current',b.dataset.tier===s.tier));
-  document.querySelectorAll('[data-nav]').forEach(b=>b.setAttribute('aria-current',b.dataset.nav===(active()?page:source)));
+  document.querySelectorAll('[data-nav]').forEach(b=>b.setAttribute('aria-current',b.dataset.nav===(active()?page:'benefits')));
   $('tomorrow').disabled=!active();
 }
 function notify(msg){
@@ -62,12 +62,17 @@ function showPrompt(){
   if(!visible)return;
   const copy=reminder();
   if(page==='rec'){
-    $('prompt').innerHTML='<button class="bubble" data-action="order">'+pic('tip.svg')+'<span>'+copy+pic('arrow.svg')+'</span></button>';
+    $('prompt').innerHTML=`<button class="bubble" data-action="benefits">${pic('tip-purple.svg')}<span><span class="reminder-text">${copy}</span>${pic('arrow.svg')}</span></button>`;
     $('bar').getBoundingClientRect();$('bar').className='run';
     timer=setTimeout(()=>{dismiss('气泡已自动消失');feedback()},10000);
   }else{
-    const footer=page==='likes'?'<div class="renewal-fade"><div class="home"></div></div>':'';
-    $('prompt').innerHTML=footer+'<div class="renewal-prompt"><button class="renewal-button" data-action="order">'+copy+'</button><button class="close" aria-label="关闭续费提示" data-action="close">'+pic('close.svg')+'</button></div>';
+    $('prompt').innerHTML=`
+      <div class="renewal-prompt ${page}">
+        <button class="renewal-button" data-action="benefits">
+          <span class="reminder-text">${copy}</span>${pic('renew-arrow.svg')}
+        </button>
+        <button class="close" aria-label="关闭续费提示" data-action="close">${pic('renew-close.svg')}</button>
+      </div>`;
   }
 }
 function feed(){
@@ -84,11 +89,11 @@ function benefits(){
   const tier=s.tier;
   const label=valid(s)?'已开通'+title()+'，有效期剩余<em>'+remaining(s)+'</em>天':title()+' 已到期';
   const button=canRenew(s)?'<button data-action="order">立即续费</button>':valid(s)?'<small>自动续订中</small>':'';
-  return '<div class="view member '+tier+'"><div class="scroll"><div class="memberhead '+tier+'">'+png(tier+'Active',title())+back+'<div class="memberinfo"><span>'+label+'</span>'+button+'</div></div>'+png(tier+'List',title()+'特权列表','class="blist"')+'</div><div class="home"></div></div>';
+  return '<div class="view member '+tier+'"><div class="scroll"><div class="memberhead '+tier+'">'+png(tier+'Active',title())+(tier==='vip'?pic('member-edge.svg','','class="edge"'):'')+back+'<div class="memberinfo"><span>'+label+'</span>'+button+'</div></div>'+png(tier+'List',title()+'特权列表','class="blist"')+'</div><div class="home"></div></div>';
 }
 function purchase(){
   const cards=plans[s.tier].map(([m,total,monthly,tag],i)=>'<button class="plan" aria-pressed="'+(i===index)+'" data-plan="'+i+'"><span>'+tag+'</span><strong><em>'+m+'</em>个月</strong><b>¥'+total+'</b><small>¥'+monthly+'/月</small></button>').join('');
-  return '<div class="view member order '+s.tier+'"><div class="scroll">'+png(s.tier+'Header',title()+'购买')+back+'<div class="plans">'+cards+'</div><div class="perks">'+png(s.tier+'Benefits',title()+'权益详情')+'</div></div><div class="paybar"><div class="agreement"><input type="checkbox" aria-label="同意自动续费与增值服务协议" id="agree" '+(accepted?'checked':'')+'><div><label for="agree">阅读并同意</label><button data-action="terms">《自动续费与增值服务协议》</button><label for="agree">，享¥<span id="price">'+plan()[1]+'</span>订阅价，自动续费可随时取消。</label></div></div><button data-action="pay" class="primary">开通'+title()+'</button><div class="home"></div></div></div>';
+  return '<div class="view member order '+s.tier+'"><div class="scroll">'+png(s.tier+'Header',title()+'购买')+pic(s.tier+'-edge.svg','','class="edge"')+back+'<div class="plans">'+cards+'</div><div class="perks">'+png(s.tier+'Benefits',title()+'权益详情')+'</div></div><div class="paybar"><div class="agreement"><input type="checkbox" aria-label="同意自动续费与增值服务协议" id="agree" '+(accepted?'checked':'')+'><div><label for="agree">阅读并同意</label><button data-action="terms">《自动续费与增值服务协议》</button><label for="agree">，享¥<span id="price">'+plan()[1]+'</span>订阅价，自动续费可随时取消。</label></div></div><button data-action="pay" class="primary">开通'+title()+'</button><div class="home"></div></div></div>';
 }
 function bill(a,b){
   return '<div class="bill"><div><span>续费套餐</span>'+title()+' · '+plan()[0]+' 个月</div><div><span>原到期日</span>'+date(a)+'</div><div><span>新到期日</span>'+date(b)+'</div><div><span>本次金额</span>¥'+plan()[1]+'</div></div>';
@@ -98,12 +103,20 @@ function done(){
 }
 function go(next){
   if(next==='order'){
-    if(!canRenew(s)||!active())return;
-    source=page;index=1;accepted=false;
+    if(page!=='benefits'||!canRenew(s))return;
+    index=1;accepted=false;
   }
+  const fromEntry=['rec','featured','likes'].includes(page);
+  if(next==='benefits'&&fromEntry){
+    source=page;
+    sourceScroll=$('screen').querySelector('.scroll')?.scrollTop||0;
+  }
+  const returning=!fromEntry&&next===source;
   if(next==='likes'&&['rec','featured'].includes(page))prior=page;
   dismiss();closeSheet();$('toast').textContent='';page=next;
   $('screen').innerHTML=({rec:feed,featured:feed,likes,benefits,order:purchase,success:done})[page]();
+  const scroll=$('screen').querySelector('.scroll');
+  if(returning&&scroll)scroll.scrollTop=sourceScroll;
   showPrompt();
   feedback();
 }
@@ -135,9 +148,9 @@ function confirmOrder(){
 function leave(){
   if($('modal').firstChild){closeSheet();return}
   if(page==='success')go(source);
-  else if(page==='order')go(source);
+  else if(page==='order')go('benefits');
   else if(page==='likes')go(prior);
-  else if(page==='benefits')go('rec');
+  else if(page==='benefits')go(source);
 }
 function panel(show){document.body.classList.toggle('open',show)}
 function replay(){
@@ -151,7 +164,7 @@ const actions={
   terms:()=>sheet('<h2>自动续费与增值服务协议</h2><p>原型演示说明</p><p>当前选择为 '+title()+' '+plan()[0]+' 个月，订阅价 ¥'+plan()[1]+'。续费时长从原到期日开始计算，自动续订可随时取消。</p><p>这里仅展示交互，不会签订协议或发起真实支付。</p>'+confirmButton('cancel','我知道了')),
   finish:()=>go(source),apply:()=>{s.filter=$('advanced').checked;s.top=$('super').checked;go(page)},
   tomorrow:()=>{s.now+=DAY;go(page)},replay,
-  reset:()=>{s=newUser();source='rec';prior='featured';go('rec');panel(false)},
+  reset:()=>{s=newUser();source='rec';prior='featured';sourceScroll=0;go('rec');panel(false)},
   panel:()=>panel(!document.body.classList.contains('open'))
 };
 document.addEventListener('click',e=>{
@@ -164,10 +177,9 @@ document.addEventListener('click',e=>{
     if(s.tier===tier)return;
     s.tier=tier;
     if(visible){
-      const node=$('prompt').querySelector('.bubble span,.renewal-button');
-      node.firstChild.textContent=reminder();
+      $('prompt').querySelector('.reminder-text').textContent=reminder();
       feedback();
-    }else go(active()?page:source);
+    }else go(active()?page:'benefits');
     return;
   }
   if(p!==undefined){
@@ -183,7 +195,7 @@ document.addEventListener('change',e=>{
   else if(el.id==='mode')s.mode=el.value;
   else if(el.id==='filter'||el.id==='top')s[el.id]=el.checked;
   else return;
-  go(active()?page:source);
+  go(active()?page:'benefits');
 });
 document.addEventListener('keydown',e=>{
   if(e.key==='Escape'){if(document.body.classList.contains('open'))panel(false);else leave()}
